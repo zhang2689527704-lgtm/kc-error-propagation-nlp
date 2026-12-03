@@ -328,7 +328,7 @@ def run_locale(locale: str, args, device: torch.device, tokenizer, out_dir: Path
                     sched.step()
                     tot_loss += float(loss.item())
 
-                _, _, va_zf = predict_word_raw_and_fused(model, va_w, tokenizer, max_w_va, n_bio, 128, device, amp_enabled, amp_dtype)
+                _, _, va_zf = predict_word_raw_and_fused(model, va_w, tokenizer, n_bio, max_w_va, 128, device, amp_enabled, amp_dtype)
                 vf1, _ = compute_span_f1(np.argmax(va_zf, axis=-1), y_vb_pad, v_lens, bio_tags)
                 print(f"  [Ep {ep}/{args.epochs}] loss={tot_loss/len(dl):.4f} | val_f1={vf1:.2f}% ({time.perf_counter()-t0:.1f}s)", flush=True)
                 if vf1 > best_f1:
@@ -336,9 +336,9 @@ def run_locale(locale: str, args, device: torch.device, tokenizer, out_dir: Path
                     best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
 
             model.load_state_dict(best_state)
-            te_zi, te_zr, te_zf = predict_word_raw_and_fused(model, te_w, tokenizer, max_w_te, n_bio, 128, device, amp_enabled, amp_dtype)
-            sm_zi, sm_zr, sm_zf = predict_word_raw_and_fused(model, aw_sm, tokenizer, mw_sm, n_bio, 128, device, amp_enabled, amp_dtype)
-            v3_zi, v3_zr, v3_zf = predict_word_raw_and_fused(model, aw_v3, tokenizer, mw_v3, n_bio, 128, device, amp_enabled, amp_dtype)
+            te_zi, te_zr, te_zf = predict_word_raw_and_fused(model, te_w, tokenizer, n_bio, max_w_te, 128, device, amp_enabled, amp_dtype)
+            sm_zi, sm_zr, sm_zf = predict_word_raw_and_fused(model, aw_sm, tokenizer, n_bio, mw_sm, 128, device, amp_enabled, amp_dtype)
+            v3_zi, v3_zr, v3_zf = predict_word_raw_and_fused(model, aw_v3, tokenizer, n_bio, mw_v3, 128, device, amp_enabled, amp_dtype)
 
             f1_cln, _ = compute_span_f1(np.argmax(te_zf, axis=-1), y_tb_pad, t_lens, bio_tags)
             f1_sm = compute_asr_entity_value_f1(aw_sm, np.argmax(sm_zf, axis=-1), gb_sm, bio_tags)
