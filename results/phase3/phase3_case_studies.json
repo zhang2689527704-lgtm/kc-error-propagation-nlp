@@ -1,0 +1,438 @@
+{
+  "goemotions_hc_aux_error_rescued_by_chrg": [],
+  "massive_en_hc_intent_error_rescued": [
+    {
+      "idx": 2327,
+      "utterance": "where was will ferrell seen last night",
+      "gold_intent": 12,
+      "pred_intent": 49,
+      "aux_maxp": 0.966,
+      "gold_spans": [
+        [
+          "date",
+          5,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "date",
+          6,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "date",
+          5,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "g_ent": 0.941,
+      "g_chrg_mean_entity_tok": 0.125
+    }
+  ],
+  "massive_en_natural_missing_kb_edge_rescued": [
+    {
+      "idx": 35,
+      "utterance": "tell me international news",
+      "gold_intent": 22,
+      "pred_intent": 22,
+      "aux_maxp": 0.988,
+      "gold_spans": [
+        [
+          "place_name",
+          2,
+          3
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "news_topic",
+          2,
+          3
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "place_name",
+          2,
+          3
+        ]
+      ],
+      "g_ent": 0.976,
+      "g_chrg_mean_entity_tok": 0.482
+    },
+    {
+      "idx": 480,
+      "utterance": "please get the coffee machine to make me some coffee",
+      "gold_intent": 56,
+      "pred_intent": 56,
+      "aux_maxp": 0.975,
+      "gold_spans": [
+        [
+          "device_type",
+          3,
+          5
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "device_type",
+          4,
+          5
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "device_type",
+          3,
+          5
+        ]
+      ],
+      "g_ent": 0.95,
+      "g_chrg_mean_entity_tok": 0.429
+    },
+    {
+      "idx": 548,
+      "utterance": "what day of the week does christmas fall on this year",
+      "gold_intent": 0,
+      "pred_intent": 0,
+      "aux_maxp": 0.948,
+      "gold_spans": [
+        [
+          "date",
+          9,
+          11
+        ],
+        [
+          "event_name",
+          6,
+          7
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "date",
+          6,
+          7
+        ],
+        [
+          "date",
+          9,
+          11
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "date",
+          9,
+          11
+        ],
+        [
+          "event_name",
+          6,
+          7
+        ]
+      ],
+      "g_ent": 0.926,
+      "g_chrg_mean_entity_tok": 0.177
+    },
+    {
+      "idx": 739,
+      "utterance": "what's the current time in eastern standard",
+      "gold_intent": 0,
+      "pred_intent": 0,
+      "aux_maxp": 0.988,
+      "gold_spans": [
+        [
+          "time_zone",
+          5,
+          6
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "place_name",
+          5,
+          6
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "time_zone",
+          5,
+          6
+        ]
+      ],
+      "g_ent": 0.977,
+      "g_chrg_mean_entity_tok": 0.519
+    },
+    {
+      "idx": 1029,
+      "utterance": "i want you to play bohemian raphsody for me",
+      "gold_intent": 45,
+      "pred_intent": 45,
+      "aux_maxp": 0.906,
+      "gold_spans": [
+        [
+          "song_name",
+          5,
+          7
+        ]
+      ],
+      "entgate_spans": [
+        [
+          "artist_name",
+          5,
+          6
+        ],
+        [
+          "song_name",
+          6,
+          7
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "song_name",
+          5,
+          7
+        ]
+      ],
+      "g_ent": 0.877,
+      "g_chrg_mean_entity_tok": 0.381
+    }
+  ],
+  "massive_en_eps30_helpful_rescue": [
+    {
+      "idx": 335,
+      "clean_utterance": "please play thirteen",
+      "noisy_utterance_eps30": "pleaes play thirteen",
+      "gold_intent": 45,
+      "pred_intent": 45,
+      "gold_spans": [
+        [
+          "song_name",
+          2,
+          3
+        ]
+      ],
+      "noconst_spans": [
+        [
+          "radio_name",
+          2,
+          3
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "song_name",
+          2,
+          3
+        ]
+      ],
+      "g_chrg_mean_entity_tok": 0.537
+    },
+    {
+      "idx": 379,
+      "clean_utterance": "light color for study room",
+      "noisy_utterance_eps30": "light colo for study room",
+      "gold_intent": 18,
+      "pred_intent": 1,
+      "gold_spans": [
+        [
+          "house_place",
+          3,
+          5
+        ]
+      ],
+      "noconst_spans": [
+        [
+          "device_type",
+          1,
+          2
+        ],
+        [
+          "house_place",
+          3,
+          5
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "house_place",
+          3,
+          5
+        ]
+      ],
+      "g_chrg_mean_entity_tok": 0.408
+    },
+    {
+      "idx": 426,
+      "clean_utterance": "alexa play a mi song of rap and rock one after the other",
+      "noisy_utterance_eps30": "aledxa play a mi song of arp and rock one after hte other",
+      "gold_intent": 45,
+      "pred_intent": 45,
+      "gold_spans": [
+        [
+          "music_genre",
+          6,
+          7
+        ],
+        [
+          "music_genre",
+          8,
+          9
+        ]
+      ],
+      "noconst_spans": [
+        [
+          "music_genre",
+          6,
+          7
+        ],
+        [
+          "song_name",
+          8,
+          9
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "music_genre",
+          6,
+          7
+        ],
+        [
+          "music_genre",
+          8,
+          9
+        ]
+      ],
+      "g_chrg_mean_entity_tok": 0.677
+    },
+    {
+      "idx": 525,
+      "clean_utterance": "play something from keane's hopes and fears album",
+      "noisy_utterance_eps30": "pay something from keane's opes and fears album",
+      "gold_intent": 45,
+      "pred_intent": 45,
+      "gold_spans": [
+        [
+          "artist_name",
+          3,
+          4
+        ]
+      ],
+      "noconst_spans": [
+        [
+          "artist_name",
+          3,
+          4
+        ],
+        [
+          "song_name",
+          5,
+          7
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "artist_name",
+          3,
+          4
+        ]
+      ],
+      "g_chrg_mean_entity_tok": 0.651
+    },
+    {
+      "idx": 566,
+      "clean_utterance": "what is the date for next tuesday",
+      "noisy_utterance_eps30": "what is the date for nexy tuesday",
+      "gold_intent": 0,
+      "pred_intent": 0,
+      "gold_spans": [
+        [
+          "date",
+          6,
+          7
+        ]
+      ],
+      "noconst_spans": [
+        [
+          "date",
+          6,
+          7
+        ],
+        [
+          "event_name",
+          5,
+          6
+        ]
+      ],
+      "chrg_spans": [
+        [
+          "date",
+          6,
+          7
+        ]
+      ],
+      "g_chrg_mean_entity_tok": 0.414
+    }
+  ],
+  "goemotions_aux_error_rescued_by_chrg": [
+    {
+      "idx": 1104,
+      "text": "r/forhonor leaking again?",
+      "gold_ekman": "surprise",
+      "pred_ekman": "neutral",
+      "aux_maxp": 0.536,
+      "gold_fine": "curiosity",
+      "pred_entgate": "neutral",
+      "pred_chrg_calib": "curiosity",
+      "g_ent": 0.544,
+      "g_chrg_calib": 0.344
+    },
+    {
+      "idx": 2907,
+      "text": "> we can't john beard that big",
+      "gold_ekman": "anger",
+      "pred_ekman": "neutral",
+      "aux_maxp": 0.535,
+      "gold_fine": "disapproval",
+      "pred_entgate": "neutral",
+      "pred_chrg_calib": "disapproval",
+      "g_ent": 0.585,
+      "g_chrg_calib": 0.308
+    },
+    {
+      "idx": 1704,
+      "text": "> It's not like Bonds use was worse or anything list would beg to differ.",
+      "gold_ekman": "anger",
+      "pred_ekman": "neutral",
+      "aux_maxp": 0.51,
+      "gold_fine": "disapproval",
+      "pred_entgate": "neutral",
+      "pred_chrg_calib": "disapproval",
+      "g_ent": 0.519,
+      "g_chrg_calib": 0.271
+    }
+  ],
+  "wos_hc_aux_error_rescued_by_chrg": []
+}

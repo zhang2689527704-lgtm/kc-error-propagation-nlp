@@ -1,0 +1,666 @@
+{
+  "table9_alt_bases_k10_ptrain": {
+    "wos_46985": {
+      "Smoothed_LogBarrier": {
+        "clean": {
+          "Fix": {
+            "mean": 76.82,
+            "sd": 0.3
+          },
+          "EntGate": {
+            "mean": 76.93,
+            "sd": 0.28
+          },
+          "CHRG_Compat": {
+            "mean": 76.98,
+            "sd": 0.25
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 75.06,
+            "sd": 0.36
+          },
+          "EntGate": {
+            "mean": 75.9,
+            "sd": 0.54
+          },
+          "CHRG_Compat": {
+            "mean": 77.1,
+            "sd": 0.24
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 62.96,
+            "sd": 0.84
+          },
+          "EntGate": {
+            "mean": 67.18,
+            "sd": 0.56
+          },
+          "CHRG_Compat": {
+            "mean": 76.93,
+            "sd": 0.22
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 74.53,
+            "sd": 1.2
+          },
+          "EntGate": {
+            "mean": 75.84,
+            "sd": 0.69
+          },
+          "CHRG_Compat": {
+            "mean": 77.07,
+            "sd": 0.26
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 74.3,
+            "sd": 0.48
+          },
+          "EntGate": {
+            "mean": 75.89,
+            "sd": 0.32
+          },
+          "CHRG_Compat": {
+            "mean": 77.38,
+            "sd": 0.29
+          }
+        }
+      },
+      "Debiased_LLR": {
+        "clean": {
+          "Fix": {
+            "mean": 77.38,
+            "sd": 0.19
+          },
+          "EntGate": {
+            "mean": 77.44,
+            "sd": 0.21
+          },
+          "CHRG_Compat": {
+            "mean": 77.41,
+            "sd": 0.24
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 76.29,
+            "sd": 0.16
+          },
+          "EntGate": {
+            "mean": 76.53,
+            "sd": 0.32
+          },
+          "CHRG_Compat": {
+            "mean": 77.39,
+            "sd": 0.31
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 63.01,
+            "sd": 1.13
+          },
+          "EntGate": {
+            "mean": 67.19,
+            "sd": 0.84
+          },
+          "CHRG_Compat": {
+            "mean": 76.94,
+            "sd": 0.15
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 75.16,
+            "sd": 0.62
+          },
+          "EntGate": {
+            "mean": 76.22,
+            "sd": 0.31
+          },
+          "CHRG_Compat": {
+            "mean": 77.31,
+            "sd": 0.23
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 74.58,
+            "sd": 0.41
+          },
+          "EntGate": {
+            "mean": 75.92,
+            "sd": 0.21
+          },
+          "CHRG_Compat": {
+            "mean": 77.31,
+            "sd": 0.31
+          }
+        }
+      },
+      "ProbMix_MoE": {
+        "clean": {
+          "Fix": {
+            "mean": 77.54,
+            "sd": 0.25
+          },
+          "EntGate": {
+            "mean": 77.46,
+            "sd": 0.29
+          },
+          "CHRG_Compat": {
+            "mean": 77.47,
+            "sd": 0.26
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 77.43,
+            "sd": 0.31
+          },
+          "EntGate": {
+            "mean": 77.42,
+            "sd": 0.27
+          },
+          "CHRG_Compat": {
+            "mean": 77.4,
+            "sd": 0.3
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 77.4,
+            "sd": 0.18
+          },
+          "EntGate": {
+            "mean": 77.35,
+            "sd": 0.28
+          },
+          "CHRG_Compat": {
+            "mean": 77.43,
+            "sd": 0.33
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 77.46,
+            "sd": 0.27
+          },
+          "EntGate": {
+            "mean": 77.43,
+            "sd": 0.29
+          },
+          "CHRG_Compat": {
+            "mean": 77.43,
+            "sd": 0.28
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 77.42,
+            "sd": 0.34
+          },
+          "EntGate": {
+            "mean": 77.42,
+            "sd": 0.35
+          },
+          "CHRG_Compat": {
+            "mean": 77.42,
+            "sd": 0.35
+          }
+        }
+      }
+    },
+    "goemotions": {
+      "Smoothed_LogBarrier": {
+        "clean": {
+          "Fix": {
+            "mean": 47.68,
+            "sd": 0.93
+          },
+          "EntGate": {
+            "mean": 51.47,
+            "sd": 0.55
+          },
+          "CHRG_Compat": {
+            "mean": 51.4,
+            "sd": 0.73
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 38.84,
+            "sd": 0.42
+          },
+          "EntGate": {
+            "mean": 44.87,
+            "sd": 1.01
+          },
+          "CHRG_Compat": {
+            "mean": 51.4,
+            "sd": 0.39
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 36.24,
+            "sd": 1.51
+          },
+          "EntGate": {
+            "mean": 42.74,
+            "sd": 0.9
+          },
+          "CHRG_Compat": {
+            "mean": 51.23,
+            "sd": 0.23
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 38.74,
+            "sd": 0.68
+          },
+          "EntGate": {
+            "mean": 45.6,
+            "sd": 0.84
+          },
+          "CHRG_Compat": {
+            "mean": 51.41,
+            "sd": 0.73
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 38.25,
+            "sd": 2.48
+          },
+          "EntGate": {
+            "mean": 46.29,
+            "sd": 1.88
+          },
+          "CHRG_Compat": {
+            "mean": 52.25,
+            "sd": 0.37
+          }
+        }
+      },
+      "Debiased_LLR": {
+        "clean": {
+          "Fix": {
+            "mean": 51.38,
+            "sd": 0.96
+          },
+          "EntGate": {
+            "mean": 51.88,
+            "sd": 0.4
+          },
+          "CHRG_Compat": {
+            "mean": 51.95,
+            "sd": 0.34
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 50.61,
+            "sd": 0.92
+          },
+          "EntGate": {
+            "mean": 51.8,
+            "sd": 0.58
+          },
+          "CHRG_Compat": {
+            "mean": 52.13,
+            "sd": 0.3
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 35.43,
+            "sd": 0.99
+          },
+          "EntGate": {
+            "mean": 42.29,
+            "sd": 0.63
+          },
+          "CHRG_Compat": {
+            "mean": 49.6,
+            "sd": 0.2
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 43.01,
+            "sd": 0.87
+          },
+          "EntGate": {
+            "mean": 47.69,
+            "sd": 0.52
+          },
+          "CHRG_Compat": {
+            "mean": 51.9,
+            "sd": 0.54
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 40.36,
+            "sd": 0.7
+          },
+          "EntGate": {
+            "mean": 47.98,
+            "sd": 0.29
+          },
+          "CHRG_Compat": {
+            "mean": 52.16,
+            "sd": 0.39
+          }
+        }
+      },
+      "ProbMix_MoE": {
+        "clean": {
+          "Fix": {
+            "mean": 51.64,
+            "sd": 0.67
+          },
+          "EntGate": {
+            "mean": 52.18,
+            "sd": 0.2
+          },
+          "CHRG_Compat": {
+            "mean": 52.11,
+            "sd": 0.07
+          }
+        },
+        "err50": {
+          "Fix": {
+            "mean": 42.89,
+            "sd": 0.49
+          },
+          "EntGate": {
+            "mean": 50.55,
+            "sd": 0.33
+          },
+          "CHRG_Compat": {
+            "mean": 52.03,
+            "sd": 0.23
+          }
+        },
+        "drop50": {
+          "Fix": {
+            "mean": 46.77,
+            "sd": 0.99
+          },
+          "EntGate": {
+            "mean": 51.54,
+            "sd": 0.31
+          },
+          "CHRG_Compat": {
+            "mean": 52.16,
+            "sd": 0.37
+          }
+        },
+        "wrong40": {
+          "Fix": {
+            "mean": 44.14,
+            "sd": 1.9
+          },
+          "EntGate": {
+            "mean": 51.0,
+            "sd": 0.59
+          },
+          "CHRG_Compat": {
+            "mean": 52.18,
+            "sd": 0.16
+          }
+        },
+        "perm": {
+          "Fix": {
+            "mean": 39.61,
+            "sd": 2.43
+          },
+          "EntGate": {
+            "mean": 50.29,
+            "sd": 1.01
+          },
+          "CHRG_Compat": {
+            "mean": 52.28,
+            "sd": 0.33
+          }
+        }
+      }
+    }
+  },
+  "wos_e2e_boot_2000": {
+    "clean_CHRG_vs_NoConst": {
+      "diff": 0.83,
+      "ci_lo": 0.31,
+      "ci_hi": 1.44,
+      "p_raw": 0.002,
+      "p_holm": 0.004
+    },
+    "clean_BndAdd_vs_NoConst": {
+      "diff": 0.92,
+      "ci_lo": 0.34,
+      "ci_hi": 1.59,
+      "p_raw": 0.002,
+      "p_holm": 0.004
+    },
+    "err50_CHRG_vs_EntGate": {
+      "diff": 15.3,
+      "ci_lo": 14.53,
+      "ci_hi": 16.34,
+      "p_raw": 0.0,
+      "p_holm": 0.0
+    },
+    "drop50_CHRG_vs_EntGate": {
+      "diff": 48.05,
+      "ci_lo": 47.0,
+      "ci_hi": 48.72,
+      "p_raw": 0.0,
+      "p_holm": 0.0
+    },
+    "wrong40_CHRG_vs_EntGate": {
+      "diff": 31.16,
+      "ci_lo": 30.47,
+      "ci_hi": 31.64,
+      "p_raw": 0.0,
+      "p_holm": 0.0
+    },
+    "perm_CHRG_vs_EntGate": {
+      "diff": 48.49,
+      "ci_lo": 47.4,
+      "ci_hi": 49.52,
+      "p_raw": 0.0,
+      "p_holm": 0.0
+    }
+  },
+  "table14_ep_cases": {
+    "goemotions_forhonor": {
+      "idx": 1104,
+      "text": "r/forhonor leaking again?",
+      "y_main": 7,
+      "pred_nc": 7,
+      "pred_ent": 27,
+      "pred_cal_ep": 27,
+      "g_ent": 0.544,
+      "g_cal_ep": 0.531,
+      "preserved_gold": false
+    },
+    "massive_will_ferrell": {
+      "idx": 2327,
+      "utt": "where was will ferrell seen last night",
+      "g_ent": 0.941,
+      "tok_g_cal_ep": {
+        "where": 0.802,
+        "was": 0.802,
+        "will": 0.068,
+        "ferrell": 0.072,
+        "seen": 0.801,
+        "last": 0.104,
+        "night": 0.183
+      },
+      "gold_spans": [
+        [
+          "date",
+          5,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "nc_spans": [
+        [
+          "date",
+          5,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "ent_spans": [
+        [
+          "date",
+          6,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "cal_ep_spans": [
+        [
+          "date",
+          5,
+          7
+        ],
+        [
+          "person",
+          2,
+          4
+        ]
+      ],
+      "exact_gold_match": true
+    },
+    "massive_christmas": {
+      "idx": 548,
+      "utt": "what day of the week does christmas fall on this year",
+      "g_ent": 0.926,
+      "tok_g_cal_ep": {
+        "what": 0.807,
+        "day": 0.807,
+        "of": 0.807,
+        "the": 0.807,
+        "week": 0.806,
+        "does": 0.807,
+        "christmas": 0.323,
+        "fall": 0.775,
+        "on": 0.807,
+        "this": 0.075,
+        "year": 0.079
+      },
+      "gold_spans": [
+        [
+          "date",
+          9,
+          11
+        ],
+        [
+          "event_name",
+          6,
+          7
+        ]
+      ],
+      "nc_spans": [
+        [
+          "date",
+          9,
+          11
+        ],
+        [
+          "event_name",
+          6,
+          7
+        ]
+      ],
+      "ent_spans": [
+        [
+          "date",
+          6,
+          7
+        ],
+        [
+          "date",
+          9,
+          11
+        ]
+      ],
+      "cal_ep_spans": [
+        [
+          "date",
+          9,
+          11
+        ],
+        [
+          "event_name",
+          6,
+          7
+        ]
+      ],
+      "exact_gold_match": true
+    },
+    "massive_thirteen_eps30": {
+      "idx": 335,
+      "utt": "please play thirteen",
+      "g_ent": 0.742,
+      "tok_g_cal_ep": {
+        "please": 0.857,
+        "play": 0.857,
+        "thirteen": 0.553
+      },
+      "gold_spans": [
+        [
+          "song_name",
+          2,
+          3
+        ]
+      ],
+      "nc_spans": [
+        [
+          "radio_name",
+          2,
+          3
+        ]
+      ],
+      "ent_spans": [
+        [
+          "song_name",
+          2,
+          3
+        ]
+      ],
+      "cal_ep_spans": [
+        [
+          "song_name",
+          2,
+          3
+        ]
+      ],
+      "exact_gold_match": true
+    }
+  }
+}

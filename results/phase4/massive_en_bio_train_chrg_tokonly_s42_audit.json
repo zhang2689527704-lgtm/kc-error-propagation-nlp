@@ -1,0 +1,106 @@
+{
+  "mode": "Train_CHRG_TokOnly",
+  "seed": 42,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 3.5513,
+      "val_intent_acc": 73.73,
+      "val_slot_f1": 46.55,
+      "sec": 29.0
+    },
+    {
+      "epoch": 2,
+      "loss": 1.04,
+      "val_intent_acc": 85.44,
+      "val_slot_f1": 65.92,
+      "sec": 58.6
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6639,
+      "val_intent_acc": 86.62,
+      "val_slot_f1": 72.51,
+      "sec": 88.4
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5044,
+      "val_intent_acc": 88.19,
+      "val_slot_f1": 75.37,
+      "sec": 118.1
+    },
+    {
+      "epoch": 5,
+      "loss": 0.4163,
+      "val_intent_acc": 88.15,
+      "val_slot_f1": 76.8,
+      "sec": 147.8
+    },
+    {
+      "epoch": 6,
+      "loss": 0.3802,
+      "val_intent_acc": 88.44,
+      "val_slot_f1": 77.03,
+      "sec": 177.7
+    }
+  ],
+  "eps": {
+    "eps_00": {
+      "aux_acc": 88.43,
+      "fused_entity_f1": 76.13,
+      "raw_entity_f1": 75.25,
+      "interventions": {
+        "aux_sweep_onehot": {
+          "oracle_0": 76.52,
+          "real": 76.13,
+          "err_30": 74.51,
+          "err_50": 74.16,
+          "err_100": 72.25
+        },
+        "aux_sweep_entpres": {
+          "oracle_0": 76.14,
+          "real": 76.13,
+          "err_30": 74.74,
+          "err_50": 74.7,
+          "err_100": 73.01
+        },
+        "kb_sweep": {
+          "clean_M": 76.13,
+          "drop_50": 74.97,
+          "noise_50": 75.6,
+          "wrong_rows_40": 75.75,
+          "permuted_M": 75.41
+        }
+      }
+    },
+    "eps_30": {
+      "aux_acc": 73.13,
+      "fused_entity_f1": 55.81,
+      "raw_entity_f1": 53.53,
+      "interventions": {
+        "aux_sweep_onehot": {
+          "oracle_0": 57.12,
+          "real": 55.81,
+          "err_30": 55.5,
+          "err_50": 54.83,
+          "err_100": 52.41
+        },
+        "aux_sweep_entpres": {
+          "oracle_0": 56.12,
+          "real": 55.81,
+          "err_30": 55.06,
+          "err_50": 54.83,
+          "err_100": 53.2
+        },
+        "kb_sweep": {
+          "clean_M": 55.81,
+          "drop_50": 54.73,
+          "noise_50": 55.04,
+          "wrong_rows_40": 55.01,
+          "permuted_M": 54.0
+        }
+      }
+    }
+  }
+}

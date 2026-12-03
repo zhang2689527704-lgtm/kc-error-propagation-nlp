@@ -1,0 +1,15 @@
+torch>=2.1.0
+transformers>=4.46.0
+datasets>=3.0.0
+accelerate>=0.34.0
+bitsandbytes>=0.44.0
+huggingface_hub>=0.25.0
+numpy>=1.26.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+pandas>=2.1.0
+matplotlib>=3.8.0
+seqeval>=1.2.2
+jiwer>=3.0.0
+soundfile>=0.12.1
+librosa>=0.10.2

@@ -1,0 +1,34 @@
+# Caches, raw datasets, binary checkpoints, and large NPZ arrays
+.hf_cache/
+data/
+*.npz
+*.npy
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.zip
+
+# Local-only workspace notes, drafts, and private build artifacts
+AGENTS.md
+RESEARCH_PLAN.md
+PREVIOUS_PROJECT_POINTER.md
+pilot_med_triage/
+manuscript/
+manuscript_ieee/
+textcolab.ipynb
+results/*.md
+scripts/sync_*_from_drive.py
+
+# Python & OS noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log
+*.aux
+*.bbl
+*.blg
+*.out

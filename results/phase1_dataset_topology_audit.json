@@ -1,0 +1,71 @@
+{
+  "go_emotions": {
+    "status": "OK",
+    "splits": {
+      "train": 43410,
+      "validation": 5426,
+      "test": 5427
+    },
+    "num_fine_labels": 28,
+    "num_ekman": 7,
+    "num_sentiment": 4,
+    "train_multilabel_rate": 0.1636,
+    "train_single_label_count": 36308,
+    "train_cross_ekman_cooccur_rate": 0.0888,
+    "ekman_to_fine_edges": 28
+  },
+  "massive_en-US": {
+    "status": "OK",
+    "splits": {
+      "test": 2974,
+      "train": 11514,
+      "validation": 2033
+    },
+    "num_scenarios": 18,
+    "num_intents": 60,
+    "num_slots_train": 55,
+    "is_scenario_intent_strict_tree": true,
+    "train_utt_with_slots_rate": 0.6739,
+    "intent_slot_edges_train": 432,
+    "matrix_density": 0.1309,
+    "avg_slots_per_intent": 7.2,
+    "avg_intents_per_slot": 7.85,
+    "slots_shared_across_multiple_intents_pct": 72.7,
+    "test_natural_missing_edge_rate_pct": 0.99
+  },
+  "massive_ru-RU": {
+    "status": "OK",
+    "splits": {
+      "test": 2974,
+      "train": 11514,
+      "validation": 2033
+    },
+    "num_scenarios": 18,
+    "num_intents": 60,
+    "num_slots_train": 54,
+    "is_scenario_intent_strict_tree": true,
+    "train_utt_with_slots_rate": 0.6736,
+    "intent_slot_edges_train": 430,
+    "matrix_density": 0.1327,
+    "avg_slots_per_intent": 7.17,
+    "avg_intents_per_slot": 7.96,
+    "slots_shared_across_multiple_intents_pct": 74.1,
+    "test_natural_missing_edge_rate_pct": 0.99
+  },
+  "wos_46985": {
+    "status": "OK",
+    "splits": {
+      "train": 46985
+    },
+    "columns": [
+      "input_data",
+      "label",
+      "label_level_1",
+      "label_level_2"
+    ],
+    "num_l1": 7,
+    "num_l2": 53,
+    "is_strict_tree": false,
+    "avg_children_per_l1": 7.57
+  }
+}

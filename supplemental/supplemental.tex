@@ -1,0 +1,208 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{\textbf{Supplemental Material for ``When Do Knowledge Constraints Help or Hurt? Causal Error Propagation and Cross-Head Reliability Gating in Noisy Multi-Task NLP''}}
+\author{Man Zhang, Ranqi Zhang, and Yuping Qin}
+\date{}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\begin{document}
+\maketitle
+
+\section{Feature Formulas and Four-View Flip Statistics}
+\label{sec:s1}
+For multiclass \textbf{CHRG-Calib} (7 features): \texttt{compat\_V} $=g_{\text{compat}}$; \texttt{neg\_jsd} $=g_{\text{jsd}}$; \texttt{top1\_cmp} $=(\pi V)_{\arg\max p_{\text{main}}}$; \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{main\_nent} $=1-H(p_{\text{main}})/\log K_m$; \texttt{rel\_mrg} $=(\pi^{(1)}-\pi^{(2)})-(p_{\text{main}}^{(1)}-p_{\text{main}}^{(2)})$; \texttt{cos} $=\cos(p_{\text{main}},\tilde{q})$.
+For BIO \textbf{CHRG-Calib} (6 features): \texttt{tok\_cmp} $=g_{\text{tok}}(x,t)$; \texttt{utt\_cmp} $=g_{\text{utt}}(x)$; \texttt{utt\_cos} $=\cos(\bar{q}_{\text{slot}},\pi M)$ where $\bar{q}_{\text{slot}}=\sum_t q_{\text{slot}}(t,\cdot)$ ($1$ if $\sum_t q_{\text{ent}}(t)<0.25$); \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{tok\_emass} $=q_{\text{ent}}(t)=1-p_{\text{tok}}(t,\texttt{O})$; \texttt{tok\_maxp} $=\max(1-q_{\text{ent}}(t),\max_s q_{\text{slot}}(t,s))$.
+
+Seed-42 validation flip counts (and helpful flip rates) across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}) are: WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547). All seed standard deviations in the main paper and supplemental tables use sample standard deviation ($\mathrm{ddof}=1$) across $S=3$ or $S=5$ seed means, with exact $K=10$ KB draws and $2{,}000$-replicate Holm--Bonferroni paired bootstraps.
+
+\section{Complementary Baselines and Gate Strengths}
+Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~II (removing duplicated \texttt{MainAn} and redundant \texttt{CstAll} on multiclass) alongside per-regime mean gate strengths $\mathbb{E}[g]$.
+
+\begin{table*}[t]
+\centering
+\caption{Deduplicated Complementary Baselines (3-Seed Mean, $K=10$ KB, EP Aux Errors) and Per-Regime Mean Gate Strengths $\mathbb{E}[g]$.}
+\label{tab:s_full}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc|ccccc}
+\toprule
+ & & \multicolumn{7}{c|}{\textbf{Complementary Baselines}} & \multicolumn{5}{c}{\textbf{Mean Gate $\mathbb{E}[g]$ (BIO: $q_{\text{ent}}\ge 0.2$)}} \\
+\textbf{Dataset} & \textbf{Regime} & \textbf{HardM} & \textbf{LogBar} & \textbf{CstAll}$^\star$ & \textbf{CalEnt} & \textbf{MainCal} & \textbf{2Feat} & \textbf{ClnVal} & \textbf{EntG} & \textbf{CstG} & \textbf{MainAn} & \textbf{Cmp} & \textbf{Calib} \\
+\midrule
+\multirow{6}{*}{WOS}
+  & Real ($\epsilon=0\%$) & 77.05 & 76.82 & --- & 77.59 & 77.40 & 76.88 & 77.51 & .86 & .61 & .16 & .88 & .61 \\
+  & Real ($\epsilon=30\%$) & 67.89 & 67.87 & --- & 68.77 & 68.47 & 67.97 & 68.70 & .83 & .61 & .22 & .84 & .65 \\
+  & Err 50\% (EP) & 44.20 & 71.77 & --- & 77.55 & 76.91 & 76.88 & 77.46 & .86 & .61 & .16 & .48 & .40 \\
+  & KB Drop 50\% & 28.44 & 29.34 & --- & 74.13 & 74.10 & 74.50 & 75.87 & .86 & .61 & .16 & .44 & .32 \\
+  & KB Wrong 40\% & 41.60 & 50.72 & --- & 76.01 & 75.94 & 76.25 & 77.09 & .86 & .61 & .16 & .53 & .41 \\
+  & KB Permuted & 0.77 & 61.22 & --- & 76.58 & 75.82 & 76.79 & 77.32 & .86 & .61 & .16 & .03 & .12 \\
+\midrule
+\multirow{6}{*}{GoE}
+  & Real ($\epsilon=0\%$) & 51.43 & 47.28 & --- & 51.38 & 50.45 & 50.34 & 51.95 & .68 & .39 & .30 & .68 & .40 \\
+  & Real ($\epsilon=30\%$) & 44.43 & 39.76 & --- & 43.26 & 43.43 & 43.25 & 44.08 & .69 & .39 & .28 & .69 & .43 \\
+  & Err 50\% (EP) & 39.11 & 36.34 & --- & 51.05 & 50.37 & 50.28 & 49.14 & .68 & .39 & .30 & .43 & .37 \\
+  & KB Drop 50\% & 24.17 & 29.31 & --- & 49.28 & 48.61 & 48.84 & 44.49 & .68 & .39 & .30 & .51 & .26 \\
+  & KB Wrong 40\% & 25.10 & 26.35 & --- & 47.38 & 47.00 & 47.90 & 39.61 & .68 & .39 & .30 & .39 & .25 \\
+  & KB Permuted & 2.00 & 22.40 & --- & 49.46 & 49.12 & 49.67 & 44.61 & .68 & .39 & .30 & .05 & .15 \\
+\midrule
+\multirow{6}{*}{MAS.\,en}
+  & Real ($\epsilon=0\%$) & 73.85 & 72.54 & 73.01 & 73.57 & 73.62 & 73.52 & 73.84 & .90 & .25 & .19 & .88 & .26 \\
+  & Real ($\epsilon=30\%$) & 54.46 & 54.11 & 54.33 & 54.82 & 54.63 & 54.51 & 54.75 & .82 & .25 & .29 & .80 & .40 \\
+  & Err 50\% (EP) & 69.73 & 69.07 & 71.11 & 73.19 & 73.09 & 73.03 & 72.97 & .90 & .25 & .19 & .80 & .25 \\
+  & KB Drop 50\% & 45.06 & 58.89 & 66.28 & 72.96 & 72.98 & 72.95 & 71.97 & .90 & .25 & .19 & .44 & .23 \\
+  & KB Wrong 40\% & 62.52 & 66.66 & 70.08 & 73.27 & 73.29 & 73.24 & 72.86 & .90 & .25 & .19 & .67 & .24 \\
+  & KB Permuted & 35.41 & 48.50 & 62.12 & 72.81 & 73.07 & 73.14 & 70.98 & .90 & .25 & .19 & .31 & .23 \\
+\midrule
+\multirow{6}{*}{MAS.\,ru}
+  & Real ($\epsilon=0\%$) & 69.46 & 68.03 & 68.34 & 69.14 & 69.04 & 68.73 & 69.17 & .88 & .27 & .21 & .87 & .28 \\
+  & Real ($\epsilon=30\%$) & 56.41 & 55.92 & 56.21 & 56.43 & 56.27 & 56.22 & 56.36 & .82 & .27 & .27 & .82 & .37 \\
+  & Err 50\% (EP) & 66.05 & 65.48 & 66.84 & 69.00 & 68.97 & 68.60 & 68.75 & .88 & .27 & .21 & .80 & .28 \\
+  & KB Drop 50\% & 43.35 & 54.53 & 61.03 & 68.64 & 68.54 & 68.59 & 67.93 & .88 & .27 & .21 & .44 & .25 \\
+  & KB Wrong 40\% & 59.28 & 62.14 & 65.09 & 68.97 & 68.84 & 68.71 & 68.48 & .88 & .27 & .21 & .66 & .27 \\
+  & KB Permuted & 33.98 & 43.12 & 55.30 & 68.55 & 68.50 & 68.76 & 66.82 & .88 & .27 & .21 & .31 & .27 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+{\scriptsize $^\star$CstAll differs from main Table~II ConstGate only on BIO (raw all-token $.71/.72$ inflated by inert \texttt{O} tokens vs.\ entity-candidate $.25/.27$).}
+\end{table*}
+
+\section{Full Logistic Weights, Feature Ablations, and Sensitivity}
+Tables~\ref{tab:s_weights} and~\ref{tab:s_ablation} report full 7/6-feature standardized logistic weights, feature-group ablations, and the $(\gamma,p)$ sensitivity sweep. Table~\ref{tab:s_boot} reports all 24 rows of exact $K=10$ post-hoc paired bootstrap CIs ($m=6$ Holm--Bonferroni, $2{,}000$ replicates).
+
+\begin{table*}[t]
+\centering
+\caption{Standardized Logistic Weights of Full 7/6-Feature CHRG-Calib Across All 12 Core Runs.}
+\label{tab:s_weights}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\multicolumn{10}{l}{\textbf{Panel A: Multiclass Benchmarks (WOS-46985 \& GoEmotions)}} \\
+\textbf{Dataset} & \textbf{Seed} & \textbf{Val Flips} & \textbf{Bias} & \texttt{compat\_V} & \texttt{neg\_jsd} & \texttt{top1\_cmp} & \texttt{aux\_nent} & \texttt{main\_nent} & \texttt{rel\_mrg} / \texttt{cos} \\
+\midrule
+\multirow{3}{*}{WOS-46985}
+  & s42 & 3,908 & $-1.15$ & $\mathbf{+1.08}$ & $+0.71$ & $-0.51$ & $-0.39$ & $-0.40$ & $+0.13$ / $-0.42$ \\
+  & s43 & 3,520 & $-1.30$ & $\mathbf{+1.05}$ & $+0.69$ & $-0.45$ & $-0.65$ & $-0.35$ & $+0.22$ / $-0.52$ \\
+  & s44 & 3,909 & $-1.17$ & $\mathbf{+1.34}$ & $+0.65$ & $-0.71$ & $-0.61$ & $-0.26$ & $+0.33$ / $-0.65$ \\
+\midrule
+\multirow{3}{*}{GoEmotions}
+  & s42 & 3,059 & $-0.12$ & $-0.09$ & $\mathbf{+1.34}$ & $-0.21$ & $-0.51$ & $+0.31$ & $+0.46$ / $-0.41$ \\
+  & s43 & 3,660 & $-0.13$ & $-0.21$ & $\mathbf{+1.31}$ & $-0.34$ & $-0.13$ & $+0.10$ & $+0.22$ / $-0.06$ \\
+  & s44 & 4,723 & $-0.32$ & $+0.25$ & $\mathbf{+1.46}$ & $-0.30$ & $-0.78$ & $+0.24$ & $+0.32$ / $-0.71$ \\
+\midrule
+\multicolumn{10}{l}{\textbf{Panel B: Token-Level BIO Benchmarks (MASSIVE en-US \& ru-RU)}} \\
+\textbf{Dataset} & \textbf{Seed} & \textbf{Val Flips} & \textbf{Bias} & \texttt{tok\_cmp} & \texttt{utt\_cmp} & \texttt{utt\_cos} & \texttt{aux\_nent} & \texttt{tok\_emass} & \texttt{tok\_maxp} \\
+\midrule
+\multirow{3}{*}{MASSIVE en}
+  & s42 & 1,531 & $-0.24$ & $+0.14$ & $+0.02$ & $+0.01$ & $-0.24$ & $-0.35$ & $\mathbf{-0.63}$ \\
+  & s43 & 1,719 & $-0.23$ & $-0.09$ & $+0.06$ & $+0.09$ & $-0.17$ & $-0.39$ & $\mathbf{-0.59}$ \\
+  & s44 & 1,811 & $-0.27$ & $-0.01$ & $+0.20$ & $-0.07$ & $-0.43$ & $-0.42$ & $\mathbf{-0.46}$ \\
+\midrule
+\multirow{3}{*}{MASSIVE ru}
+  & s42 & 1,547 & $-0.17$ & $+0.32$ & $-0.06$ & $-0.07$ & $-0.29$ & $\mathbf{-0.37}$ & $-0.34$ \\
+  & s43 & 1,737 & $-0.21$ & $+0.35$ & $-0.04$ & $-0.18$ & $-0.37$ & $-0.35$ & $\mathbf{-0.43}$ \\
+  & s44 & 1,924 & $-0.21$ & $-0.17$ & $+0.21$ & $-0.12$ & $-0.33$ & $\mathbf{-0.64}$ & $-0.30$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Feature-Group Ablation of CHRG-Calib ($\epsilon=0\%$, EP Aux Errors, $K=10$ KB Draws) and 24-Setting $(\gamma,p)$ Sensitivity Sweep.}
+\label{tab:s_ablation}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc|llcccccc}
+\toprule
+\multicolumn{7}{c|}{\textbf{Feature-Group Ablation}} & \multicolumn{8}{c}{\textbf{$(\gamma,p)$ Sensitivity (CHRG-Calib beats EntGate in 48/48 stress cells)}} \\
+\textbf{DS} & \textbf{Group} & \textbf{FlipAUC} & \textbf{Ora0} & \textbf{Err50} & \textbf{Dr50} & \textbf{Wr40} & \textbf{DS} & \textbf{Setting} & \multicolumn{2}{c}{\textbf{Ora0}} & \multicolumn{2}{c}{\textbf{Err50}} & \multicolumn{2}{c}{\textbf{Wr40}} \\
+ & & & & & & & & & Ent & Cal & Ent & Cal & Ent & Cal \\
+\midrule
+\multirow{4}{*}{WOS}
+  & AuxEnt & \textbf{.518} & 78.50 & \textbf{77.55} & \textbf{74.13} & 76.01 & \multirow{4}{*}{WOS} & $\gamma{=}.5,p{=}2$ & 77.85 & \textbf{78.07} & 77.25 & \textbf{77.37} & 75.65 & \textbf{76.88} \\
+  & MainUnc & .482 & \textbf{78.59} & 76.91 & 74.10 & 75.94 & & $\gamma{=}1,p{=}2$ & \textbf{78.19} & 78.15 & 73.68 & \textbf{76.76} & 51.97 & \textbf{76.23} \\
+  & CrossH & .445 & 78.07 & 76.79 & 73.74 & \textbf{76.34} & & $\gamma{=}2,p{=}2$ & \textbf{79.00} & 77.87 & 48.20 & \textbf{75.64} & 42.44 & \textbf{75.13} \\
+  & Full & .444 & 78.15 & 76.76 & 74.09 & 76.23 & & $\gamma{=}1,p{=}3$ & \textbf{78.19} & 78.10 & 73.68 & \textbf{76.91} & 51.97 & \textbf{76.47} \\
+\midrule
+\multirow{4}{*}{GoE}
+  & AuxEnt & .544 & 53.74 & \textbf{51.05} & 49.28 & 47.38 & \multirow{4}{*}{GoE} & $\gamma{=}.5,p{=}2$ & 53.39 & \textbf{53.92} & 51.63 & \textbf{51.74} & 42.36 & \textbf{50.87} \\
+  & MainUnc & .516 & 52.82 & 50.37 & 48.61 & 47.00 & & $\gamma{=}1,p{=}2$ & \textbf{55.52} & 53.73 & 42.41 & \textbf{50.00} & 29.81 & \textbf{49.36} \\
+  & CrossH & \textbf{.547} & \textbf{54.03} & 50.26 & \textbf{49.58} & \textbf{49.86} & & $\gamma{=}2,p{=}2$ & 53.13 & \textbf{53.46} & 33.82 & \textbf{47.73} & 24.18 & \textbf{46.97} \\
+  & Full & .546 & 53.73 & 50.00 & 49.30 & 49.36 & & $\gamma{=}1,p{=}3$ & \textbf{55.52} & 54.34 & 42.41 & \textbf{51.28} & 29.81 & \textbf{50.82} \\
+\midrule
+\multirow{4}{*}{en}
+  & AuxEnt & .595 & 73.72 & \textbf{73.19} & 72.96 & 73.27 & \multirow{4}{*}{en} & $\gamma{=}.5,p{=}2$ & 73.61 & \textbf{73.88} & 72.47 & \textbf{73.43} & 72.30 & \textbf{73.60} \\
+  & MainUnc & \textbf{.655} & \textbf{73.84} & 73.09 & 72.98 & 73.29 & & $\gamma{=}1,p{=}2$ & 73.10 & \textbf{73.81} & 69.52 & \textbf{73.13} & 67.33 & \textbf{73.31} \\
+  & CrossH & .472 & 73.58 & 73.11 & 72.97 & 73.29 & & $\gamma{=}2,p{=}2$ & 71.52 & \textbf{73.49} & 66.16 & \textbf{72.62} & 60.58 & \textbf{72.76} \\
+  & Full & .650 & 73.81 & 73.13 & \textbf{73.06} & \textbf{73.31} & & $\gamma{=}1,p{=}3$ & 73.10 & \textbf{73.93} & 69.52 & \textbf{73.40} & 67.33 & \textbf{73.60} \\
+\midrule
+\multirow{4}{*}{ru}
+  & AuxEnt & .603 & \textbf{69.31} & 69.00 & 68.64 & \textbf{68.97} & \multirow{4}{*}{ru} & $\gamma{=}.5,p{=}2$ & 69.06 & \textbf{69.37} & 67.94 & \textbf{69.21} & 67.57 & \textbf{69.24} \\
+  & MainUnc & .651 & 69.23 & 68.97 & 68.54 & 68.84 & & $\gamma{=}1,p{=}2$ & 68.64 & \textbf{69.18} & 65.85 & \textbf{69.03} & 62.82 & \textbf{68.87} \\
+  & CrossH & .409 & 68.91 & 68.71 & \textbf{68.69} & 68.77 & & $\gamma{=}2,p{=}2$ & 67.36 & \textbf{68.97} & 62.50 & \textbf{68.17} & 56.83 & \textbf{68.22} \\
+  & Full & \textbf{.655} & 69.18 & \textbf{69.03} & \textbf{68.69} & 68.87 & & $\gamma{=}1,p{=}3$ & 68.64 & \textbf{69.43} & 65.85 & \textbf{69.27} & 62.82 & \textbf{69.23} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 24-Row Exact $K=10$ Dataset-Level Paired Bootstrap 95\% CIs ($2{,}000$ Replicates, $m=6$ Holm--Bonferroni) for Post-Hoc CHRG-Calib Minus EntGate and Minus Temp-Ent.}
+\label{tab:s_boot}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset (Metric)} & \textbf{Regime ($m=6$, $K=10$ KB)} & \textbf{CHRG-Calib $-$ EntGate [95\% CI] (pp)} & $p_{\text{holm}}$ & \textbf{CHRG-Calib $-$ Temp-Ent [95\% CI] (pp)} & $p_{\text{holm}}$ \\
+\midrule
+\multirow{6}{*}{WOS-46985 (Macro-F1)}
+  & \texttt{eps00\_err50\_ep} & $+3.07\;[+2.51,+3.61]$ & $<0.001$ & $+1.92\;[+1.39,+2.40]$ & $<0.001$ \\
+  & \texttt{eps00\_drop50} & $+44.58\;[+43.61,+45.11]$ & $<0.001$ & $+44.47\;[+43.49,+45.00]$ & $<0.001$ \\
+  & \texttt{eps00\_wrong40} & $+24.26\;[+23.64,+24.63]$ & $<0.001$ & $+23.50\;[+22.88,+23.86]$ & $<0.001$ \\
+  & \texttt{eps00\_perm} & $+9.14\;[+8.35,+9.79]$ & $<0.001$ & $+5.87\;[+5.10,+6.47]$ & $<0.001$ \\
+  & \texttt{eps30\_real} & $-0.03\;[-0.24,+0.18]$ & $0.746$ & $-0.04\;[-0.26,+0.16]$ & $0.654$ \\
+  & \texttt{eps30\_wrong40} & $+21.27\;[+20.66,+21.64]$ & $<0.001$ & $+20.58\;[+19.99,+20.95]$ & $<0.001$ \\
+\midrule
+\multirow{6}{*}{GoEmotions (Macro-F1)}
+  & \texttt{eps00\_err50\_ep} & $+7.59\;[+6.31,+8.94]$ & $<0.001$ & $+3.24\;[+2.22,+4.34]$ & $<0.001$ \\
+  & \texttt{eps00\_drop50} & $+14.27\;[+13.50,+15.35]$ & $<0.001$ & $+9.86\;[+9.18,+10.75]$ & $<0.001$ \\
+  & \texttt{eps00\_wrong40} & $+19.54\;[+18.40,+20.82]$ & $<0.001$ & $+17.34\;[+16.31,+18.53]$ & $<0.001$ \\
+  & \texttt{eps00\_perm} & $+15.14\;[+13.83,+16.76]$ & $<0.001$ & $+5.22\;[+4.20,+6.33]$ & $<0.001$ \\
+  & \texttt{eps30\_real} & $+0.09\;[-0.58,+0.73]$ & $0.751$ & $-0.19\;[-0.88,+0.44]$ & $0.595$ \\
+  & \texttt{eps30\_wrong40} & $+16.28\;[+15.18,+17.51]$ & $<0.001$ & $+14.37\;[+13.38,+15.44]$ & $<0.001$ \\
+\midrule
+\multirow{6}{*}{MASSIVE en (Entity-F1)}
+  & \texttt{eps00\_err50\_ep} & $+3.61\;[+2.93,+4.26]$ & $<0.001$ & $+3.71\;[+3.05,+4.37]$ & $<0.001$ \\
+  & \texttt{eps00\_drop50} & $+12.75\;[+12.09,+13.50]$ & $<0.001$ & $+13.18\;[+12.50,+13.93]$ & $<0.001$ \\
+  & \texttt{eps00\_wrong40} & $+5.98\;[+5.46,+6.52]$ & $<0.001$ & $+6.14\;[+5.62,+6.68]$ & $<0.001$ \\
+  & \texttt{eps00\_perm} & $+21.69\;[+20.40,+23.02]$ & $<0.001$ & $+22.33\;[+21.03,+23.69]$ & $<0.001$ \\
+  & \texttt{eps30\_real} & $+0.54\;[+0.22,+0.86]$ & $0.001$ & $+0.56\;[+0.24,+0.88]$ & $0.001$ \\
+  & \texttt{eps30\_wrong40} & $+4.24\;[+3.80,+4.70]$ & $<0.001$ & $+4.37\;[+3.93,+4.82]$ & $<0.001$ \\
+\midrule
+\multirow{6}{*}{MASSIVE ru (Entity-F1)}
+  & \texttt{eps00\_err50\_ep} & $+3.18\;[+2.58,+3.79]$ & $<0.001$ & $+3.41\;[+2.76,+4.04]$ & $<0.001$ \\
+  & \texttt{eps00\_drop50} & $+12.57\;[+11.89,+13.31]$ & $<0.001$ & $+13.57\;[+12.87,+14.32]$ & $<0.001$ \\
+  & \texttt{eps00\_wrong40} & $+6.04\;[+5.54,+6.54]$ & $<0.001$ & $+6.39\;[+5.88,+6.91]$ & $<0.001$ \\
+  & \texttt{eps00\_perm} & $+21.96\;[+20.65,+23.33]$ & $<0.001$ & $+23.42\;[+22.10,+24.81]$ & $<0.001$ \\
+  & \texttt{eps30\_real} & $+0.23\;[-0.10,+0.53]$ & $0.154$ & $+0.31\;[-0.02,+0.63]$ & $0.063$ \\
+  & \texttt{eps30\_wrong40} & $+4.49\;[+4.03,+4.96]$ & $<0.001$ & $+4.77\;[+4.31,+5.25]$ & $<0.001$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\end{document}

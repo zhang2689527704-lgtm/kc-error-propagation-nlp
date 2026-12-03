@@ -1,0 +1,6222 @@
+{
+  "wos_46985": {
+    "n_seeds": 3,
+    "calib_coefs": {
+      "s42": {
+        "n_val_flips": 4923,
+        "val_helpful_rate": 0.076,
+        "weights": {
+          "compat_V": 0.9963,
+          "neg_jsd": 0.152,
+          "top1_compat": -0.4531,
+          "aux_neg_ent": 0.4084,
+          "main_neg_ent": -1.3833,
+          "rel_margin": -0.3642,
+          "cos_sim": -0.1161
+        },
+        "bias": -0.9341
+      },
+      "s43": {
+        "n_val_flips": 4549,
+        "val_helpful_rate": 0.082,
+        "weights": {
+          "compat_V": 1.0246,
+          "neg_jsd": 0.1781,
+          "top1_compat": -0.5055,
+          "aux_neg_ent": 0.2766,
+          "main_neg_ent": -1.3442,
+          "rel_margin": -0.3097,
+          "cos_sim": -0.1591
+        },
+        "bias": -0.9729
+      },
+      "s44": {
+        "n_val_flips": 4895,
+        "val_helpful_rate": 0.0746,
+        "weights": {
+          "compat_V": 1.3424,
+          "neg_jsd": 0.0084,
+          "top1_compat": -0.6422,
+          "aux_neg_ent": 0.14,
+          "main_neg_ent": -1.2358,
+          "rel_margin": -0.1515,
+          "cos_sim": -0.3413
+        },
+        "bias": -0.9689
+      }
+    },
+    "reliability": {
+      "eps_00": {
+        "aux_acc": 89.76,
+        "aux_acc_sd": 0.01,
+        "main_f1": 77.4,
+        "main_f1_sd": 0.37,
+        "shared_err_pct": 41.96,
+        "shared_err_pct_sd": 0.64,
+        "hc80": 43.35,
+        "hc80_sd": 1.53,
+        "hc90": 26.87,
+        "hc90_sd": 1.59,
+        "auroc_aux_ent": 0.8739,
+        "auroc_aux_ent_sd": 0.003,
+        "auroc_aux_cmp": 0.8856,
+        "auroc_aux_cmp_sd": 0.0012,
+        "auroc_flip_ent": 0.4824,
+        "auroc_flip_ent_sd": 0.0401,
+        "auroc_flip_cmp": 0.4795,
+        "auroc_flip_cmp_sd": 0.0378,
+        "auroc_flip_jsd": 0.4963,
+        "auroc_flip_jsd_sd": 0.0409,
+        "auroc_flip_cal": 0.4475,
+        "auroc_flip_cal_sd": 0.0321
+      },
+      "eps_05": {
+        "aux_acc": 89.14,
+        "aux_acc_sd": 0.07,
+        "main_f1": 75.75,
+        "main_f1_sd": 0.36,
+        "shared_err_pct": 41.49,
+        "shared_err_pct_sd": 0.42,
+        "hc80": 44.68,
+        "hc80_sd": 2.51,
+        "hc90": 27.25,
+        "hc90_sd": 1.75,
+        "auroc_aux_ent": 0.8703,
+        "auroc_aux_ent_sd": 0.0021,
+        "auroc_aux_cmp": 0.88,
+        "auroc_aux_cmp_sd": 0.0013,
+        "auroc_flip_ent": 0.4156,
+        "auroc_flip_ent_sd": 0.0981,
+        "auroc_flip_cmp": 0.404,
+        "auroc_flip_cmp_sd": 0.0709,
+        "auroc_flip_jsd": 0.5465,
+        "auroc_flip_jsd_sd": 0.0493,
+        "auroc_flip_cal": 0.4704,
+        "auroc_flip_cal_sd": 0.0964
+      },
+      "eps_10": {
+        "aux_acc": 88.37,
+        "aux_acc_sd": 0.19,
+        "main_f1": 74.27,
+        "main_f1_sd": 0.38,
+        "shared_err_pct": 41.11,
+        "shared_err_pct_sd": 1.06,
+        "hc80": 43.69,
+        "hc80_sd": 1.32,
+        "hc90": 27.1,
+        "hc90_sd": 1.93,
+        "auroc_aux_ent": 0.8574,
+        "auroc_aux_ent_sd": 0.0007,
+        "auroc_aux_cmp": 0.868,
+        "auroc_aux_cmp_sd": 0.0027,
+        "auroc_flip_ent": 0.4742,
+        "auroc_flip_ent_sd": 0.0771,
+        "auroc_flip_cmp": 0.4844,
+        "auroc_flip_cmp_sd": 0.0839,
+        "auroc_flip_jsd": 0.5066,
+        "auroc_flip_jsd_sd": 0.0532,
+        "auroc_flip_cal": 0.4073,
+        "auroc_flip_cal_sd": 0.0545
+      },
+      "eps_20": {
+        "aux_acc": 86.86,
+        "aux_acc_sd": 0.14,
+        "main_f1": 70.36,
+        "main_f1_sd": 0.11,
+        "shared_err_pct": 41.17,
+        "shared_err_pct_sd": 0.54,
+        "hc80": 44.88,
+        "hc80_sd": 1.35,
+        "hc90": 27.82,
+        "hc90_sd": 1.18,
+        "auroc_aux_ent": 0.8445,
+        "auroc_aux_ent_sd": 0.0051,
+        "auroc_aux_cmp": 0.8536,
+        "auroc_aux_cmp_sd": 0.0036,
+        "auroc_flip_ent": 0.4188,
+        "auroc_flip_ent_sd": 0.0168,
+        "auroc_flip_cmp": 0.43,
+        "auroc_flip_cmp_sd": 0.0295,
+        "auroc_flip_jsd": 0.4477,
+        "auroc_flip_jsd_sd": 0.0394,
+        "auroc_flip_cal": 0.4198,
+        "auroc_flip_cal_sd": 0.0484
+      },
+      "eps_30": {
+        "aux_acc": 85.46,
+        "aux_acc_sd": 0.11,
+        "main_f1": 68.66,
+        "main_f1_sd": 0.22,
+        "shared_err_pct": 41.59,
+        "shared_err_pct_sd": 0.52,
+        "hc80": 44.12,
+        "hc80_sd": 2.49,
+        "hc90": 26.31,
+        "hc90_sd": 1.69,
+        "auroc_aux_ent": 0.8387,
+        "auroc_aux_ent_sd": 0.0063,
+        "auroc_aux_cmp": 0.8485,
+        "auroc_aux_cmp_sd": 0.0056,
+        "auroc_flip_ent": 0.4072,
+        "auroc_flip_ent_sd": 0.0373,
+        "auroc_flip_cmp": 0.3907,
+        "auroc_flip_cmp_sd": 0.0519,
+        "auroc_flip_jsd": 0.498,
+        "auroc_flip_jsd_sd": 0.0258,
+        "auroc_flip_cal": 0.4669,
+        "auroc_flip_cal_sd": 0.0645
+      }
+    },
+    "phase_boundary_zero_crossing_aux_err_pct": {
+      "eps_00": {
+        "HardMask": 6.4,
+        "LogBarrier_Fix": 5.7,
+        "BoundedAdd": 66.7,
+        "EntGate": 5.7,
+        "CHRG_Compat": 32.3,
+        "CHRG_Hybrid": 37.8,
+        "CHRG_Calib": 26.6
+      },
+      "eps_05": {
+        "HardMask": 6.8,
+        "LogBarrier_Fix": 6.2,
+        "BoundedAdd": 73.2,
+        "EntGate": 6.2,
+        "CHRG_Compat": 33.8,
+        "CHRG_Hybrid": 36.8,
+        "CHRG_Calib": 27.6
+      },
+      "eps_10": {
+        "HardMask": 7.1,
+        "LogBarrier_Fix": 6.6,
+        "BoundedAdd": 65.2,
+        "EntGate": 6.6,
+        "CHRG_Compat": 31.2,
+        "CHRG_Hybrid": 38.3,
+        "CHRG_Calib": 28.7
+      },
+      "eps_20": {
+        "HardMask": 8.3,
+        "LogBarrier_Fix": 7.2,
+        "BoundedAdd": 35.3,
+        "EntGate": 7.2,
+        "CHRG_Compat": 35.4,
+        "CHRG_Hybrid": 41.9,
+        "CHRG_Calib": 27.0
+      },
+      "eps_30": {
+        "HardMask": 8.8,
+        "LogBarrier_Fix": 8.0,
+        "BoundedAdd": 38.5,
+        "EntGate": 8.0,
+        "CHRG_Compat": 33.0,
+        "CHRG_Hybrid": 36.6,
+        "CHRG_Calib": 27.3
+      }
+    },
+    "key_regimes": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 77.05,
+          "sd": 0.23,
+          "seeds": [
+            77.05,
+            77.27,
+            76.82
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.45,
+          "sd": 0.34,
+          "seeds": [
+            77.3,
+            77.84,
+            77.2
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 76.82,
+          "sd": 0.32,
+          "seeds": [
+            76.95,
+            77.07,
+            76.46
+          ]
+        },
+        "EntGate": {
+          "mean": 76.89,
+          "sd": 0.31,
+          "seeds": [
+            76.82,
+            77.23,
+            76.62
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 77.48,
+          "sd": 0.3,
+          "seeds": [
+            77.53,
+            77.75,
+            77.15
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 76.99,
+          "sd": 0.26,
+          "seeds": [
+            76.8,
+            77.28,
+            76.87
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.39,
+          "sd": 0.17,
+          "seeds": [
+            77.38,
+            77.57,
+            77.22
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 76.88,
+          "sd": 0.24,
+          "seeds": [
+            76.94,
+            77.09,
+            76.63
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 78.73,
+          "sd": 0.28,
+          "seeds": [
+            78.89,
+            78.9,
+            78.4
+          ]
+        }
+      },
+      "eps00_err30": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 59.56,
+          "sd": 0.18,
+          "seeds": [
+            59.45,
+            59.47,
+            59.77
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.53,
+          "sd": 0.33,
+          "seeds": [
+            77.29,
+            77.91,
+            77.38
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 59.3,
+          "sd": 0.36,
+          "seeds": [
+            59.01,
+            59.19,
+            59.7
+          ]
+        },
+        "EntGate": {
+          "mean": 59.3,
+          "sd": 0.36,
+          "seeds": [
+            59.01,
+            59.19,
+            59.7
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 77.98,
+          "sd": 0.02,
+          "seeds": [
+            78.0,
+            77.96,
+            77.99
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 77.53,
+          "sd": 0.15,
+          "seeds": [
+            77.39,
+            77.52,
+            77.68
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.84,
+          "sd": 0.08,
+          "seeds": [
+            77.75,
+            77.92,
+            77.85
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 77.0,
+          "sd": 0.24,
+          "seeds": [
+            76.8,
+            77.26,
+            76.94
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 81.85,
+          "sd": 0.16,
+          "seeds": [
+            81.87,
+            81.99,
+            81.68
+          ]
+        }
+      },
+      "eps00_err50": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 44.2,
+          "sd": 0.35,
+          "seeds": [
+            44.49,
+            44.31,
+            43.81
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.47,
+          "sd": 0.4,
+          "seeds": [
+            77.23,
+            77.93,
+            77.25
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 43.92,
+          "sd": 0.05,
+          "seeds": [
+            43.98,
+            43.9,
+            43.87
+          ]
+        },
+        "EntGate": {
+          "mean": 43.92,
+          "sd": 0.05,
+          "seeds": [
+            43.98,
+            43.9,
+            43.87
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 76.47,
+          "sd": 0.28,
+          "seeds": [
+            76.41,
+            76.77,
+            76.23
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 76.26,
+          "sd": 0.45,
+          "seeds": [
+            75.98,
+            76.78,
+            76.03
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 76.74,
+          "sd": 0.4,
+          "seeds": [
+            76.59,
+            77.2,
+            76.44
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 74.75,
+          "sd": 0.45,
+          "seeds": [
+            74.67,
+            75.24,
+            74.34
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 80.94,
+          "sd": 0.33,
+          "seeds": [
+            80.69,
+            81.31,
+            80.83
+          ]
+        }
+      },
+      "eps00_drop50": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 29.47,
+          "sd": 2.46,
+          "seeds": [
+            27.04,
+            31.97,
+            29.39
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.38,
+          "sd": 0.31,
+          "seeds": [
+            77.19,
+            77.74,
+            77.2
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 30.35,
+          "sd": 2.47,
+          "seeds": [
+            27.97,
+            32.9,
+            30.18
+          ]
+        },
+        "EntGate": {
+          "mean": 30.79,
+          "sd": 2.69,
+          "seeds": [
+            28.34,
+            33.66,
+            30.36
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 75.09,
+          "sd": 0.39,
+          "seeds": [
+            75.26,
+            75.36,
+            74.64
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 76.14,
+          "sd": 0.28,
+          "seeds": [
+            76.07,
+            76.46,
+            75.91
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 76.51,
+          "sd": 0.31,
+          "seeds": [
+            76.23,
+            76.84,
+            76.45
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.84,
+          "sd": 0.43,
+          "seeds": [
+            74.15,
+            74.03,
+            73.34
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 81.4,
+          "sd": 0.29,
+          "seeds": [
+            81.07,
+            81.6,
+            81.52
+          ]
+        }
+      },
+      "eps00_noise50": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 43.04,
+          "sd": 0.12,
+          "seeds": [
+            43.06,
+            43.15,
+            42.92
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.45,
+          "sd": 0.36,
+          "seeds": [
+            77.26,
+            77.86,
+            77.22
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 76.64,
+          "sd": 0.33,
+          "seeds": [
+            76.73,
+            76.93,
+            76.28
+          ]
+        },
+        "EntGate": {
+          "mean": 76.88,
+          "sd": 0.29,
+          "seeds": [
+            76.89,
+            77.16,
+            76.59
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 77.54,
+          "sd": 0.19,
+          "seeds": [
+            77.46,
+            77.76,
+            77.39
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 77.56,
+          "sd": 0.25,
+          "seeds": [
+            77.43,
+            77.85,
+            77.4
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.5,
+          "sd": 0.25,
+          "seeds": [
+            77.41,
+            77.79,
+            77.31
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 76.92,
+          "sd": 0.23,
+          "seeds": [
+            77.02,
+            77.08,
+            76.66
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 78.97,
+          "sd": 0.33,
+          "seeds": [
+            79.12,
+            79.2,
+            78.59
+          ]
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 41.19,
+          "sd": 13.28,
+          "seeds": [
+            47.96,
+            49.72,
+            25.88
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.42,
+          "sd": 0.34,
+          "seeds": [
+            77.25,
+            77.82,
+            77.21
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 42.03,
+          "sd": 13.68,
+          "seeds": [
+            48.89,
+            50.92,
+            26.28
+          ]
+        },
+        "EntGate": {
+          "mean": 42.39,
+          "sd": 13.95,
+          "seeds": [
+            49.36,
+            51.48,
+            26.33
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 76.79,
+          "sd": 0.18,
+          "seeds": [
+            76.8,
+            76.96,
+            76.6
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 76.89,
+          "sd": 0.04,
+          "seeds": [
+            76.86,
+            76.89,
+            76.93
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.2,
+          "sd": 0.14,
+          "seeds": [
+            77.03,
+            77.31,
+            77.24
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 75.74,
+          "sd": 0.73,
+          "seeds": [
+            76.36,
+            75.93,
+            74.94
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 80.22,
+          "sd": 1.23,
+          "seeds": [
+            79.54,
+            79.47,
+            81.64
+          ]
+        }
+      },
+      "eps00_perm": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37,
+          "seeds": [
+            77.25,
+            77.82,
+            77.12
+          ]
+        },
+        "HardMask": {
+          "mean": 0.55,
+          "sd": 0.21,
+          "seeds": [
+            0.68,
+            0.31,
+            0.67
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 77.44,
+          "sd": 0.35,
+          "seeds": [
+            77.3,
+            77.84,
+            77.19
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 57.51,
+          "sd": 6.82,
+          "seeds": [
+            57.26,
+            64.46,
+            50.83
+          ]
+        },
+        "EntGate": {
+          "mean": 64.25,
+          "sd": 5.43,
+          "seeds": [
+            63.62,
+            69.97,
+            59.17
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 77.41,
+          "sd": 0.48,
+          "seeds": [
+            77.02,
+            77.95,
+            77.28
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 77.43,
+          "sd": 0.28,
+          "seeds": [
+            77.17,
+            77.73,
+            77.38
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.41,
+          "sd": 0.28,
+          "seeds": [
+            77.2,
+            77.73,
+            77.29
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 76.38,
+          "sd": 0.67,
+          "seeds": [
+            76.31,
+            77.09,
+            75.75
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 81.07,
+          "sd": 0.67,
+          "seeds": [
+            80.92,
+            80.49,
+            81.8
+          ]
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 67.89,
+          "sd": 0.31,
+          "seeds": [
+            68.23,
+            67.81,
+            67.62
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.7,
+          "sd": 0.26,
+          "seeds": [
+            68.86,
+            68.84,
+            68.4
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 67.87,
+          "sd": 0.18,
+          "seeds": [
+            68.02,
+            67.93,
+            67.67
+          ]
+        },
+        "EntGate": {
+          "mean": 68.03,
+          "sd": 0.38,
+          "seeds": [
+            68.14,
+            68.34,
+            67.61
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 68.75,
+          "sd": 0.38,
+          "seeds": [
+            69.06,
+            68.86,
+            68.32
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.04,
+          "sd": 0.4,
+          "seeds": [
+            68.15,
+            68.38,
+            67.6
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.44,
+          "sd": 0.15,
+          "seeds": [
+            68.43,
+            68.59,
+            68.29
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.0,
+          "sd": 0.31,
+          "seeds": [
+            68.23,
+            68.12,
+            67.65
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 70.27,
+          "sd": 0.24,
+          "seeds": [
+            70.49,
+            70.31,
+            70.01
+          ]
+        }
+      },
+      "eps30_err30": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 53.94,
+          "sd": 0.33,
+          "seeds": [
+            54.29,
+            53.64,
+            53.88
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.7,
+          "sd": 0.28,
+          "seeds": [
+            68.88,
+            68.85,
+            68.38
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 53.39,
+          "sd": 0.42,
+          "seeds": [
+            53.84,
+            53.01,
+            53.32
+          ]
+        },
+        "EntGate": {
+          "mean": 53.39,
+          "sd": 0.42,
+          "seeds": [
+            53.84,
+            53.01,
+            53.32
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 69.23,
+          "sd": 0.51,
+          "seeds": [
+            69.81,
+            68.89,
+            68.99
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.79,
+          "sd": 0.29,
+          "seeds": [
+            69.11,
+            68.55,
+            68.7
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.97,
+          "sd": 0.43,
+          "seeds": [
+            69.44,
+            68.88,
+            68.59
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.15,
+          "sd": 0.3,
+          "seeds": [
+            68.47,
+            67.89,
+            68.07
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 73.99,
+          "sd": 0.24,
+          "seeds": [
+            74.27,
+            73.83,
+            73.89
+          ]
+        }
+      },
+      "eps30_err50": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 40.14,
+          "sd": 0.31,
+          "seeds": [
+            40.45,
+            39.83,
+            40.13
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.66,
+          "sd": 0.25,
+          "seeds": [
+            68.88,
+            68.71,
+            68.39
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 39.91,
+          "sd": 0.53,
+          "seeds": [
+            40.33,
+            39.32,
+            40.09
+          ]
+        },
+        "EntGate": {
+          "mean": 39.91,
+          "sd": 0.53,
+          "seeds": [
+            40.33,
+            39.32,
+            40.09
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 67.7,
+          "sd": 0.49,
+          "seeds": [
+            68.19,
+            67.22,
+            67.71
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.59,
+          "sd": 0.45,
+          "seeds": [
+            68.02,
+            67.11,
+            67.63
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 67.94,
+          "sd": 0.26,
+          "seeds": [
+            68.21,
+            67.69,
+            67.94
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 65.29,
+          "sd": 0.14,
+          "seeds": [
+            65.44,
+            65.17,
+            65.25
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 73.22,
+          "sd": 0.13,
+          "seeds": [
+            73.14,
+            73.37,
+            73.15
+          ]
+        }
+      },
+      "eps30_drop50": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 26.41,
+          "sd": 1.94,
+          "seeds": [
+            24.47,
+            28.36,
+            26.4
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.67,
+          "sd": 0.26,
+          "seeds": [
+            68.82,
+            68.83,
+            68.37
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 27.54,
+          "sd": 2.09,
+          "seeds": [
+            25.5,
+            29.69,
+            27.43
+          ]
+        },
+        "EntGate": {
+          "mean": 27.88,
+          "sd": 2.28,
+          "seeds": [
+            25.86,
+            30.35,
+            27.43
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 65.59,
+          "sd": 0.44,
+          "seeds": [
+            65.95,
+            65.72,
+            65.1
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 66.61,
+          "sd": 0.17,
+          "seeds": [
+            66.7,
+            66.42,
+            66.71
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 67.23,
+          "sd": 0.19,
+          "seeds": [
+            67.44,
+            67.09,
+            67.15
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 64.08,
+          "sd": 0.38,
+          "seeds": [
+            64.48,
+            63.72,
+            64.05
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 73.79,
+          "sd": 0.27,
+          "seeds": [
+            73.57,
+            74.09,
+            73.71
+          ]
+        }
+      },
+      "eps30_wrong40": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 36.98,
+          "sd": 12.04,
+          "seeds": [
+            43.56,
+            44.29,
+            23.08
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.68,
+          "sd": 0.23,
+          "seeds": [
+            68.8,
+            68.83,
+            68.41
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 37.76,
+          "sd": 12.33,
+          "seeds": [
+            44.39,
+            45.37,
+            23.54
+          ]
+        },
+        "EntGate": {
+          "mean": 38.12,
+          "sd": 12.62,
+          "seeds": [
+            44.84,
+            45.95,
+            23.56
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 67.93,
+          "sd": 0.22,
+          "seeds": [
+            68.05,
+            67.68,
+            68.07
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.98,
+          "sd": 0.2,
+          "seeds": [
+            67.99,
+            67.77,
+            68.17
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.33,
+          "sd": 0.11,
+          "seeds": [
+            68.29,
+            68.25,
+            68.45
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 66.32,
+          "sd": 0.61,
+          "seeds": [
+            67.0,
+            66.15,
+            65.81
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 72.4,
+          "sd": 1.8,
+          "seeds": [
+            71.43,
+            71.29,
+            74.48
+          ]
+        }
+      },
+      "eps30_perm": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.81,
+            68.76,
+            68.41
+          ]
+        },
+        "HardMask": {
+          "mean": 0.75,
+          "sd": 0.32,
+          "seeds": [
+            0.98,
+            0.38,
+            0.88
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.66,
+          "sd": 0.22,
+          "seeds": [
+            68.83,
+            68.74,
+            68.4
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 48.13,
+          "sd": 7.07,
+          "seeds": [
+            48.58,
+            54.97,
+            40.85
+          ]
+        },
+        "EntGate": {
+          "mean": 54.95,
+          "sd": 6.43,
+          "seeds": [
+            54.62,
+            61.55,
+            48.7
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 68.71,
+          "sd": 0.11,
+          "seeds": [
+            68.65,
+            68.84,
+            68.64
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.6,
+          "sd": 0.24,
+          "seeds": [
+            68.71,
+            68.77,
+            68.32
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.61,
+          "sd": 0.3,
+          "seeds": [
+            68.76,
+            68.81,
+            68.26
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 67.48,
+          "sd": 0.59,
+          "seeds": [
+            67.51,
+            68.05,
+            66.87
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 73.41,
+          "sd": 0.86,
+          "seeds": [
+            73.37,
+            72.57,
+            74.29
+          ]
+        }
+      }
+    },
+    "paired_bootstrap_calib_vs_ent": {
+      "eps00_err50": {
+        "mean_diff": 33.723,
+        "ci_lo": 32.78,
+        "ci_hi": 34.674,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_drop50": {
+        "mean_diff": 33.142,
+        "ci_lo": 32.177,
+        "ci_hi": 34.064,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_wrong40": {
+        "mean_diff": 28.481,
+        "ci_lo": 27.743,
+        "ci_hi": 29.233,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_perm": {
+        "mean_diff": 9.399,
+        "ci_lo": 8.754,
+        "ci_hi": 10.009,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps30_real": {
+        "mean_diff": 0.092,
+        "ci_lo": -0.05,
+        "ci_hi": 0.227,
+        "p_raw": 0.19,
+        "p_holm": 0.19
+      },
+      "eps30_wrong40": {
+        "mean_diff": 23.182,
+        "ci_lo": 22.437,
+        "ci_hi": 23.906,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      }
+    }
+  },
+  "goemotions": {
+    "n_seeds": 3,
+    "calib_coefs": {
+      "s42": {
+        "n_val_flips": 3685,
+        "val_helpful_rate": 0.3805,
+        "weights": {
+          "compat_V": -0.4033,
+          "neg_jsd": 0.0833,
+          "top1_compat": 0.0507,
+          "aux_neg_ent": 0.1498,
+          "main_neg_ent": -0.4889,
+          "rel_margin": 0.3209,
+          "cos_sim": 0.5671
+        },
+        "bias": -0.0765
+      },
+      "s43": {
+        "n_val_flips": 4269,
+        "val_helpful_rate": 0.3568,
+        "weights": {
+          "compat_V": -0.3704,
+          "neg_jsd": 0.0718,
+          "top1_compat": -0.0622,
+          "aux_neg_ent": 0.2888,
+          "main_neg_ent": -0.5036,
+          "rel_margin": 0.1904,
+          "cos_sim": 0.7342
+        },
+        "bias": -0.0994
+      },
+      "s44": {
+        "n_val_flips": 5345,
+        "val_helpful_rate": 0.3091,
+        "weights": {
+          "compat_V": -0.275,
+          "neg_jsd": 0.7838,
+          "top1_compat": -0.1049,
+          "aux_neg_ent": 0.1675,
+          "main_neg_ent": -0.5633,
+          "rel_margin": 0.2055,
+          "cos_sim": 0.1483
+        },
+        "bias": -0.2031
+      }
+    },
+    "reliability": {
+      "eps_00": {
+        "aux_acc": 69.88,
+        "aux_acc_sd": 0.06,
+        "main_f1": 52.3,
+        "main_f1_sd": 0.48,
+        "shared_err_pct": 70.45,
+        "shared_err_pct_sd": 0.62,
+        "hc80": 26.13,
+        "hc80_sd": 2.95,
+        "hc90": 11.09,
+        "hc90_sd": 1.37,
+        "auroc_aux_ent": 0.7513,
+        "auroc_aux_ent_sd": 0.003,
+        "auroc_aux_cmp": 0.7583,
+        "auroc_aux_cmp_sd": 0.0024,
+        "auroc_flip_ent": 0.4558,
+        "auroc_flip_ent_sd": 0.0206,
+        "auroc_flip_cmp": 0.4446,
+        "auroc_flip_cmp_sd": 0.0233,
+        "auroc_flip_jsd": 0.5305,
+        "auroc_flip_jsd_sd": 0.0214,
+        "auroc_flip_cal": 0.5301,
+        "auroc_flip_cal_sd": 0.0159
+      },
+      "eps_05": {
+        "aux_acc": 69.33,
+        "aux_acc_sd": 0.07,
+        "main_f1": 50.77,
+        "main_f1_sd": 0.2,
+        "shared_err_pct": 71.06,
+        "shared_err_pct_sd": 0.26,
+        "hc80": 26.57,
+        "hc80_sd": 2.92,
+        "hc90": 11.55,
+        "hc90_sd": 0.97,
+        "auroc_aux_ent": 0.748,
+        "auroc_aux_ent_sd": 0.0027,
+        "auroc_aux_cmp": 0.7553,
+        "auroc_aux_cmp_sd": 0.0024,
+        "auroc_flip_ent": 0.4672,
+        "auroc_flip_ent_sd": 0.0179,
+        "auroc_flip_cmp": 0.4494,
+        "auroc_flip_cmp_sd": 0.0228,
+        "auroc_flip_jsd": 0.5294,
+        "auroc_flip_jsd_sd": 0.0096,
+        "auroc_flip_cal": 0.5363,
+        "auroc_flip_cal_sd": 0.0187
+      },
+      "eps_10": {
+        "aux_acc": 68.1,
+        "aux_acc_sd": 0.22,
+        "main_f1": 49.6,
+        "main_f1_sd": 0.32,
+        "shared_err_pct": 72.28,
+        "shared_err_pct_sd": 0.5,
+        "hc80": 28.75,
+        "hc80_sd": 2.26,
+        "hc90": 12.68,
+        "hc90_sd": 1.03,
+        "auroc_aux_ent": 0.7386,
+        "auroc_aux_ent_sd": 0.004,
+        "auroc_aux_cmp": 0.7454,
+        "auroc_aux_cmp_sd": 0.0045,
+        "auroc_flip_ent": 0.4533,
+        "auroc_flip_ent_sd": 0.0398,
+        "auroc_flip_cmp": 0.4378,
+        "auroc_flip_cmp_sd": 0.0359,
+        "auroc_flip_jsd": 0.5416,
+        "auroc_flip_jsd_sd": 0.0243,
+        "auroc_flip_cal": 0.5469,
+        "auroc_flip_cal_sd": 0.0147
+      },
+      "eps_20": {
+        "aux_acc": 66.34,
+        "aux_acc_sd": 0.17,
+        "main_f1": 46.43,
+        "main_f1_sd": 0.4,
+        "shared_err_pct": 74.49,
+        "shared_err_pct_sd": 0.57,
+        "hc80": 30.64,
+        "hc80_sd": 2.2,
+        "hc90": 15.2,
+        "hc90_sd": 1.99,
+        "auroc_aux_ent": 0.7204,
+        "auroc_aux_ent_sd": 0.0031,
+        "auroc_aux_cmp": 0.7264,
+        "auroc_aux_cmp_sd": 0.0032,
+        "auroc_flip_ent": 0.4802,
+        "auroc_flip_ent_sd": 0.0069,
+        "auroc_flip_cmp": 0.4643,
+        "auroc_flip_cmp_sd": 0.0224,
+        "auroc_flip_jsd": 0.548,
+        "auroc_flip_jsd_sd": 0.004,
+        "auroc_flip_cal": 0.558,
+        "auroc_flip_cal_sd": 0.0175
+      },
+      "eps_30": {
+        "aux_acc": 63.99,
+        "aux_acc_sd": 0.01,
+        "main_f1": 44.66,
+        "main_f1_sd": 0.11,
+        "shared_err_pct": 77.41,
+        "shared_err_pct_sd": 0.44,
+        "hc80": 34.31,
+        "hc80_sd": 2.96,
+        "hc90": 17.79,
+        "hc90_sd": 1.64,
+        "auroc_aux_ent": 0.7052,
+        "auroc_aux_ent_sd": 0.001,
+        "auroc_aux_cmp": 0.7127,
+        "auroc_aux_cmp_sd": 0.0012,
+        "auroc_flip_ent": 0.4855,
+        "auroc_flip_ent_sd": 0.0249,
+        "auroc_flip_cmp": 0.4722,
+        "auroc_flip_cmp_sd": 0.0294,
+        "auroc_flip_jsd": 0.5767,
+        "auroc_flip_jsd_sd": 0.0111,
+        "auroc_flip_cal": 0.5724,
+        "auroc_flip_cal_sd": 0.0212
+      }
+    },
+    "phase_boundary_zero_crossing_aux_err_pct": {
+      "eps_00": {
+        "HardMask": 29.9,
+        "LogBarrier_Fix": 23.9,
+        "BoundedAdd": 42.9,
+        "EntGate": 23.9,
+        "CHRG_Compat": 32.8,
+        "CHRG_Hybrid": 38.5,
+        "CHRG_Calib": 38.6
+      },
+      "eps_05": {
+        "HardMask": 30.2,
+        "LogBarrier_Fix": 25.3,
+        "BoundedAdd": 40.6,
+        "EntGate": 25.3,
+        "CHRG_Compat": 34.4,
+        "CHRG_Hybrid": 39.6,
+        "CHRG_Calib": 39.1
+      },
+      "eps_10": {
+        "HardMask": 30.8,
+        "LogBarrier_Fix": 24.9,
+        "BoundedAdd": 39.7,
+        "EntGate": 24.9,
+        "CHRG_Compat": 34.3,
+        "CHRG_Hybrid": 41.2,
+        "CHRG_Calib": 39.8
+      },
+      "eps_20": {
+        "HardMask": 32.7,
+        "LogBarrier_Fix": 29.2,
+        "BoundedAdd": 39.9,
+        "EntGate": 29.2,
+        "CHRG_Compat": 37.9,
+        "CHRG_Hybrid": 41.8,
+        "CHRG_Calib": 42.7
+      },
+      "eps_30": {
+        "HardMask": 34.5,
+        "LogBarrier_Fix": 29.5,
+        "BoundedAdd": 35.7,
+        "EntGate": 29.5,
+        "CHRG_Compat": 36.6,
+        "CHRG_Hybrid": 41.8,
+        "CHRG_Calib": 45.4
+      }
+    },
+    "key_regimes": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 51.43,
+          "sd": 1.06,
+          "seeds": [
+            50.53,
+            52.6,
+            51.17
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 52.23,
+          "sd": 0.35,
+          "seeds": [
+            52.63,
+            52.06,
+            51.99
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 47.28,
+          "sd": 0.59,
+          "seeds": [
+            46.62,
+            47.76,
+            47.46
+          ]
+        },
+        "EntGate": {
+          "mean": 51.49,
+          "sd": 0.55,
+          "seeds": [
+            50.98,
+            52.06,
+            51.42
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 50.29,
+          "sd": 1.01,
+          "seeds": [
+            49.13,
+            51.0,
+            50.74
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 50.52,
+          "sd": 0.79,
+          "seeds": [
+            49.72,
+            50.55,
+            51.29
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 51.7,
+          "sd": 0.4,
+          "seeds": [
+            51.36,
+            52.13,
+            51.59
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 51.02,
+          "sd": 1.19,
+          "seeds": [
+            49.93,
+            52.29,
+            50.86
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 57.08,
+          "sd": 0.13,
+          "seeds": [
+            57.14,
+            57.17,
+            56.94
+          ]
+        }
+      },
+      "eps00_err30": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 52.19,
+          "sd": 0.34,
+          "seeds": [
+            51.8,
+            52.35,
+            52.42
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 53.68,
+          "sd": 0.31,
+          "seeds": [
+            53.39,
+            53.66,
+            54.0
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 48.37,
+          "sd": 0.66,
+          "seeds": [
+            48.47,
+            47.67,
+            48.97
+          ]
+        },
+        "EntGate": {
+          "mean": 48.37,
+          "sd": 0.66,
+          "seeds": [
+            48.47,
+            47.67,
+            48.97
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 54.36,
+          "sd": 0.35,
+          "seeds": [
+            54.73,
+            54.04,
+            54.32
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 53.0,
+          "sd": 0.75,
+          "seeds": [
+            53.38,
+            52.14,
+            53.49
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 53.99,
+          "sd": 0.36,
+          "seeds": [
+            53.92,
+            54.38,
+            53.68
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 55.61,
+          "sd": 0.3,
+          "seeds": [
+            55.91,
+            55.31,
+            55.62
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 68.03,
+          "sd": 0.6,
+          "seeds": [
+            68.41,
+            67.35,
+            68.34
+          ]
+        }
+      },
+      "eps00_err50": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 39.11,
+          "sd": 0.69,
+          "seeds": [
+            38.89,
+            38.56,
+            39.89
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 51.57,
+          "sd": 0.54,
+          "seeds": [
+            50.96,
+            51.98,
+            51.76
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 36.23,
+          "sd": 0.12,
+          "seeds": [
+            36.35,
+            36.1,
+            36.24
+          ]
+        },
+        "EntGate": {
+          "mean": 36.23,
+          "sd": 0.12,
+          "seeds": [
+            36.35,
+            36.1,
+            36.24
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 48.55,
+          "sd": 0.36,
+          "seeds": [
+            48.2,
+            48.54,
+            48.91
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 49.09,
+          "sd": 0.69,
+          "seeds": [
+            48.81,
+            48.59,
+            49.88
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 50.35,
+          "sd": 0.3,
+          "seeds": [
+            50.04,
+            50.38,
+            50.64
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 49.69,
+          "sd": 0.54,
+          "seeds": [
+            50.05,
+            49.06,
+            49.95
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 64.92,
+          "sd": 0.59,
+          "seeds": [
+            64.48,
+            64.69,
+            65.59
+          ]
+        }
+      },
+      "eps00_drop50": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 25.51,
+          "sd": 3.46,
+          "seeds": [
+            26.65,
+            21.62,
+            28.25
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 52.36,
+          "sd": 0.42,
+          "seeds": [
+            52.05,
+            52.84,
+            52.18
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 29.94,
+          "sd": 3.75,
+          "seeds": [
+            32.62,
+            25.66,
+            31.56
+          ]
+        },
+        "EntGate": {
+          "mean": 34.74,
+          "sd": 7.87,
+          "seeds": [
+            39.56,
+            25.66,
+            38.99
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 47.1,
+          "sd": 3.08,
+          "seeds": [
+            47.5,
+            43.85,
+            49.96
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 50.19,
+          "sd": 0.19,
+          "seeds": [
+            50.06,
+            50.41,
+            50.11
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 50.96,
+          "sd": 0.54,
+          "seeds": [
+            50.36,
+            51.41,
+            51.1
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 49.1,
+          "sd": 1.04,
+          "seeds": [
+            48.6,
+            48.4,
+            50.3
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 58.14,
+          "sd": 2.22,
+          "seeds": [
+            56.63,
+            60.69,
+            57.09
+          ]
+        }
+      },
+      "eps00_noise50": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 45.07,
+          "sd": 0.22,
+          "seeds": [
+            44.97,
+            45.33,
+            44.92
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 52.14,
+          "sd": 0.64,
+          "seeds": [
+            51.68,
+            52.88,
+            51.87
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 46.53,
+          "sd": 0.55,
+          "seeds": [
+            45.98,
+            47.07,
+            46.54
+          ]
+        },
+        "EntGate": {
+          "mean": 50.53,
+          "sd": 0.97,
+          "seeds": [
+            49.42,
+            50.96,
+            51.22
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 50.01,
+          "sd": 1.26,
+          "seeds": [
+            48.55,
+            50.73,
+            50.74
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 50.04,
+          "sd": 1.34,
+          "seeds": [
+            48.5,
+            50.88,
+            50.76
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 50.89,
+          "sd": 1.08,
+          "seeds": [
+            49.72,
+            51.85,
+            51.11
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 50.9,
+          "sd": 0.74,
+          "seeds": [
+            50.09,
+            51.54,
+            51.06
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 57.87,
+          "sd": 0.1,
+          "seeds": [
+            57.93,
+            57.92,
+            57.76
+          ]
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 18.96,
+          "sd": 10.85,
+          "seeds": [
+            31.22,
+            15.08,
+            10.57
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 52.16,
+          "sd": 0.51,
+          "seeds": [
+            52.23,
+            52.63,
+            51.62
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 18.73,
+          "sd": 9.7,
+          "seeds": [
+            29.78,
+            14.75,
+            11.66
+          ]
+        },
+        "EntGate": {
+          "mean": 19.9,
+          "sd": 10.55,
+          "seeds": [
+            32.05,
+            14.67,
+            12.98
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 48.52,
+          "sd": 0.98,
+          "seeds": [
+            48.24,
+            49.61,
+            47.7
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 50.74,
+          "sd": 0.69,
+          "seeds": [
+            50.03,
+            51.41,
+            50.77
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 51.27,
+          "sd": 0.63,
+          "seeds": [
+            50.55,
+            51.72,
+            51.55
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 48.85,
+          "sd": 1.79,
+          "seeds": [
+            49.0,
+            50.56,
+            46.99
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 59.21,
+          "sd": 1.55,
+          "seeds": [
+            57.58,
+            59.41,
+            60.65
+          ]
+        }
+      },
+      "eps00_perm": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48,
+          "seeds": [
+            52.03,
+            52.86,
+            52.01
+          ]
+        },
+        "HardMask": {
+          "mean": 2.2,
+          "sd": 1.19,
+          "seeds": [
+            2.25,
+            3.35,
+            0.98
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 52.16,
+          "sd": 0.65,
+          "seeds": [
+            52.06,
+            52.85,
+            51.57
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 25.19,
+          "sd": 11.5,
+          "seeds": [
+            25.76,
+            36.39,
+            13.41
+          ]
+        },
+        "EntGate": {
+          "mean": 36.8,
+          "sd": 10.56,
+          "seeds": [
+            37.04,
+            47.24,
+            26.13
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 50.3,
+          "sd": 1.73,
+          "seeds": [
+            49.18,
+            52.29,
+            49.43
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 51.94,
+          "sd": 0.43,
+          "seeds": [
+            52.29,
+            52.07,
+            51.46
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 52.05,
+          "sd": 0.33,
+          "seeds": [
+            52.25,
+            52.23,
+            51.66
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 50.52,
+          "sd": 1.88,
+          "seeds": [
+            49.54,
+            52.68,
+            49.32
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 60.26,
+          "sd": 1.11,
+          "seeds": [
+            60.49,
+            59.05,
+            61.23
+          ]
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 44.43,
+          "sd": 0.93,
+          "seeds": [
+            43.37,
+            44.76,
+            45.15
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 44.29,
+          "sd": 0.21,
+          "seeds": [
+            44.3,
+            44.49,
+            44.08
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 39.76,
+          "sd": 1.22,
+          "seeds": [
+            38.44,
+            40.02,
+            40.83
+          ]
+        },
+        "EntGate": {
+          "mean": 43.08,
+          "sd": 0.74,
+          "seeds": [
+            42.26,
+            43.71,
+            43.26
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 42.63,
+          "sd": 0.71,
+          "seeds": [
+            41.87,
+            43.28,
+            42.75
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 42.82,
+          "sd": 0.4,
+          "seeds": [
+            42.44,
+            42.79,
+            43.24
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 43.56,
+          "sd": 0.39,
+          "seeds": [
+            43.14,
+            43.91,
+            43.61
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 43.48,
+          "sd": 0.71,
+          "seeds": [
+            43.09,
+            44.29,
+            43.04
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 47.81,
+          "sd": 0.46,
+          "seeds": [
+            47.87,
+            47.32,
+            48.25
+          ]
+        }
+      },
+      "eps30_err30": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 47.66,
+          "sd": 0.35,
+          "seeds": [
+            47.98,
+            47.29,
+            47.71
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 45.08,
+          "sd": 0.22,
+          "seeds": [
+            44.99,
+            44.91,
+            45.33
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 44.4,
+          "sd": 0.63,
+          "seeds": [
+            44.22,
+            43.89,
+            45.1
+          ]
+        },
+        "EntGate": {
+          "mean": 44.4,
+          "sd": 0.63,
+          "seeds": [
+            44.22,
+            43.89,
+            45.1
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 47.25,
+          "sd": 0.56,
+          "seeds": [
+            46.79,
+            47.1,
+            47.87
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 46.48,
+          "sd": 0.64,
+          "seeds": [
+            46.41,
+            45.88,
+            47.15
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 46.83,
+          "sd": 0.39,
+          "seeds": [
+            46.38,
+            47.07,
+            47.05
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 48.98,
+          "sd": 0.19,
+          "seeds": [
+            48.79,
+            49.17,
+            49.0
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 59.89,
+          "sd": 0.71,
+          "seeds": [
+            60.0,
+            59.12,
+            60.53
+          ]
+        }
+      },
+      "eps30_err50": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 36.17,
+          "sd": 1.49,
+          "seeds": [
+            35.68,
+            34.98,
+            37.84
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 43.26,
+          "sd": 0.53,
+          "seeds": [
+            42.92,
+            42.99,
+            43.87
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 33.72,
+          "sd": 1.24,
+          "seeds": [
+            32.77,
+            33.28,
+            35.12
+          ]
+        },
+        "EntGate": {
+          "mean": 33.72,
+          "sd": 1.24,
+          "seeds": [
+            32.77,
+            33.28,
+            35.12
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 42.7,
+          "sd": 1.77,
+          "seeds": [
+            41.49,
+            41.89,
+            44.74
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 42.86,
+          "sd": 1.46,
+          "seeds": [
+            41.59,
+            42.54,
+            44.45
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 43.88,
+          "sd": 1.68,
+          "seeds": [
+            42.59,
+            43.27,
+            45.79
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 43.68,
+          "sd": 1.48,
+          "seeds": [
+            43.72,
+            42.18,
+            45.13
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 56.86,
+          "sd": 1.19,
+          "seeds": [
+            56.88,
+            55.66,
+            58.05
+          ]
+        }
+      },
+      "eps30_drop50": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 23.44,
+          "sd": 3.09,
+          "seeds": [
+            25.04,
+            19.87,
+            25.39
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 44.2,
+          "sd": 0.28,
+          "seeds": [
+            43.94,
+            44.17,
+            44.49
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 26.96,
+          "sd": 5.41,
+          "seeds": [
+            30.27,
+            20.71,
+            29.9
+          ]
+        },
+        "EntGate": {
+          "mean": 30.5,
+          "sd": 7.22,
+          "seeds": [
+            34.54,
+            22.16,
+            34.79
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 40.57,
+          "sd": 3.34,
+          "seeds": [
+            41.42,
+            36.88,
+            43.4
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 43.23,
+          "sd": 0.62,
+          "seeds": [
+            43.13,
+            42.66,
+            43.89
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 43.9,
+          "sd": 0.38,
+          "seeds": [
+            43.47,
+            44.05,
+            44.19
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 42.6,
+          "sd": 1.49,
+          "seeds": [
+            42.64,
+            41.09,
+            44.07
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 48.68,
+          "sd": 0.97,
+          "seeds": [
+            47.74,
+            49.67,
+            48.64
+          ]
+        }
+      },
+      "eps30_wrong40": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 16.45,
+          "sd": 8.86,
+          "seeds": [
+            26.43,
+            13.41,
+            9.52
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 44.38,
+          "sd": 0.37,
+          "seeds": [
+            44.54,
+            44.64,
+            43.96
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 16.99,
+          "sd": 7.75,
+          "seeds": [
+            25.88,
+            13.5,
+            11.6
+          ]
+        },
+        "EntGate": {
+          "mean": 18.13,
+          "sd": 8.82,
+          "seeds": [
+            28.28,
+            13.81,
+            12.3
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 42.23,
+          "sd": 2.12,
+          "seeds": [
+            43.91,
+            42.93,
+            39.85
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 43.85,
+          "sd": 0.67,
+          "seeds": [
+            43.97,
+            44.46,
+            43.14
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 44.28,
+          "sd": 0.59,
+          "seeds": [
+            44.51,
+            44.71,
+            43.61
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 42.72,
+          "sd": 2.27,
+          "seeds": [
+            43.85,
+            44.2,
+            40.1
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 49.89,
+          "sd": 0.91,
+          "seeds": [
+            49.15,
+            49.61,
+            50.9
+          ]
+        }
+      },
+      "eps30_perm": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11,
+          "seeds": [
+            44.75,
+            44.54,
+            44.68
+          ]
+        },
+        "HardMask": {
+          "mean": 2.51,
+          "sd": 1.85,
+          "seeds": [
+            1.91,
+            4.59,
+            1.04
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 44.4,
+          "sd": 0.36,
+          "seeds": [
+            44.48,
+            44.72,
+            44.01
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 22.26,
+          "sd": 9.94,
+          "seeds": [
+            23.15,
+            31.73,
+            11.91
+          ]
+        },
+        "EntGate": {
+          "mean": 31.68,
+          "sd": 8.4,
+          "seeds": [
+            31.69,
+            40.08,
+            23.27
+          ]
+        },
+        "CHRG_JSD": {
+          "mean": 43.6,
+          "sd": 1.04,
+          "seeds": [
+            43.17,
+            44.79,
+            42.84
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 44.24,
+          "sd": 0.51,
+          "seeds": [
+            44.07,
+            44.82,
+            43.84
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 44.4,
+          "sd": 0.4,
+          "seeds": [
+            44.25,
+            44.85,
+            44.1
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 43.48,
+          "sd": 1.46,
+          "seeds": [
+            43.26,
+            45.03,
+            42.15
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 50.26,
+          "sd": 0.84,
+          "seeds": [
+            50.15,
+            49.49,
+            51.15
+          ]
+        }
+      }
+    },
+    "paired_bootstrap_calib_vs_ent": {
+      "eps00_err50": {
+        "mean_diff": 15.49,
+        "ci_lo": 14.502,
+        "ci_hi": 16.449,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_drop50": {
+        "mean_diff": 10.472,
+        "ci_lo": 9.862,
+        "ci_hi": 11.082,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_wrong40": {
+        "mean_diff": 28.78,
+        "ci_lo": 27.814,
+        "ci_hi": 29.731,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_perm": {
+        "mean_diff": 13.181,
+        "ci_lo": 12.454,
+        "ci_hi": 13.943,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps30_real": {
+        "mean_diff": 0.247,
+        "ci_lo": 0.051,
+        "ci_hi": 0.443,
+        "p_raw": 0.012,
+        "p_holm": 0.012
+      },
+      "eps30_wrong40": {
+        "mean_diff": 27.378,
+        "ci_lo": 26.398,
+        "ci_hi": 28.395,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      }
+    }
+  },
+  "massive_en_bio": {
+    "n_seeds": 3,
+    "calib_coefs": {
+      "s42": {
+        "n_val_flips": 1572,
+        "val_helpful_rate": 0.2576,
+        "weights": {
+          "tok_compat_V": 0.07,
+          "utt_compat_V": 0.1575,
+          "utt_cosine": -0.0412,
+          "aux_neg_ent": -0.1955,
+          "tok_ent_mass": -0.3555,
+          "tok_maxp": -0.6164
+        },
+        "bias": -0.2215
+      },
+      "s43": {
+        "n_val_flips": 1774,
+        "val_helpful_rate": 0.2198,
+        "weights": {
+          "tok_compat_V": -0.1383,
+          "utt_compat_V": 0.2119,
+          "utt_cosine": -0.0276,
+          "aux_neg_ent": -0.0863,
+          "tok_ent_mass": -0.4027,
+          "tok_maxp": -0.6231
+        },
+        "bias": -0.2214
+      },
+      "s44": {
+        "n_val_flips": 1848,
+        "val_helpful_rate": 0.2137,
+        "weights": {
+          "tok_compat_V": -0.0603,
+          "utt_compat_V": 0.2871,
+          "utt_cosine": -0.0802,
+          "aux_neg_ent": -0.2865,
+          "tok_ent_mass": -0.4534,
+          "tok_maxp": -0.52
+        },
+        "bias": -0.2561
+      }
+    },
+    "reliability": {
+      "eps_00": {
+        "aux_acc": 88.02,
+        "aux_acc_sd": 0.07,
+        "main_f1": 73.85,
+        "main_f1_sd": 0.83,
+        "hc80": 30.87,
+        "hc80_sd": 0.84,
+        "hc90": 18.9,
+        "hc90_sd": 1.61,
+        "auroc_aux_ent": 0.8778,
+        "auroc_aux_ent_sd": 0.002,
+        "auroc_aux_cmp": 0.5319,
+        "auroc_aux_cmp_sd": 0.0159,
+        "auroc_flip_ent": 0.4046,
+        "auroc_flip_ent_sd": 0.0163,
+        "auroc_flip_cmp": 0.3607,
+        "auroc_flip_cmp_sd": 0.0266,
+        "auroc_flip_cos": 0.5162,
+        "auroc_flip_cos_sd": 0.0179,
+        "auroc_flip_cal": 0.6575,
+        "auroc_flip_cal_sd": 0.0213
+      },
+      "eps_05": {
+        "aux_acc": 85.49,
+        "aux_acc_sd": 0.17,
+        "main_f1": 70.33,
+        "main_f1_sd": 0.87,
+        "hc80": 28.95,
+        "hc80_sd": 0.54,
+        "hc90": 17.14,
+        "hc90_sd": 1.06,
+        "auroc_aux_ent": 0.8818,
+        "auroc_aux_ent_sd": 0.0021,
+        "auroc_aux_cmp": 0.5688,
+        "auroc_aux_cmp_sd": 0.0143,
+        "auroc_flip_ent": 0.3655,
+        "auroc_flip_ent_sd": 0.0034,
+        "auroc_flip_cmp": 0.3132,
+        "auroc_flip_cmp_sd": 0.0085,
+        "auroc_flip_cos": 0.5395,
+        "auroc_flip_cos_sd": 0.0247,
+        "auroc_flip_cal": 0.7092,
+        "auroc_flip_cal_sd": 0.0154
+      },
+      "eps_10": {
+        "aux_acc": 83.09,
+        "aux_acc_sd": 0.19,
+        "main_f1": 67.22,
+        "main_f1_sd": 0.4,
+        "hc80": 29.28,
+        "hc80_sd": 1.41,
+        "hc90": 17.49,
+        "hc90_sd": 0.6,
+        "auroc_aux_ent": 0.8711,
+        "auroc_aux_ent_sd": 0.0021,
+        "auroc_aux_cmp": 0.6024,
+        "auroc_aux_cmp_sd": 0.018,
+        "auroc_flip_ent": 0.4093,
+        "auroc_flip_ent_sd": 0.0332,
+        "auroc_flip_cmp": 0.3592,
+        "auroc_flip_cmp_sd": 0.0234,
+        "auroc_flip_cos": 0.5126,
+        "auroc_flip_cos_sd": 0.0144,
+        "auroc_flip_cal": 0.6708,
+        "auroc_flip_cal_sd": 0.0049
+      },
+      "eps_20": {
+        "aux_acc": 77.77,
+        "aux_acc_sd": 0.24,
+        "main_f1": 59.87,
+        "main_f1_sd": 0.11,
+        "hc80": 26.12,
+        "hc80_sd": 1.26,
+        "hc90": 15.48,
+        "hc90_sd": 1.74,
+        "auroc_aux_ent": 0.8646,
+        "auroc_aux_ent_sd": 0.0045,
+        "auroc_aux_cmp": 0.6028,
+        "auroc_aux_cmp_sd": 0.0063,
+        "auroc_flip_ent": 0.3738,
+        "auroc_flip_ent_sd": 0.0407,
+        "auroc_flip_cmp": 0.3381,
+        "auroc_flip_cmp_sd": 0.0374,
+        "auroc_flip_cos": 0.5111,
+        "auroc_flip_cos_sd": 0.0401,
+        "auroc_flip_cal": 0.6781,
+        "auroc_flip_cal_sd": 0.0212
+      },
+      "eps_30": {
+        "aux_acc": 72.3,
+        "aux_acc_sd": 0.74,
+        "main_f1": 54.32,
+        "main_f1_sd": 1.0,
+        "hc80": 23.86,
+        "hc80_sd": 1.23,
+        "hc90": 13.14,
+        "hc90_sd": 1.14,
+        "auroc_aux_ent": 0.8656,
+        "auroc_aux_ent_sd": 0.0089,
+        "auroc_aux_cmp": 0.6371,
+        "auroc_aux_cmp_sd": 0.0321,
+        "auroc_flip_ent": 0.3739,
+        "auroc_flip_ent_sd": 0.0066,
+        "auroc_flip_cmp": 0.3493,
+        "auroc_flip_cmp_sd": 0.0048,
+        "auroc_flip_cos": 0.5457,
+        "auroc_flip_cos_sd": 0.0053,
+        "auroc_flip_cal": 0.6814,
+        "auroc_flip_cal_sd": 0.0039
+      }
+    },
+    "phase_boundary_zero_crossing_aux_err_pct": {
+      "eps_00": {
+        "HardMask": 6.5,
+        "LogBarrier_Fix": 0.0,
+        "BoundedAdd": 0.0,
+        "EntGate": 0.0,
+        "CHRG_Compat": 0.0,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 14.6
+      },
+      "eps_05": {
+        "HardMask": 9.5,
+        "LogBarrier_Fix": 0.0,
+        "BoundedAdd": 0.0,
+        "EntGate": 0.0,
+        "CHRG_Compat": 0.0,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 23.8
+      },
+      "eps_10": {
+        "HardMask": 14.1,
+        "LogBarrier_Fix": 6.2,
+        "BoundedAdd": 5.6,
+        "EntGate": 6.2,
+        "CHRG_Compat": 7.5,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 63.8
+      },
+      "eps_20": {
+        "HardMask": 18.7,
+        "LogBarrier_Fix": 15.3,
+        "BoundedAdd": 0.0,
+        "EntGate": 15.3,
+        "CHRG_Compat": 22.4,
+        "CHRG_TokCompat": 21.2,
+        "CHRG_Hybrid": 13.7,
+        "CHRG_Calib": 79.5
+      },
+      "eps_30": {
+        "HardMask": 25.1,
+        "LogBarrier_Fix": 19.9,
+        "BoundedAdd": 5.5,
+        "EntGate": 19.9,
+        "CHRG_Compat": 22.4,
+        "CHRG_TokCompat": 14.0,
+        "CHRG_Hybrid": 7.7,
+        "CHRG_Calib": 83.9
+      }
+    },
+    "key_regimes": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.51,
+            74.12,
+            72.93
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 72.87,
+          "sd": 0.86,
+          "seeds": [
+            73.74,
+            72.85,
+            72.02
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 72.54,
+          "sd": 0.95,
+          "seeds": [
+            73.36,
+            72.78,
+            71.5
+          ]
+        },
+        "EntGate": {
+          "mean": 72.71,
+          "sd": 0.87,
+          "seeds": [
+            73.48,
+            72.88,
+            71.77
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 73.17,
+          "sd": 1.09,
+          "seeds": [
+            74.11,
+            73.42,
+            71.97
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.63,
+          "sd": 0.99,
+          "seeds": [
+            73.4,
+            72.98,
+            71.51
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 72.53,
+          "sd": 1.01,
+          "seeds": [
+            73.34,
+            72.84,
+            71.4
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 72.62,
+          "sd": 0.97,
+          "seeds": [
+            73.33,
+            73.01,
+            71.51
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.54,
+          "sd": 1.02,
+          "seeds": [
+            74.46,
+            73.71,
+            72.44
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 75.79,
+          "sd": 0.78,
+          "seeds": [
+            76.44,
+            76.01,
+            74.92
+          ]
+        }
+      },
+      "eps00_err30": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 71.85,
+          "sd": 0.92,
+          "seeds": [
+            72.44,
+            72.32,
+            70.79
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 72.88,
+          "sd": 0.94,
+          "seeds": [
+            73.75,
+            73.02,
+            71.88
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 70.34,
+          "sd": 0.98,
+          "seeds": [
+            71.28,
+            70.42,
+            69.32
+          ]
+        },
+        "EntGate": {
+          "mean": 70.34,
+          "sd": 0.98,
+          "seeds": [
+            71.28,
+            70.42,
+            69.32
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 73.19,
+          "sd": 1.14,
+          "seeds": [
+            74.13,
+            73.53,
+            71.92
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.1,
+          "sd": 0.82,
+          "seeds": [
+            72.74,
+            72.38,
+            71.18
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 72.05,
+          "sd": 0.93,
+          "seeds": [
+            72.8,
+            72.33,
+            71.02
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 72.1,
+          "sd": 0.86,
+          "seeds": [
+            72.81,
+            72.34,
+            71.15
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.47,
+          "sd": 0.88,
+          "seeds": [
+            74.19,
+            73.74,
+            72.49
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 77.01,
+          "sd": 0.85,
+          "seeds": [
+            77.74,
+            77.22,
+            76.08
+          ]
+        }
+      },
+      "eps00_err50": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 69.73,
+          "sd": 1.21,
+          "seeds": [
+            70.93,
+            69.76,
+            68.5
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 72.85,
+          "sd": 1.17,
+          "seeds": [
+            73.85,
+            73.14,
+            71.55
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 68.24,
+          "sd": 0.85,
+          "seeds": [
+            69.12,
+            68.15,
+            67.43
+          ]
+        },
+        "EntGate": {
+          "mean": 68.24,
+          "sd": 0.85,
+          "seeds": [
+            69.12,
+            68.15,
+            67.43
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 72.76,
+          "sd": 1.15,
+          "seeds": [
+            73.93,
+            72.73,
+            71.63
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 71.46,
+          "sd": 0.77,
+          "seeds": [
+            72.22,
+            71.47,
+            70.69
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 71.59,
+          "sd": 0.83,
+          "seeds": [
+            72.27,
+            71.85,
+            70.66
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 71.76,
+          "sd": 0.87,
+          "seeds": [
+            72.55,
+            71.9,
+            70.82
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.09,
+          "sd": 1.3,
+          "seeds": [
+            74.38,
+            73.13,
+            71.77
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 77.26,
+          "sd": 1.02,
+          "seeds": [
+            78.06,
+            77.6,
+            76.12
+          ]
+        }
+      },
+      "eps00_drop50": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 43.75,
+          "sd": 4.11,
+          "seeds": [
+            41.56,
+            48.48,
+            41.2
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 73.01,
+          "sd": 1.0,
+          "seeds": [
+            73.71,
+            73.46,
+            71.86
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 57.58,
+          "sd": 2.68,
+          "seeds": [
+            55.56,
+            60.62,
+            56.56
+          ]
+        },
+        "EntGate": {
+          "mean": 59.17,
+          "sd": 2.78,
+          "seeds": [
+            56.89,
+            62.27,
+            58.35
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 72.09,
+          "sd": 1.53,
+          "seeds": [
+            72.48,
+            73.39,
+            70.41
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.41,
+          "sd": 0.84,
+          "seeds": [
+            72.57,
+            73.16,
+            71.51
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 73.19,
+          "sd": 1.04,
+          "seeds": [
+            73.74,
+            73.85,
+            71.99
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 73.32,
+          "sd": 1.07,
+          "seeds": [
+            74.03,
+            73.83,
+            72.09
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.21,
+          "sd": 0.88,
+          "seeds": [
+            74.11,
+            73.16,
+            72.35
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 78.28,
+          "sd": 0.88,
+          "seeds": [
+            79.15,
+            78.29,
+            77.4
+          ]
+        }
+      },
+      "eps00_noise50": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 72.68,
+          "sd": 0.76,
+          "seeds": [
+            73.21,
+            73.03,
+            71.81
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 73.17,
+          "sd": 0.83,
+          "seeds": [
+            73.96,
+            73.25,
+            72.31
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 72.64,
+          "sd": 0.85,
+          "seeds": [
+            73.3,
+            72.95,
+            71.68
+          ]
+        },
+        "EntGate": {
+          "mean": 72.77,
+          "sd": 0.83,
+          "seeds": [
+            73.41,
+            73.06,
+            71.83
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 73.49,
+          "sd": 0.9,
+          "seeds": [
+            74.27,
+            73.69,
+            72.51
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.83,
+          "sd": 1.05,
+          "seeds": [
+            73.54,
+            73.33,
+            71.62
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 72.89,
+          "sd": 1.04,
+          "seeds": [
+            73.67,
+            73.3,
+            71.71
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 72.89,
+          "sd": 1.05,
+          "seeds": [
+            73.7,
+            73.26,
+            71.7
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.59,
+          "sd": 0.94,
+          "seeds": [
+            74.42,
+            73.78,
+            72.56
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 75.9,
+          "sd": 0.66,
+          "seeds": [
+            76.44,
+            76.1,
+            75.17
+          ]
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 62.88,
+          "sd": 4.71,
+          "seeds": [
+            57.8,
+            63.73,
+            67.11
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 73.0,
+          "sd": 1.23,
+          "seeds": [
+            74.22,
+            73.02,
+            71.76
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 66.99,
+          "sd": 0.71,
+          "seeds": [
+            66.93,
+            66.32,
+            67.73
+          ]
+        },
+        "EntGate": {
+          "mean": 67.43,
+          "sd": 0.65,
+          "seeds": [
+            67.47,
+            66.77,
+            68.06
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 73.34,
+          "sd": 1.19,
+          "seeds": [
+            74.42,
+            73.54,
+            72.07
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.75,
+          "sd": 1.52,
+          "seeds": [
+            74.05,
+            73.14,
+            71.08
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 72.61,
+          "sd": 1.55,
+          "seeds": [
+            73.98,
+            72.94,
+            70.92
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 72.76,
+          "sd": 1.43,
+          "seeds": [
+            73.87,
+            73.26,
+            71.15
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.02,
+          "sd": 1.09,
+          "seeds": [
+            74.13,
+            72.97,
+            71.95
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 77.8,
+          "sd": 1.29,
+          "seeds": [
+            78.46,
+            78.63,
+            76.31
+          ]
+        }
+      },
+      "eps00_perm": {
+        "NoConst": {
+          "mean": 73.85,
+          "sd": 0.83,
+          "seeds": [
+            74.46,
+            74.18,
+            72.91
+          ]
+        },
+        "HardMask": {
+          "mean": 37.75,
+          "sd": 10.43,
+          "seeds": [
+            26.16,
+            40.72,
+            46.38
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 73.35,
+          "sd": 1.56,
+          "seeds": [
+            74.51,
+            73.96,
+            71.58
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 49.65,
+          "sd": 7.67,
+          "seeds": [
+            41.42,
+            50.96,
+            56.58
+          ]
+        },
+        "EntGate": {
+          "mean": 52.45,
+          "sd": 6.12,
+          "seeds": [
+            45.81,
+            53.68,
+            57.86
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 73.37,
+          "sd": 1.35,
+          "seeds": [
+            74.45,
+            73.81,
+            71.85
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 72.2,
+          "sd": 1.62,
+          "seeds": [
+            74.0,
+            71.75,
+            70.86
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 72.41,
+          "sd": 1.68,
+          "seeds": [
+            74.28,
+            71.93,
+            71.01
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 72.65,
+          "sd": 1.74,
+          "seeds": [
+            74.59,
+            72.13,
+            71.23
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 73.12,
+          "sd": 1.31,
+          "seeds": [
+            74.37,
+            73.25,
+            71.75
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 80.41,
+          "sd": 1.6,
+          "seeds": [
+            81.43,
+            81.24,
+            78.57
+          ]
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 54.46,
+          "sd": 1.12,
+          "seeds": [
+            55.43,
+            53.24,
+            54.71
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 53.53,
+          "sd": 1.04,
+          "seeds": [
+            54.4,
+            52.37,
+            53.81
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 54.11,
+          "sd": 1.2,
+          "seeds": [
+            55.43,
+            53.1,
+            53.8
+          ]
+        },
+        "EntGate": {
+          "mean": 54.14,
+          "sd": 1.3,
+          "seeds": [
+            55.54,
+            52.98,
+            53.89
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 54.41,
+          "sd": 1.31,
+          "seeds": [
+            55.8,
+            53.2,
+            54.21
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 54.04,
+          "sd": 1.18,
+          "seeds": [
+            55.33,
+            53.01,
+            53.79
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 53.94,
+          "sd": 1.28,
+          "seeds": [
+            55.35,
+            52.84,
+            53.64
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 53.93,
+          "sd": 1.28,
+          "seeds": [
+            55.32,
+            52.81,
+            53.65
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 54.68,
+          "sd": 1.21,
+          "seeds": [
+            55.96,
+            53.56,
+            54.53
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 56.99,
+          "sd": 1.21,
+          "seeds": [
+            58.23,
+            55.81,
+            56.93
+          ]
+        }
+      },
+      "eps30_err30": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 53.88,
+          "sd": 1.01,
+          "seeds": [
+            54.89,
+            52.87,
+            53.9
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 53.97,
+          "sd": 0.99,
+          "seeds": [
+            54.46,
+            52.83,
+            54.62
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 53.39,
+          "sd": 1.18,
+          "seeds": [
+            54.66,
+            52.34,
+            53.16
+          ]
+        },
+        "EntGate": {
+          "mean": 53.39,
+          "sd": 1.18,
+          "seeds": [
+            54.66,
+            52.34,
+            53.16
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 54.43,
+          "sd": 1.09,
+          "seeds": [
+            55.6,
+            53.46,
+            54.21
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 54.18,
+          "sd": 0.97,
+          "seeds": [
+            55.14,
+            53.2,
+            54.19
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 54.05,
+          "sd": 0.99,
+          "seeds": [
+            55.01,
+            53.04,
+            54.12
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 53.93,
+          "sd": 1.02,
+          "seeds": [
+            54.95,
+            52.91,
+            53.93
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 55.28,
+          "sd": 1.42,
+          "seeds": [
+            56.7,
+            53.86,
+            55.28
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 58.8,
+          "sd": 1.33,
+          "seeds": [
+            60.19,
+            57.54,
+            58.68
+          ]
+        }
+      },
+      "eps30_err50": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 52.5,
+          "sd": 0.89,
+          "seeds": [
+            53.51,
+            51.82,
+            52.18
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 53.75,
+          "sd": 0.72,
+          "seeds": [
+            54.23,
+            52.92,
+            54.1
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 51.83,
+          "sd": 0.63,
+          "seeds": [
+            52.56,
+            51.42,
+            51.51
+          ]
+        },
+        "EntGate": {
+          "mean": 51.83,
+          "sd": 0.63,
+          "seeds": [
+            52.56,
+            51.42,
+            51.51
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 54.2,
+          "sd": 1.19,
+          "seeds": [
+            55.5,
+            53.17,
+            53.94
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 53.53,
+          "sd": 1.06,
+          "seeds": [
+            54.61,
+            52.48,
+            53.49
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 53.5,
+          "sd": 0.81,
+          "seeds": [
+            54.32,
+            52.7,
+            53.47
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 53.43,
+          "sd": 0.93,
+          "seeds": [
+            54.42,
+            52.57,
+            53.32
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 54.9,
+          "sd": 1.39,
+          "seeds": [
+            56.42,
+            53.71,
+            54.58
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 59.0,
+          "sd": 0.95,
+          "seeds": [
+            60.01,
+            58.14,
+            58.85
+          ]
+        }
+      },
+      "eps30_drop50": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 33.74,
+          "sd": 2.98,
+          "seeds": [
+            32.82,
+            37.07,
+            31.33
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 53.91,
+          "sd": 0.78,
+          "seeds": [
+            54.63,
+            53.09,
+            54.01
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 44.25,
+          "sd": 1.79,
+          "seeds": [
+            42.74,
+            46.23,
+            43.78
+          ]
+        },
+        "EntGate": {
+          "mean": 45.91,
+          "sd": 1.42,
+          "seeds": [
+            44.73,
+            47.48,
+            45.52
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 53.66,
+          "sd": 0.42,
+          "seeds": [
+            54.15,
+            53.43,
+            53.42
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 53.77,
+          "sd": 0.59,
+          "seeds": [
+            54.07,
+            53.09,
+            54.15
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 54.38,
+          "sd": 0.85,
+          "seeds": [
+            55.07,
+            53.43,
+            54.64
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 54.33,
+          "sd": 1.05,
+          "seeds": [
+            55.22,
+            53.18,
+            54.6
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 54.86,
+          "sd": 0.85,
+          "seeds": [
+            55.69,
+            53.99,
+            54.9
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 59.73,
+          "sd": 1.38,
+          "seeds": [
+            61.03,
+            58.28,
+            59.88
+          ]
+        }
+      },
+      "eps30_wrong40": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 46.89,
+          "sd": 4.12,
+          "seeds": [
+            42.68,
+            47.08,
+            50.91
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 54.09,
+          "sd": 1.07,
+          "seeds": [
+            55.24,
+            53.11,
+            53.9
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 50.59,
+          "sd": 0.57,
+          "seeds": [
+            50.5,
+            50.08,
+            51.2
+          ]
+        },
+        "EntGate": {
+          "mean": 50.94,
+          "sd": 0.56,
+          "seeds": [
+            50.99,
+            50.35,
+            51.47
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 54.58,
+          "sd": 1.38,
+          "seeds": [
+            56.01,
+            53.26,
+            54.46
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 54.1,
+          "sd": 1.51,
+          "seeds": [
+            55.77,
+            52.85,
+            53.67
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 54.01,
+          "sd": 1.45,
+          "seeds": [
+            55.61,
+            52.78,
+            53.65
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 54.1,
+          "sd": 1.44,
+          "seeds": [
+            55.72,
+            53.0,
+            53.57
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 54.82,
+          "sd": 1.02,
+          "seeds": [
+            55.95,
+            53.96,
+            54.54
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 59.15,
+          "sd": 0.76,
+          "seeds": [
+            60.03,
+            58.79,
+            58.65
+          ]
+        }
+      },
+      "eps30_perm": {
+        "NoConst": {
+          "mean": 54.32,
+          "sd": 1.0,
+          "seeds": [
+            55.21,
+            53.24,
+            54.5
+          ]
+        },
+        "HardMask": {
+          "mean": 30.03,
+          "sd": 8.87,
+          "seeds": [
+            20.29,
+            32.18,
+            37.64
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 54.7,
+          "sd": 0.96,
+          "seeds": [
+            55.75,
+            53.88,
+            54.46
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 39.21,
+          "sd": 5.63,
+          "seeds": [
+            33.08,
+            40.43,
+            44.14
+          ]
+        },
+        "EntGate": {
+          "mean": 41.53,
+          "sd": 4.33,
+          "seeds": [
+            36.84,
+            42.35,
+            45.39
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 54.49,
+          "sd": 0.96,
+          "seeds": [
+            55.57,
+            53.73,
+            54.17
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 53.82,
+          "sd": 1.32,
+          "seeds": [
+            55.24,
+            52.63,
+            53.58
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 53.94,
+          "sd": 1.4,
+          "seeds": [
+            55.49,
+            52.76,
+            53.58
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 53.77,
+          "sd": 1.65,
+          "seeds": [
+            55.6,
+            52.39,
+            53.32
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 55.58,
+          "sd": 1.23,
+          "seeds": [
+            56.98,
+            54.68,
+            55.09
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 63.11,
+          "sd": 1.28,
+          "seeds": [
+            64.18,
+            63.48,
+            61.69
+          ]
+        }
+      }
+    },
+    "paired_bootstrap_calib_vs_ent": {
+      "eps00_err50": {
+        "mean_diff": 6.097,
+        "ci_lo": 4.741,
+        "ci_hi": 7.532,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_drop50": {
+        "mean_diff": 18.964,
+        "ci_lo": 17.126,
+        "ci_hi": 20.915,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_wrong40": {
+        "mean_diff": 6.31,
+        "ci_lo": 4.864,
+        "ci_hi": 7.722,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_perm": {
+        "mean_diff": 20.601,
+        "ci_lo": 18.348,
+        "ci_hi": 22.854,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps30_real": {
+        "mean_diff": 0.796,
+        "ci_lo": 0.134,
+        "ci_hi": 1.491,
+        "p_raw": 0.023,
+        "p_holm": 0.046
+      },
+      "eps30_wrong40": {
+        "mean_diff": 1.267,
+        "ci_lo": 0.056,
+        "ci_hi": 2.522,
+        "p_raw": 0.043,
+        "p_holm": 0.046
+      }
+    }
+  },
+  "massive_ru_bio": {
+    "n_seeds": 3,
+    "calib_coefs": {
+      "s42": {
+        "n_val_flips": 1579,
+        "val_helpful_rate": 0.2546,
+        "weights": {
+          "tok_compat_V": 0.2884,
+          "utt_compat_V": 0.057,
+          "utt_cosine": -0.1944,
+          "aux_neg_ent": -0.1658,
+          "tok_ent_mass": -0.3827,
+          "tok_maxp": -0.4164
+        },
+        "bias": -0.1648
+      },
+      "s43": {
+        "n_val_flips": 1784,
+        "val_helpful_rate": 0.255,
+        "weights": {
+          "tok_compat_V": 0.3416,
+          "utt_compat_V": 0.0326,
+          "utt_cosine": -0.222,
+          "aux_neg_ent": -0.2955,
+          "tok_ent_mass": -0.3564,
+          "tok_maxp": -0.4736
+        },
+        "bias": -0.2044
+      },
+      "s44": {
+        "n_val_flips": 1950,
+        "val_helpful_rate": 0.2354,
+        "weights": {
+          "tok_compat_V": -0.0807,
+          "utt_compat_V": 0.2015,
+          "utt_cosine": -0.1137,
+          "aux_neg_ent": -0.2065,
+          "tok_ent_mass": -0.6369,
+          "tok_maxp": -0.3439
+        },
+        "bias": -0.196
+      }
+    },
+    "reliability": {
+      "eps_00": {
+        "aux_acc": 86.65,
+        "aux_acc_sd": 0.29,
+        "main_f1": 69.33,
+        "main_f1_sd": 0.54,
+        "hc80": 31.26,
+        "hc80_sd": 2.08,
+        "hc90": 18.49,
+        "hc90_sd": 1.2,
+        "auroc_aux_ent": 0.8615,
+        "auroc_aux_ent_sd": 0.0062,
+        "auroc_aux_cmp": 0.5488,
+        "auroc_aux_cmp_sd": 0.0071,
+        "auroc_flip_ent": 0.3972,
+        "auroc_flip_ent_sd": 0.0207,
+        "auroc_flip_cmp": 0.3706,
+        "auroc_flip_cmp_sd": 0.0153,
+        "auroc_flip_cos": 0.5338,
+        "auroc_flip_cos_sd": 0.0506,
+        "auroc_flip_cal": 0.6585,
+        "auroc_flip_cal_sd": 0.0299
+      },
+      "eps_05": {
+        "aux_acc": 85.16,
+        "aux_acc_sd": 0.43,
+        "main_f1": 66.78,
+        "main_f1_sd": 0.48,
+        "hc80": 29.28,
+        "hc80_sd": 2.62,
+        "hc90": 16.86,
+        "hc90_sd": 0.82,
+        "auroc_aux_ent": 0.8668,
+        "auroc_aux_ent_sd": 0.0086,
+        "auroc_aux_cmp": 0.5633,
+        "auroc_aux_cmp_sd": 0.0148,
+        "auroc_flip_ent": 0.4072,
+        "auroc_flip_ent_sd": 0.0094,
+        "auroc_flip_cmp": 0.3617,
+        "auroc_flip_cmp_sd": 0.0355,
+        "auroc_flip_cos": 0.5243,
+        "auroc_flip_cos_sd": 0.042,
+        "auroc_flip_cal": 0.6591,
+        "auroc_flip_cal_sd": 0.0369
+      },
+      "eps_10": {
+        "aux_acc": 83.9,
+        "aux_acc_sd": 0.17,
+        "main_f1": 65.14,
+        "main_f1_sd": 1.09,
+        "hc80": 27.93,
+        "hc80_sd": 1.64,
+        "hc90": 16.65,
+        "hc90_sd": 0.71,
+        "auroc_aux_ent": 0.8618,
+        "auroc_aux_ent_sd": 0.0046,
+        "auroc_aux_cmp": 0.5824,
+        "auroc_aux_cmp_sd": 0.0143,
+        "auroc_flip_ent": 0.374,
+        "auroc_flip_ent_sd": 0.0107,
+        "auroc_flip_cmp": 0.3536,
+        "auroc_flip_cmp_sd": 0.0021,
+        "auroc_flip_cos": 0.5404,
+        "auroc_flip_cos_sd": 0.0414,
+        "auroc_flip_cal": 0.6546,
+        "auroc_flip_cal_sd": 0.0269
+      },
+      "eps_20": {
+        "aux_acc": 80.65,
+        "aux_acc_sd": 0.19,
+        "main_f1": 59.68,
+        "main_f1_sd": 0.63,
+        "hc80": 26.6,
+        "hc80_sd": 2.04,
+        "hc90": 14.2,
+        "hc90_sd": 0.83,
+        "auroc_aux_ent": 0.8583,
+        "auroc_aux_ent_sd": 0.0067,
+        "auroc_aux_cmp": 0.598,
+        "auroc_aux_cmp_sd": 0.0181,
+        "auroc_flip_ent": 0.3822,
+        "auroc_flip_ent_sd": 0.0276,
+        "auroc_flip_cmp": 0.3582,
+        "auroc_flip_cmp_sd": 0.0419,
+        "auroc_flip_cos": 0.5478,
+        "auroc_flip_cos_sd": 0.0132,
+        "auroc_flip_cal": 0.6561,
+        "auroc_flip_cal_sd": 0.0095
+      },
+      "eps_30": {
+        "aux_acc": 76.96,
+        "aux_acc_sd": 0.19,
+        "main_f1": 56.22,
+        "main_f1_sd": 0.86,
+        "hc80": 22.72,
+        "hc80_sd": 0.71,
+        "hc90": 11.52,
+        "hc90_sd": 0.98,
+        "auroc_aux_ent": 0.8613,
+        "auroc_aux_ent_sd": 0.0027,
+        "auroc_aux_cmp": 0.6306,
+        "auroc_aux_cmp_sd": 0.0193,
+        "auroc_flip_ent": 0.4093,
+        "auroc_flip_ent_sd": 0.0114,
+        "auroc_flip_cmp": 0.361,
+        "auroc_flip_cmp_sd": 0.0142,
+        "auroc_flip_cos": 0.5568,
+        "auroc_flip_cos_sd": 0.0227,
+        "auroc_flip_cal": 0.6288,
+        "auroc_flip_cal_sd": 0.0068
+      }
+    },
+    "phase_boundary_zero_crossing_aux_err_pct": {
+      "eps_00": {
+        "HardMask": 9.8,
+        "LogBarrier_Fix": 0.0,
+        "BoundedAdd": 0.0,
+        "EntGate": 0.0,
+        "CHRG_Compat": 0.0,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 0.1
+      },
+      "eps_05": {
+        "HardMask": 13.0,
+        "LogBarrier_Fix": 0.0,
+        "BoundedAdd": 0.0,
+        "EntGate": 0.0,
+        "CHRG_Compat": 0.0,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 25.9
+      },
+      "eps_10": {
+        "HardMask": 15.3,
+        "LogBarrier_Fix": 4.5,
+        "BoundedAdd": 0.0,
+        "EntGate": 4.5,
+        "CHRG_Compat": 0.0,
+        "CHRG_TokCompat": 0.0,
+        "CHRG_Hybrid": 0.0,
+        "CHRG_Calib": 37.8
+      },
+      "eps_20": {
+        "HardMask": 17.8,
+        "LogBarrier_Fix": 7.5,
+        "BoundedAdd": 0.0,
+        "EntGate": 7.5,
+        "CHRG_Compat": 10.0,
+        "CHRG_TokCompat": 3.9,
+        "CHRG_Hybrid": 6.4,
+        "CHRG_Calib": 59.3
+      },
+      "eps_30": {
+        "HardMask": 20.9,
+        "LogBarrier_Fix": 16.8,
+        "BoundedAdd": 0.0,
+        "EntGate": 17.0,
+        "CHRG_Compat": 20.1,
+        "CHRG_TokCompat": 19.7,
+        "CHRG_Hybrid": 14.9,
+        "CHRG_Calib": 64.2
+      }
+    },
+    "key_regimes": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 69.46,
+          "sd": 0.62,
+          "seeds": [
+            70.09,
+            68.85,
+            69.44
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 67.93,
+          "sd": 0.64,
+          "seeds": [
+            68.29,
+            67.19,
+            68.3
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 68.03,
+          "sd": 0.41,
+          "seeds": [
+            68.5,
+            67.79,
+            67.78
+          ]
+        },
+        "EntGate": {
+          "mean": 68.07,
+          "sd": 0.39,
+          "seeds": [
+            68.48,
+            67.71,
+            68.01
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 68.63,
+          "sd": 0.33,
+          "seeds": [
+            68.92,
+            68.28,
+            68.7
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.05,
+          "sd": 0.41,
+          "seeds": [
+            68.48,
+            67.66,
+            68.0
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 67.96,
+          "sd": 0.4,
+          "seeds": [
+            68.4,
+            67.62,
+            67.86
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.08,
+          "sd": 0.42,
+          "seeds": [
+            68.55,
+            67.74,
+            67.96
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.88,
+          "sd": 0.66,
+          "seeds": [
+            69.41,
+            68.14,
+            69.07
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 71.32,
+          "sd": 0.55,
+          "seeds": [
+            71.92,
+            70.83,
+            71.2
+          ]
+        }
+      },
+      "eps00_err30": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 67.62,
+          "sd": 0.11,
+          "seeds": [
+            67.74,
+            67.52,
+            67.61
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.18,
+          "sd": 0.64,
+          "seeds": [
+            68.72,
+            67.48,
+            68.35
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 66.31,
+          "sd": 0.23,
+          "seeds": [
+            66.57,
+            66.14,
+            66.23
+          ]
+        },
+        "EntGate": {
+          "mean": 66.31,
+          "sd": 0.23,
+          "seeds": [
+            66.57,
+            66.14,
+            66.23
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 68.53,
+          "sd": 0.45,
+          "seeds": [
+            69.04,
+            68.2,
+            68.34
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.65,
+          "sd": 0.42,
+          "seeds": [
+            68.09,
+            67.24,
+            67.64
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 67.84,
+          "sd": 0.53,
+          "seeds": [
+            68.36,
+            67.31,
+            67.86
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 67.94,
+          "sd": 0.65,
+          "seeds": [
+            68.6,
+            67.3,
+            67.91
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.84,
+          "sd": 0.56,
+          "seeds": [
+            69.4,
+            68.28,
+            68.83
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 72.55,
+          "sd": 0.51,
+          "seeds": [
+            73.07,
+            72.05,
+            72.54
+          ]
+        }
+      },
+      "eps00_err50": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 66.05,
+          "sd": 0.77,
+          "seeds": [
+            66.93,
+            65.49,
+            65.74
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 67.92,
+          "sd": 0.84,
+          "seeds": [
+            68.89,
+            67.34,
+            67.54
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 64.5,
+          "sd": 0.49,
+          "seeds": [
+            65.05,
+            64.11,
+            64.32
+          ]
+        },
+        "EntGate": {
+          "mean": 64.5,
+          "sd": 0.49,
+          "seeds": [
+            65.05,
+            64.11,
+            64.32
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 68.28,
+          "sd": 0.59,
+          "seeds": [
+            68.95,
+            68.01,
+            67.87
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.27,
+          "sd": 0.64,
+          "seeds": [
+            68.0,
+            66.86,
+            66.94
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 67.43,
+          "sd": 0.62,
+          "seeds": [
+            68.11,
+            66.9,
+            67.28
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 67.7,
+          "sd": 0.69,
+          "seeds": [
+            68.42,
+            67.03,
+            67.65
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.83,
+          "sd": 0.5,
+          "seeds": [
+            69.41,
+            68.55,
+            68.54
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 72.89,
+          "sd": 0.67,
+          "seeds": [
+            73.59,
+            72.26,
+            72.81
+          ]
+        }
+      },
+      "eps00_drop50": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 43.07,
+          "sd": 3.1,
+          "seeds": [
+            41.58,
+            46.64,
+            40.99
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.28,
+          "sd": 0.38,
+          "seeds": [
+            68.57,
+            67.85,
+            68.43
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 54.1,
+          "sd": 2.76,
+          "seeds": [
+            51.09,
+            56.52,
+            54.7
+          ]
+        },
+        "EntGate": {
+          "mean": 55.68,
+          "sd": 2.46,
+          "seeds": [
+            52.95,
+            57.7,
+            56.4
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 67.29,
+          "sd": 0.57,
+          "seeds": [
+            67.4,
+            67.79,
+            66.67
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.67,
+          "sd": 0.12,
+          "seeds": [
+            67.53,
+            67.71,
+            67.77
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 68.49,
+          "sd": 0.34,
+          "seeds": [
+            68.75,
+            68.11,
+            68.6
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.44,
+          "sd": 0.54,
+          "seeds": [
+            68.98,
+            67.9,
+            68.45
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.58,
+          "sd": 0.23,
+          "seeds": [
+            68.78,
+            68.34,
+            68.63
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 74.01,
+          "sd": 0.62,
+          "seeds": [
+            74.69,
+            73.48,
+            73.88
+          ]
+        }
+      },
+      "eps00_noise50": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 68.72,
+          "sd": 0.55,
+          "seeds": [
+            69.32,
+            68.23,
+            68.62
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.21,
+          "sd": 0.84,
+          "seeds": [
+            68.98,
+            67.31,
+            68.34
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 68.26,
+          "sd": 0.45,
+          "seeds": [
+            68.77,
+            67.94,
+            68.05
+          ]
+        },
+        "EntGate": {
+          "mean": 68.24,
+          "sd": 0.61,
+          "seeds": [
+            68.91,
+            67.7,
+            68.1
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 68.86,
+          "sd": 0.5,
+          "seeds": [
+            69.43,
+            68.47,
+            68.68
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.35,
+          "sd": 0.6,
+          "seeds": [
+            68.97,
+            67.77,
+            68.32
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 68.39,
+          "sd": 0.6,
+          "seeds": [
+            69.0,
+            67.81,
+            68.35
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.34,
+          "sd": 0.5,
+          "seeds": [
+            68.87,
+            67.88,
+            68.27
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.99,
+          "sd": 0.71,
+          "seeds": [
+            69.5,
+            68.18,
+            69.3
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 71.5,
+          "sd": 0.65,
+          "seeds": [
+            72.24,
+            71.0,
+            71.26
+          ]
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 59.55,
+          "sd": 4.93,
+          "seeds": [
+            54.95,
+            58.94,
+            64.76
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 68.53,
+          "sd": 0.54,
+          "seeds": [
+            69.15,
+            68.2,
+            68.23
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 62.2,
+          "sd": 1.68,
+          "seeds": [
+            61.25,
+            61.22,
+            64.14
+          ]
+        },
+        "EntGate": {
+          "mean": 62.9,
+          "sd": 1.57,
+          "seeds": [
+            62.55,
+            61.54,
+            64.61
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 68.91,
+          "sd": 0.72,
+          "seeds": [
+            69.75,
+            68.54,
+            68.45
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 68.12,
+          "sd": 1.21,
+          "seeds": [
+            69.46,
+            67.78,
+            67.12
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 68.08,
+          "sd": 1.21,
+          "seeds": [
+            69.45,
+            67.62,
+            67.16
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.05,
+          "sd": 1.21,
+          "seeds": [
+            69.41,
+            67.63,
+            67.11
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.81,
+          "sd": 0.7,
+          "seeds": [
+            69.54,
+            68.15,
+            68.75
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 73.33,
+          "sd": 0.67,
+          "seeds": [
+            74.01,
+            73.33,
+            72.66
+          ]
+        }
+      },
+      "eps00_perm": {
+        "NoConst": {
+          "mean": 69.33,
+          "sd": 0.54,
+          "seeds": [
+            69.89,
+            68.81,
+            69.28
+          ]
+        },
+        "HardMask": {
+          "mean": 36.76,
+          "sd": 9.49,
+          "seeds": [
+            26.65,
+            38.15,
+            45.47
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 69.0,
+          "sd": 0.56,
+          "seeds": [
+            69.63,
+            68.81,
+            68.56
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 45.13,
+          "sd": 7.46,
+          "seeds": [
+            38.03,
+            44.46,
+            52.91
+          ]
+        },
+        "EntGate": {
+          "mean": 48.22,
+          "sd": 6.11,
+          "seeds": [
+            42.34,
+            47.78,
+            54.53
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 69.05,
+          "sd": 0.72,
+          "seeds": [
+            69.83,
+            68.89,
+            68.42
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 67.35,
+          "sd": 0.97,
+          "seeds": [
+            68.46,
+            66.64,
+            66.94
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 67.57,
+          "sd": 1.26,
+          "seeds": [
+            68.91,
+            66.41,
+            67.4
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 67.83,
+          "sd": 1.18,
+          "seeds": [
+            69.17,
+            66.94,
+            67.37
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 68.18,
+          "sd": 0.72,
+          "seeds": [
+            68.95,
+            67.53,
+            68.06
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 76.61,
+          "sd": 1.19,
+          "seeds": [
+            77.83,
+            76.53,
+            75.46
+          ]
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 56.41,
+          "sd": 0.72,
+          "seeds": [
+            56.2,
+            55.81,
+            57.21
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 55.45,
+          "sd": 0.95,
+          "seeds": [
+            55.49,
+            54.48,
+            56.38
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 55.92,
+          "sd": 0.33,
+          "seeds": [
+            56.01,
+            55.56,
+            56.19
+          ]
+        },
+        "EntGate": {
+          "mean": 56.06,
+          "sd": 0.53,
+          "seeds": [
+            56.04,
+            55.55,
+            56.6
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 56.21,
+          "sd": 0.59,
+          "seeds": [
+            56.34,
+            55.57,
+            56.73
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 55.93,
+          "sd": 0.55,
+          "seeds": [
+            55.89,
+            55.39,
+            56.5
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 55.77,
+          "sd": 0.66,
+          "seeds": [
+            55.85,
+            55.08,
+            56.4
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.82,
+          "sd": 0.69,
+          "seeds": [
+            55.86,
+            55.11,
+            56.5
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.25,
+          "sd": 0.58,
+          "seeds": [
+            56.21,
+            55.7,
+            56.85
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 58.87,
+          "sd": 0.47,
+          "seeds": [
+            58.88,
+            58.39,
+            59.33
+          ]
+        }
+      },
+      "eps30_err30": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 55.22,
+          "sd": 0.61,
+          "seeds": [
+            54.97,
+            54.76,
+            55.91
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 55.63,
+          "sd": 0.89,
+          "seeds": [
+            55.33,
+            54.93,
+            56.63
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 54.58,
+          "sd": 0.33,
+          "seeds": [
+            54.38,
+            54.39,
+            54.96
+          ]
+        },
+        "EntGate": {
+          "mean": 54.59,
+          "sd": 0.33,
+          "seeds": [
+            54.38,
+            54.42,
+            54.96
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 56.06,
+          "sd": 0.8,
+          "seeds": [
+            55.97,
+            55.31,
+            56.89
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 55.78,
+          "sd": 0.72,
+          "seeds": [
+            55.58,
+            55.19,
+            56.58
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 55.74,
+          "sd": 0.77,
+          "seeds": [
+            55.68,
+            54.99,
+            56.53
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.67,
+          "sd": 0.94,
+          "seeds": [
+            55.59,
+            54.77,
+            56.64
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.62,
+          "sd": 0.57,
+          "seeds": [
+            56.53,
+            56.11,
+            57.23
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 60.34,
+          "sd": 0.61,
+          "seeds": [
+            60.32,
+            59.75,
+            60.96
+          ]
+        }
+      },
+      "eps30_err50": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 53.98,
+          "sd": 0.38,
+          "seeds": [
+            54.0,
+            53.59,
+            54.35
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 55.49,
+          "sd": 0.73,
+          "seeds": [
+            55.51,
+            54.75,
+            56.2
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 52.98,
+          "sd": 0.49,
+          "seeds": [
+            52.9,
+            52.54,
+            53.51
+          ]
+        },
+        "EntGate": {
+          "mean": 52.98,
+          "sd": 0.49,
+          "seeds": [
+            52.9,
+            52.54,
+            53.51
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 55.67,
+          "sd": 0.72,
+          "seeds": [
+            55.93,
+            54.85,
+            56.22
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 55.08,
+          "sd": 0.94,
+          "seeds": [
+            55.09,
+            54.13,
+            56.02
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 55.16,
+          "sd": 0.98,
+          "seeds": [
+            55.24,
+            54.15,
+            56.1
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.29,
+          "sd": 1.06,
+          "seeds": [
+            55.34,
+            54.21,
+            56.32
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.53,
+          "sd": 0.37,
+          "seeds": [
+            56.69,
+            56.11,
+            56.79
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 60.28,
+          "sd": 0.5,
+          "seeds": [
+            60.23,
+            59.81,
+            60.81
+          ]
+        }
+      },
+      "eps30_drop50": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 36.2,
+          "sd": 2.85,
+          "seeds": [
+            34.67,
+            39.49,
+            34.44
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 55.6,
+          "sd": 0.97,
+          "seeds": [
+            55.5,
+            54.69,
+            56.61
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 45.0,
+          "sd": 2.55,
+          "seeds": [
+            42.22,
+            47.24,
+            45.53
+          ]
+        },
+        "EntGate": {
+          "mean": 46.42,
+          "sd": 2.25,
+          "seeds": [
+            43.85,
+            48.02,
+            47.39
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 55.05,
+          "sd": 0.37,
+          "seeds": [
+            54.82,
+            54.86,
+            55.48
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 55.37,
+          "sd": 0.69,
+          "seeds": [
+            54.89,
+            55.07,
+            56.16
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 55.95,
+          "sd": 0.84,
+          "seeds": [
+            55.77,
+            55.22,
+            56.87
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.88,
+          "sd": 0.76,
+          "seeds": [
+            55.95,
+            55.09,
+            56.61
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.32,
+          "sd": 0.82,
+          "seeds": [
+            56.11,
+            55.64,
+            57.23
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 61.38,
+          "sd": 0.81,
+          "seeds": [
+            61.66,
+            60.47,
+            62.02
+          ]
+        }
+      },
+      "eps30_wrong40": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 48.45,
+          "sd": 4.68,
+          "seeds": [
+            44.01,
+            48.02,
+            53.33
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 56.0,
+          "sd": 0.44,
+          "seeds": [
+            56.15,
+            55.51,
+            56.35
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 51.28,
+          "sd": 1.56,
+          "seeds": [
+            50.06,
+            50.75,
+            53.04
+          ]
+        },
+        "EntGate": {
+          "mean": 51.9,
+          "sd": 1.55,
+          "seeds": [
+            50.97,
+            51.04,
+            53.68
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 56.47,
+          "sd": 0.48,
+          "seeds": [
+            56.71,
+            55.92,
+            56.77
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 55.83,
+          "sd": 0.44,
+          "seeds": [
+            56.32,
+            55.47,
+            55.7
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 55.82,
+          "sd": 0.57,
+          "seeds": [
+            56.3,
+            55.19,
+            55.97
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.72,
+          "sd": 0.46,
+          "seeds": [
+            56.16,
+            55.25,
+            55.76
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.36,
+          "sd": 0.29,
+          "seeds": [
+            56.42,
+            56.05,
+            56.62
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 60.75,
+          "sd": 0.03,
+          "seeds": [
+            60.78,
+            60.76,
+            60.72
+          ]
+        }
+      },
+      "eps30_perm": {
+        "NoConst": {
+          "mean": 56.22,
+          "sd": 0.86,
+          "seeds": [
+            55.97,
+            55.52,
+            57.19
+          ]
+        },
+        "HardMask": {
+          "mean": 30.5,
+          "sd": 7.91,
+          "seeds": [
+            22.21,
+            31.33,
+            37.96
+          ]
+        },
+        "BoundedAdd": {
+          "mean": 56.39,
+          "sd": 0.41,
+          "seeds": [
+            56.67,
+            55.92,
+            56.58
+          ]
+        },
+        "LogBarrier_Fix": {
+          "mean": 37.42,
+          "sd": 5.97,
+          "seeds": [
+            31.53,
+            37.25,
+            43.47
+          ]
+        },
+        "EntGate": {
+          "mean": 40.77,
+          "sd": 4.74,
+          "seeds": [
+            36.21,
+            40.43,
+            45.67
+          ]
+        },
+        "CHRG_Cosine": {
+          "mean": 56.25,
+          "sd": 0.45,
+          "seeds": [
+            56.51,
+            55.73,
+            56.5
+          ]
+        },
+        "CHRG_Compat": {
+          "mean": 54.96,
+          "sd": 0.79,
+          "seeds": [
+            55.6,
+            54.07,
+            55.2
+          ]
+        },
+        "CHRG_TokCompat": {
+          "mean": 54.95,
+          "sd": 0.8,
+          "seeds": [
+            55.63,
+            54.07,
+            55.16
+          ]
+        },
+        "CHRG_Hybrid": {
+          "mean": 55.28,
+          "sd": 0.76,
+          "seeds": [
+            55.84,
+            54.42,
+            55.6
+          ]
+        },
+        "CHRG_Calib": {
+          "mean": 56.51,
+          "sd": 0.64,
+          "seeds": [
+            57.2,
+            55.95,
+            56.37
+          ]
+        },
+        "Oracle_g*": {
+          "mean": 63.95,
+          "sd": 0.69,
+          "seeds": [
+            64.33,
+            64.38,
+            63.15
+          ]
+        }
+      }
+    },
+    "paired_bootstrap_calib_vs_ent": {
+      "eps00_err50": {
+        "mean_diff": 4.349,
+        "ci_lo": 3.015,
+        "ci_hi": 5.649,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_drop50": {
+        "mean_diff": 15.557,
+        "ci_lo": 13.708,
+        "ci_hi": 17.474,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_wrong40": {
+        "mean_diff": 5.851,
+        "ci_lo": 4.494,
+        "ci_hi": 7.207,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps00_perm": {
+        "mean_diff": 16.443,
+        "ci_lo": 14.223,
+        "ci_hi": 18.695,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "eps30_real": {
+        "mean_diff": -0.258,
+        "ci_lo": -0.919,
+        "ci_hi": 0.381,
+        "p_raw": 0.456,
+        "p_holm": 0.456
+      },
+      "eps30_wrong40": {
+        "mean_diff": 2.141,
+        "ci_lo": 0.829,
+        "ci_hi": 3.419,
+        "p_raw": 0.001,
+        "p_holm": 0.002
+      }
+    }
+  },
+  "goemotions_training_time_comparison": [
+    {
+      "mode": "NoConst",
+      "n_seeds": 3,
+      "eps_00_mean": 52.3,
+      "eps_00_sd": 0.49,
+      "eps_10_mean": 49.6,
+      "eps_10_sd": 0.32,
+      "eps_20_mean": 46.43,
+      "eps_20_sd": 0.4,
+      "eps_30_mean": 44.66,
+      "eps_30_sd": 0.11,
+      "eps00_oracle_0_mean": 52.3,
+      "eps00_oracle_0_sd": 0.49,
+      "eps00_err_30_mean": 52.3,
+      "eps00_err_30_sd": 0.49,
+      "eps00_err_50_mean": 52.3,
+      "eps00_err_50_sd": 0.49,
+      "eps00_err_100_mean": 52.3,
+      "eps00_err_100_sd": 0.49,
+      "eps00_drop_50_mean": 52.3,
+      "eps00_drop_50_sd": 0.49,
+      "eps00_noise_50_mean": 52.3,
+      "eps00_noise_50_sd": 0.49,
+      "eps00_wrong_rows_40_mean": 52.3,
+      "eps00_wrong_rows_40_sd": 0.49,
+      "eps00_permuted_M_mean": 52.3,
+      "eps00_permuted_M_sd": 0.49
+    },
+    {
+      "mode": "Train_SemanticLoss",
+      "n_seeds": 3,
+      "eps_00_mean": 52.1,
+      "eps_00_sd": 0.36,
+      "eps_10_mean": 50.19,
+      "eps_10_sd": 0.24,
+      "eps_20_mean": 46.31,
+      "eps_20_sd": 0.42,
+      "eps_30_mean": 45.07,
+      "eps_30_sd": 0.82,
+      "eps00_oracle_0_mean": 52.1,
+      "eps00_oracle_0_sd": 0.36,
+      "eps00_err_30_mean": 52.1,
+      "eps00_err_30_sd": 0.36,
+      "eps00_err_50_mean": 52.1,
+      "eps00_err_50_sd": 0.36,
+      "eps00_err_100_mean": 52.1,
+      "eps00_err_100_sd": 0.36,
+      "eps00_drop_50_mean": 52.1,
+      "eps00_drop_50_sd": 0.36,
+      "eps00_noise_50_mean": 52.1,
+      "eps00_noise_50_sd": 0.36,
+      "eps00_wrong_rows_40_mean": 52.1,
+      "eps00_wrong_rows_40_sd": 0.36,
+      "eps00_permuted_M_mean": 52.1,
+      "eps00_permuted_M_sd": 0.36
+    },
+    {
+      "mode": "Train_ForbiddenMass",
+      "n_seeds": 3,
+      "eps_00_mean": 52.55,
+      "eps_00_sd": 0.12,
+      "eps_10_mean": 49.83,
+      "eps_10_sd": 0.17,
+      "eps_20_mean": 47.05,
+      "eps_20_sd": 0.22,
+      "eps_30_mean": 44.62,
+      "eps_30_sd": 0.34,
+      "eps00_oracle_0_mean": 52.55,
+      "eps00_oracle_0_sd": 0.12,
+      "eps00_err_30_mean": 52.55,
+      "eps00_err_30_sd": 0.12,
+      "eps00_err_50_mean": 52.55,
+      "eps00_err_50_sd": 0.12,
+      "eps00_err_100_mean": 52.55,
+      "eps00_err_100_sd": 0.12,
+      "eps00_drop_50_mean": 52.55,
+      "eps00_drop_50_sd": 0.12,
+      "eps00_noise_50_mean": 52.55,
+      "eps00_noise_50_sd": 0.12,
+      "eps00_wrong_rows_40_mean": 52.55,
+      "eps00_wrong_rows_40_sd": 0.12,
+      "eps00_permuted_M_mean": 52.55,
+      "eps00_permuted_M_sd": 0.12
+    },
+    {
+      "mode": "Train_BoundedAdd",
+      "n_seeds": 3,
+      "eps_00_mean": 52.75,
+      "eps_00_sd": 0.78,
+      "eps_10_mean": 49.95,
+      "eps_10_sd": 0.76,
+      "eps_20_mean": 46.73,
+      "eps_20_sd": 0.59,
+      "eps_30_mean": 44.67,
+      "eps_30_sd": 0.31,
+      "eps00_oracle_0_mean": 57.56,
+      "eps00_oracle_0_sd": 0.51,
+      "eps00_err_30_mean": 54.27,
+      "eps00_err_30_sd": 0.36,
+      "eps00_err_50_mean": 52.01,
+      "eps00_err_50_sd": 0.65,
+      "eps00_err_100_mean": 46.83,
+      "eps00_err_100_sd": 0.85,
+      "eps00_drop_50_mean": 51.85,
+      "eps00_drop_50_sd": 1.16,
+      "eps00_noise_50_mean": 52.75,
+      "eps00_noise_50_sd": 0.51,
+      "eps00_wrong_rows_40_mean": 52.42,
+      "eps00_wrong_rows_40_sd": 0.5,
+      "eps00_permuted_M_mean": 52.34,
+      "eps00_permuted_M_sd": 0.63
+    },
+    {
+      "mode": "Train_EntGate",
+      "n_seeds": 3,
+      "eps_00_mean": 52.49,
+      "eps_00_sd": 0.64,
+      "eps_10_mean": 49.79,
+      "eps_10_sd": 0.53,
+      "eps_20_mean": 46.43,
+      "eps_20_sd": 0.48,
+      "eps_30_mean": 45.03,
+      "eps_30_sd": 0.12,
+      "eps00_oracle_0_mean": 69.98,
+      "eps00_oracle_0_sd": 0.74,
+      "eps00_err_30_mean": 50.47,
+      "eps00_err_30_sd": 0.35,
+      "eps00_err_50_mean": 38.05,
+      "eps00_err_50_sd": 0.43,
+      "eps00_err_100_mean": 0.0,
+      "eps00_err_100_sd": 0.0,
+      "eps00_drop_50_mean": 32.98,
+      "eps00_drop_50_sd": 7.56,
+      "eps00_noise_50_mean": 51.91,
+      "eps00_noise_50_sd": 0.49,
+      "eps00_wrong_rows_40_mean": 20.53,
+      "eps00_wrong_rows_40_sd": 10.9,
+      "eps00_permuted_M_mean": 20.19,
+      "eps00_permuted_M_sd": 4.92
+    },
+    {
+      "mode": "Train_CHRG",
+      "n_seeds": 3,
+      "eps_00_mean": 52.58,
+      "eps_00_sd": 0.4,
+      "eps_10_mean": 50.18,
+      "eps_10_sd": 0.9,
+      "eps_20_mean": 46.37,
+      "eps_20_sd": 0.77,
+      "eps_30_mean": 44.35,
+      "eps_30_sd": 0.32,
+      "eps00_oracle_0_mean": 61.74,
+      "eps00_oracle_0_sd": 0.77,
+      "eps00_err_30_mean": 54.86,
+      "eps00_err_30_sd": 1.11,
+      "eps00_err_50_mean": 50.22,
+      "eps00_err_50_sd": 0.67,
+      "eps00_err_100_mean": 38.84,
+      "eps00_err_100_sd": 0.45,
+      "eps00_drop_50_mean": 50.45,
+      "eps00_drop_50_sd": 0.24,
+      "eps00_noise_50_mean": 52.09,
+      "eps00_noise_50_sd": 0.88,
+      "eps00_wrong_rows_40_mean": 50.66,
+      "eps00_wrong_rows_40_sd": 1.05,
+      "eps00_permuted_M_mean": 51.94,
+      "eps00_permuted_M_sd": 0.34
+    }
+  ]
+}

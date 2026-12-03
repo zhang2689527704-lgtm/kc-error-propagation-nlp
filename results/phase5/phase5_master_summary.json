@@ -1,0 +1,1214 @@
+{
+  "qwen7b_7shot_goemotions": {
+    "aux_acc": {
+      "mean": 39.91,
+      "sd": 0.0
+    },
+    "shared_err": {
+      "mean": 43.53,
+      "sd": 0.36
+    },
+    "hc80": {
+      "mean": 78.35,
+      "sd": 0.0
+    },
+    "T_mean": 9.027,
+    "macro_f1": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48
+        },
+        "EntGate": {
+          "mean": 31.95,
+          "sd": 0.37
+        },
+        "TempScaled_EntGate": {
+          "mean": 52.18,
+          "sd": 0.28
+        },
+        "CHRG_Compat": {
+          "mean": 49.81,
+          "sd": 0.26
+        },
+        "CHRG_Hybrid": {
+          "mean": 50.66,
+          "sd": 0.78
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 49.45,
+          "sd": 0.21
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 46.99,
+          "sd": 0.78
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11
+        },
+        "EntGate": {
+          "mean": 28.71,
+          "sd": 0.35
+        },
+        "TempScaled_EntGate": {
+          "mean": 44.19,
+          "sd": 0.34
+        },
+        "CHRG_Compat": {
+          "mean": 43.36,
+          "sd": 0.4
+        },
+        "CHRG_Hybrid": {
+          "mean": 43.77,
+          "sd": 0.18
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 42.98,
+          "sd": 0.17
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 42.53,
+          "sd": 0.78
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48
+        },
+        "EntGate": {
+          "mean": 19.18,
+          "sd": 3.09
+        },
+        "TempScaled_EntGate": {
+          "mean": 51.04,
+          "sd": 0.34
+        },
+        "CHRG_Compat": {
+          "mean": 50.71,
+          "sd": 0.36
+        },
+        "CHRG_Hybrid": {
+          "mean": 51.31,
+          "sd": 0.53
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 50.1,
+          "sd": 0.12
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 47.93,
+          "sd": 0.85
+        }
+      }
+    },
+    "micro_acc": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 62.33,
+          "sd": 0.14
+        },
+        "EntGate": {
+          "mean": 42.19,
+          "sd": 0.1
+        },
+        "TempScaled_EntGate": {
+          "mean": 62.61,
+          "sd": 0.21
+        },
+        "CHRG_Compat": {
+          "mean": 60.07,
+          "sd": 0.08
+        },
+        "CHRG_Hybrid": {
+          "mean": 60.75,
+          "sd": 0.27
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 59.62,
+          "sd": 0.32
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 57.49,
+          "sd": 0.18
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 57.18,
+          "sd": 0.28
+        },
+        "EntGate": {
+          "mean": 38.82,
+          "sd": 0.32
+        },
+        "TempScaled_EntGate": {
+          "mean": 57.17,
+          "sd": 0.25
+        },
+        "CHRG_Compat": {
+          "mean": 55.99,
+          "sd": 0.27
+        },
+        "CHRG_Hybrid": {
+          "mean": 56.45,
+          "sd": 0.11
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 55.48,
+          "sd": 0.16
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 54.04,
+          "sd": 0.34
+        }
+      }
+    },
+    "bootstraps_k10": {
+      "Cmp_vs_TempE": {
+        "eps00_real": {
+          "diff": -2.37,
+          "ci_lo": -3.45,
+          "ci_hi": -1.4,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        "eps30_real": {
+          "diff": -0.83,
+          "ci_lo": -1.61,
+          "ci_hi": -0.03,
+          "p_raw": 0.047,
+          "p_holm": 0.094
+        },
+        "eps00_wrong40": {
+          "diff": -0.34,
+          "ci_lo": -0.89,
+          "ci_hi": 0.22,
+          "p_raw": 0.234,
+          "p_holm": 0.234
+        }
+      },
+      "Hyb_vs_TempE": {
+        "eps00_real": {
+          "diff": -1.52,
+          "ci_lo": -2.57,
+          "ci_hi": -0.49,
+          "p_raw": 0.009,
+          "p_holm": 0.027
+        },
+        "eps30_real": {
+          "diff": -0.42,
+          "ci_lo": -1.11,
+          "ci_hi": 0.33,
+          "p_raw": 0.191,
+          "p_holm": 0.382
+        },
+        "eps00_wrong40": {
+          "diff": 0.27,
+          "ci_lo": -0.32,
+          "ci_hi": 0.88,
+          "p_raw": 0.404,
+          "p_holm": 0.404
+        }
+      },
+      "Trans_vs_EntG": {
+        "eps00_real": {
+          "diff": 17.5,
+          "ci_lo": 15.21,
+          "ci_hi": 19.9,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        "eps30_real": {
+          "diff": 14.27,
+          "ci_lo": 12.19,
+          "ci_hi": 16.45,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        "eps00_wrong40": {
+          "diff": 30.91,
+          "ci_lo": 28.99,
+          "ci_hi": 33.17,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      }
+    }
+  },
+  "qwen7b_7shot_wos": {
+    "aux_acc": {
+      "mean": 61.89,
+      "sd": 0.0
+    },
+    "shared_err": {
+      "mean": 25.22,
+      "sd": 0.48
+    },
+    "hc80": {
+      "mean": 83.7,
+      "sd": 0.0
+    },
+    "T_mean": 5.868,
+    "macro_f1": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37
+        },
+        "EntGate": {
+          "mean": 63.19,
+          "sd": 0.52
+        },
+        "TempScaled_EntGate": {
+          "mean": 77.04,
+          "sd": 0.29
+        },
+        "CHRG_Compat": {
+          "mean": 76.39,
+          "sd": 0.28
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.05,
+          "sd": 0.21
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 76.01,
+          "sd": 0.39
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 75.21,
+          "sd": 0.45
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22
+        },
+        "EntGate": {
+          "mean": 57.17,
+          "sd": 0.29
+        },
+        "TempScaled_EntGate": {
+          "mean": 68.33,
+          "sd": 0.32
+        },
+        "CHRG_Compat": {
+          "mean": 67.66,
+          "sd": 0.22
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.15,
+          "sd": 0.12
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 67.01,
+          "sd": 0.25
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 66.19,
+          "sd": 0.1
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37
+        },
+        "EntGate": {
+          "mean": 40.71,
+          "sd": 3.63
+        },
+        "TempScaled_EntGate": {
+          "mean": 75.02,
+          "sd": 0.76
+        },
+        "CHRG_Compat": {
+          "mean": 76.69,
+          "sd": 0.33
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.11,
+          "sd": 0.23
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 76.23,
+          "sd": 0.39
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 75.29,
+          "sd": 0.33
+        }
+      }
+    },
+    "micro_acc": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 78.65,
+          "sd": 0.21
+        },
+        "EntGate": {
+          "mean": 64.16,
+          "sd": 0.33
+        },
+        "TempScaled_EntGate": {
+          "mean": 78.51,
+          "sd": 0.25
+        },
+        "CHRG_Compat": {
+          "mean": 78.2,
+          "sd": 0.25
+        },
+        "CHRG_Hybrid": {
+          "mean": 78.51,
+          "sd": 0.23
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 77.71,
+          "sd": 0.36
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 77.03,
+          "sd": 0.24
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 68.97,
+          "sd": 0.18
+        },
+        "EntGate": {
+          "mean": 57.18,
+          "sd": 0.33
+        },
+        "TempScaled_EntGate": {
+          "mean": 68.87,
+          "sd": 0.04
+        },
+        "CHRG_Compat": {
+          "mean": 68.38,
+          "sd": 0.16
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.67,
+          "sd": 0.12
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 67.65,
+          "sd": 0.05
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 66.79,
+          "sd": 0.24
+        }
+      }
+    },
+    "bootstraps_k10": {
+      "Cmp_vs_TempE": {
+        "eps00_real": {
+          "diff": -0.65,
+          "ci_lo": -1.02,
+          "ci_hi": -0.19,
+          "p_raw": 0.006,
+          "p_holm": 0.012
+        },
+        "eps30_real": {
+          "diff": -0.67,
+          "ci_lo": -1.11,
+          "ci_hi": -0.17,
+          "p_raw": 0.007,
+          "p_holm": 0.012
+        },
+        "eps00_wrong40": {
+          "diff": 1.67,
+          "ci_lo": 1.37,
+          "ci_hi": 2.04,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Hyb_vs_TempE": {
+        "eps00_real": {
+          "diff": 0.01,
+          "ci_lo": -0.24,
+          "ci_hi": 0.26,
+          "p_raw": 0.983,
+          "p_holm": 0.983
+        },
+        "eps30_real": {
+          "diff": -0.18,
+          "ci_lo": -0.46,
+          "ci_hi": 0.11,
+          "p_raw": 0.193,
+          "p_holm": 0.386
+        },
+        "eps00_wrong40": {
+          "diff": 2.09,
+          "ci_lo": 1.81,
+          "ci_hi": 2.41,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Trans_vs_EntG": {
+        "eps00_real": {
+          "diff": 12.81,
+          "ci_lo": 11.85,
+          "ci_hi": 13.84,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        "eps30_real": {
+          "diff": 9.84,
+          "ci_lo": 8.95,
+          "ci_hi": 10.8,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        "eps00_wrong40": {
+          "diff": 35.52,
+          "ci_lo": 34.56,
+          "ci_hi": 36.37,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      }
+    }
+  },
+  "deberta_3seed_goemotions": {
+    "aux_acc": {
+      "mean": 70.52,
+      "sd": 0.35
+    },
+    "shared_err": {
+      "mean": 80.13,
+      "sd": 1.35
+    },
+    "hc80": {
+      "mean": 22.11,
+      "sd": 4.93
+    },
+    "T_mean": 1.207,
+    "macro_f1": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48
+        },
+        "EntGate": {
+          "mean": 51.29,
+          "sd": 0.36
+        },
+        "TempScaled_EntGate": {
+          "mean": 51.96,
+          "sd": 0.32
+        },
+        "CHRG_Compat": {
+          "mean": 50.35,
+          "sd": 1.03
+        },
+        "CHRG_Hybrid": {
+          "mean": 51.96,
+          "sd": 0.54
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 51.39,
+          "sd": 1.23
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 51.47,
+          "sd": 0.84
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 44.66,
+          "sd": 0.11
+        },
+        "EntGate": {
+          "mean": 42.6,
+          "sd": 0.47
+        },
+        "TempScaled_EntGate": {
+          "mean": 43.43,
+          "sd": 0.36
+        },
+        "CHRG_Compat": {
+          "mean": 42.86,
+          "sd": 0.69
+        },
+        "CHRG_Hybrid": {
+          "mean": 43.73,
+          "sd": 0.18
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 43.68,
+          "sd": 0.52
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 43.82,
+          "sd": 0.29
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 52.3,
+          "sd": 0.48
+        },
+        "EntGate": {
+          "mean": 29.42,
+          "sd": 4.42
+        },
+        "TempScaled_EntGate": {
+          "mean": 32.25,
+          "sd": 3.55
+        },
+        "CHRG_Compat": {
+          "mean": 50.64,
+          "sd": 0.84
+        },
+        "CHRG_Hybrid": {
+          "mean": 51.84,
+          "sd": 0.65
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 49.99,
+          "sd": 0.81
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 50.1,
+          "sd": 0.75
+        }
+      }
+    },
+    "micro_acc": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 62.33,
+          "sd": 0.14
+        },
+        "EntGate": {
+          "mean": 63.97,
+          "sd": 0.15
+        },
+        "TempScaled_EntGate": {
+          "mean": 63.98,
+          "sd": 0.22
+        },
+        "CHRG_Compat": {
+          "mean": 63.62,
+          "sd": 0.17
+        },
+        "CHRG_Hybrid": {
+          "mean": 63.64,
+          "sd": 0.14
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 63.97,
+          "sd": 0.22
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 63.99,
+          "sd": 0.21
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 57.18,
+          "sd": 0.28
+        },
+        "EntGate": {
+          "mean": 57.51,
+          "sd": 0.38
+        },
+        "TempScaled_EntGate": {
+          "mean": 57.56,
+          "sd": 0.3
+        },
+        "CHRG_Compat": {
+          "mean": 57.48,
+          "sd": 0.34
+        },
+        "CHRG_Hybrid": {
+          "mean": 57.61,
+          "sd": 0.32
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 57.71,
+          "sd": 0.34
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 57.76,
+          "sd": 0.27
+        }
+      }
+    },
+    "bootstraps_k10": {
+      "Cmp_vs_TempE": {
+        "eps00_real": {
+          "diff": -1.61,
+          "ci_lo": -2.88,
+          "ci_hi": -0.2,
+          "p_raw": 0.007,
+          "p_holm": 0.014
+        },
+        "eps30_real": {
+          "diff": -0.58,
+          "ci_lo": -1.56,
+          "ci_hi": 0.29,
+          "p_raw": 0.4,
+          "p_holm": 0.4
+        },
+        "eps00_wrong40": {
+          "diff": 18.39,
+          "ci_lo": 17.49,
+          "ci_hi": 19.56,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Hyb_vs_TempE": {
+        "eps00_real": {
+          "diff": 0.0,
+          "ci_lo": -0.39,
+          "ci_hi": 0.36,
+          "p_raw": 0.987,
+          "p_holm": 0.987
+        },
+        "eps30_real": {
+          "diff": 0.3,
+          "ci_lo": -0.05,
+          "ci_hi": 0.63,
+          "p_raw": 0.088,
+          "p_holm": 0.176
+        },
+        "eps00_wrong40": {
+          "diff": 19.6,
+          "ci_lo": 18.55,
+          "ci_hi": 20.91,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Trans_vs_EntG": {
+        "eps00_real": {
+          "diff": 0.1,
+          "ci_lo": -1.31,
+          "ci_hi": 1.48,
+          "p_raw": 0.864,
+          "p_holm": 0.864
+        },
+        "eps30_real": {
+          "diff": 1.07,
+          "ci_lo": 0.13,
+          "ci_hi": 2.11,
+          "p_raw": 0.021,
+          "p_holm": 0.042
+        },
+        "eps00_wrong40": {
+          "diff": 20.56,
+          "ci_lo": 18.93,
+          "ci_hi": 22.36,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      }
+    }
+  },
+  "deberta_3seed_wos": {
+    "aux_acc": {
+      "mean": 90.3,
+      "sd": 0.13
+    },
+    "shared_err": {
+      "mean": 75.58,
+      "sd": 1.48
+    },
+    "hc80": {
+      "mean": 46.71,
+      "sd": 0.97
+    },
+    "T_mean": 1.2,
+    "macro_f1": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37
+        },
+        "EntGate": {
+          "mean": 77.21,
+          "sd": 0.52
+        },
+        "TempScaled_EntGate": {
+          "mean": 77.18,
+          "sd": 0.54
+        },
+        "CHRG_Compat": {
+          "mean": 77.26,
+          "sd": 0.39
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.5,
+          "sd": 0.34
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 77.35,
+          "sd": 0.34
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 77.2,
+          "sd": 0.54
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 68.66,
+          "sd": 0.22
+        },
+        "EntGate": {
+          "mean": 68.43,
+          "sd": 0.06
+        },
+        "TempScaled_EntGate": {
+          "mean": 68.48,
+          "sd": 0.1
+        },
+        "CHRG_Compat": {
+          "mean": 68.39,
+          "sd": 0.17
+        },
+        "CHRG_Hybrid": {
+          "mean": 68.74,
+          "sd": 0.18
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 68.41,
+          "sd": 0.22
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 68.45,
+          "sd": 0.23
+        }
+      },
+      "eps00_wrong40": {
+        "NoConst": {
+          "mean": 77.4,
+          "sd": 0.37
+        },
+        "EntGate": {
+          "mean": 48.58,
+          "sd": 5.13
+        },
+        "TempScaled_EntGate": {
+          "mean": 52.14,
+          "sd": 5.54
+        },
+        "CHRG_Compat": {
+          "mean": 77.01,
+          "sd": 0.28
+        },
+        "CHRG_Hybrid": {
+          "mean": 77.3,
+          "sd": 0.25
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 76.51,
+          "sd": 0.27
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 76.33,
+          "sd": 0.27
+        }
+      }
+    },
+    "micro_acc": {
+      "eps00_real": {
+        "NoConst": {
+          "mean": 78.65,
+          "sd": 0.21
+        },
+        "EntGate": {
+          "mean": 79.02,
+          "sd": 0.3
+        },
+        "TempScaled_EntGate": {
+          "mean": 78.99,
+          "sd": 0.32
+        },
+        "CHRG_Compat": {
+          "mean": 78.94,
+          "sd": 0.37
+        },
+        "CHRG_Hybrid": {
+          "mean": 78.87,
+          "sd": 0.28
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 78.96,
+          "sd": 0.34
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 78.92,
+          "sd": 0.37
+        }
+      },
+      "eps30_real": {
+        "NoConst": {
+          "mean": 68.97,
+          "sd": 0.18
+        },
+        "EntGate": {
+          "mean": 69.18,
+          "sd": 0.12
+        },
+        "TempScaled_EntGate": {
+          "mean": 69.21,
+          "sd": 0.1
+        },
+        "CHRG_Compat": {
+          "mean": 69.16,
+          "sd": 0.09
+        },
+        "CHRG_Hybrid": {
+          "mean": 69.25,
+          "sd": 0.02
+        },
+        "CHRG_Calib_Transfer": {
+          "mean": 69.26,
+          "sd": 0.23
+        },
+        "CHRG_Calib_Refit": {
+          "mean": 69.28,
+          "sd": 0.2
+        }
+      }
+    },
+    "bootstraps_k10": {
+      "Cmp_vs_TempE": {
+        "eps00_real": {
+          "diff": 0.08,
+          "ci_lo": -0.16,
+          "ci_hi": 0.31,
+          "p_raw": 0.632,
+          "p_holm": 0.632
+        },
+        "eps30_real": {
+          "diff": -0.09,
+          "ci_lo": -0.23,
+          "ci_hi": 0.04,
+          "p_raw": 0.207,
+          "p_holm": 0.414
+        },
+        "eps00_wrong40": {
+          "diff": 24.87,
+          "ci_lo": 24.25,
+          "ci_hi": 25.31,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Hyb_vs_TempE": {
+        "eps00_real": {
+          "diff": 0.32,
+          "ci_lo": -0.22,
+          "ci_hi": 0.75,
+          "p_raw": 0.331,
+          "p_holm": 0.5
+        },
+        "eps30_real": {
+          "diff": 0.25,
+          "ci_lo": -0.13,
+          "ci_hi": 0.56,
+          "p_raw": 0.25,
+          "p_holm": 0.5
+        },
+        "eps00_wrong40": {
+          "diff": 25.17,
+          "ci_lo": 24.39,
+          "ci_hi": 25.7,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      },
+      "Trans_vs_EntG": {
+        "eps00_real": {
+          "diff": 0.13,
+          "ci_lo": -0.14,
+          "ci_hi": 0.37,
+          "p_raw": 0.409,
+          "p_holm": 0.818
+        },
+        "eps30_real": {
+          "diff": -0.02,
+          "ci_lo": -0.27,
+          "ci_hi": 0.2,
+          "p_raw": 0.839,
+          "p_holm": 0.839
+        },
+        "eps00_wrong40": {
+          "diff": 27.92,
+          "ci_lo": 27.26,
+          "ci_hi": 28.38,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        }
+      }
+    }
+  },
+  "wos_traintime_k10": {
+    "NoConst": {
+      "clean": {
+        "mean": 77.4,
+        "sd": 0.37
+      },
+      "eps30": {
+        "mean": 68.66,
+        "sd": 0.22
+      },
+      "err50_ep": {
+        "mean": 77.4,
+        "sd": 0.37
+      },
+      "drop50_k10": {
+        "mean": 77.4,
+        "sd": 0.37
+      },
+      "wrong40_k10": {
+        "mean": 77.4,
+        "sd": 0.37
+      },
+      "perm_k10": {
+        "mean": 77.4,
+        "sd": 0.37
+      }
+    },
+    "Train_SemanticLoss": {
+      "clean": {
+        "mean": 78.28,
+        "sd": 0.47
+      },
+      "eps30": {
+        "mean": 67.13,
+        "sd": 0.15
+      },
+      "err50_ep": {
+        "mean": 78.28,
+        "sd": 0.47
+      },
+      "drop50_k10": {
+        "mean": 78.28,
+        "sd": 0.47
+      },
+      "wrong40_k10": {
+        "mean": 78.28,
+        "sd": 0.47
+      },
+      "perm_k10": {
+        "mean": 78.28,
+        "sd": 0.47
+      }
+    },
+    "Train_ForbiddenMass": {
+      "clean": {
+        "mean": 78.28,
+        "sd": 0.57
+      },
+      "eps30": {
+        "mean": 67.25,
+        "sd": 0.26
+      },
+      "err50_ep": {
+        "mean": 78.28,
+        "sd": 0.57
+      },
+      "drop50_k10": {
+        "mean": 78.28,
+        "sd": 0.57
+      },
+      "wrong40_k10": {
+        "mean": 78.28,
+        "sd": 0.57
+      },
+      "perm_k10": {
+        "mean": 78.28,
+        "sd": 0.57
+      }
+    },
+    "Train_BoundedAdd": {
+      "clean": {
+        "mean": 78.32,
+        "sd": 0.45
+      },
+      "eps30": {
+        "mean": 67.4,
+        "sd": 0.34
+      },
+      "err50_ep": {
+        "mean": 78.33,
+        "sd": 0.42
+      },
+      "drop50_k10": {
+        "mean": 78.38,
+        "sd": 0.4
+      },
+      "wrong40_k10": {
+        "mean": 78.34,
+        "sd": 0.43
+      },
+      "perm_k10": {
+        "mean": 78.36,
+        "sd": 0.42
+      }
+    },
+    "Train_EntGate": {
+      "clean": {
+        "mean": 78.2,
+        "sd": 0.4
+      },
+      "eps30": {
+        "mean": 67.63,
+        "sd": 0.2
+      },
+      "err50_ep": {
+        "mean": 62.79,
+        "sd": 0.77
+      },
+      "drop50_k10": {
+        "mean": 29.4,
+        "sd": 1.36
+      },
+      "wrong40_k10": {
+        "mean": 46.71,
+        "sd": 4.96
+      },
+      "perm_k10": {
+        "mean": 29.36,
+        "sd": 2.2
+      }
+    },
+    "Train_CHRG": {
+      "clean": {
+        "mean": 78.23,
+        "sd": 0.24
+      },
+      "eps30": {
+        "mean": 67.51,
+        "sd": 0.23
+      },
+      "err50_ep": {
+        "mean": 78.09,
+        "sd": 0.15
+      },
+      "drop50_k10": {
+        "mean": 77.45,
+        "sd": 0.25
+      },
+      "wrong40_k10": {
+        "mean": 77.86,
+        "sd": 0.24
+      },
+      "perm_k10": {
+        "mean": 77.85,
+        "sd": 0.17
+      }
+    }
+  },
+  "speech_massive_ru_asr": {
+    "wer_pct": 16.3,
+    "n_matched": 2974,
+    "models": {
+      "NoConst": {
+        "clean_f1": {
+          "mean": 68.96,
+          "sd": 0.18
+        },
+        "asr_f1": {
+          "mean": 50.11,
+          "sd": 0.3
+        },
+        "asr_int_acc": {
+          "mean": 83.3,
+          "sd": 0.46
+        },
+        "asr_drop50_k10": {
+          "mean": 50.11,
+          "sd": 0.3
+        },
+        "asr_perm_k10": {
+          "mean": 50.11,
+          "sd": 0.3
+        }
+      },
+      "Train_BoundedAdd": {
+        "clean_f1": {
+          "mean": 70.35,
+          "sd": 0.86
+        },
+        "asr_f1": {
+          "mean": 51.04,
+          "sd": 0.52
+        },
+        "asr_int_acc": {
+          "mean": 83.6,
+          "sd": 0.14
+        },
+        "asr_drop50_k10": {
+          "mean": 50.57,
+          "sd": 0.67
+        },
+        "asr_perm_k10": {
+          "mean": 50.53,
+          "sd": 0.42
+        }
+      },
+      "Train_EntGate": {
+        "clean_f1": {
+          "mean": 71.25,
+          "sd": 0.46
+        },
+        "asr_f1": {
+          "mean": 51.43,
+          "sd": 0.17
+        },
+        "asr_int_acc": {
+          "mean": 83.55,
+          "sd": 0.27
+        },
+        "asr_drop50_k10": {
+          "mean": 38.14,
+          "sd": 0.3
+        },
+        "asr_perm_k10": {
+          "mean": 27.32,
+          "sd": 0.44
+        }
+      },
+      "Train_CHRG_TokOnly": {
+        "clean_f1": {
+          "mean": 70.56,
+          "sd": 0.87
+        },
+        "asr_f1": {
+          "mean": 51.31,
+          "sd": 0.5
+        },
+        "asr_int_acc": {
+          "mean": 83.43,
+          "sd": 0.2
+        },
+        "asr_drop50_k10": {
+          "mean": 50.93,
+          "sd": 0.38
+        },
+        "asr_perm_k10": {
+          "mean": 50.33,
+          "sd": 0.21
+        }
+      }
+    }
+  }
+}

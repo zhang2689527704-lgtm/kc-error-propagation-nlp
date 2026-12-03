@@ -1,0 +1,92 @@
+{
+  "mode": "Train_BoundedAdd",
+  "seed": 44,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 3.4931,
+      "val_intent_acc": 71.08,
+      "val_slot_f1": 40.23,
+      "sec": 28.6
+    },
+    {
+      "epoch": 2,
+      "loss": 1.1197,
+      "val_intent_acc": 83.62,
+      "val_slot_f1": 64.5,
+      "sec": 58.0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.7067,
+      "val_intent_acc": 86.57,
+      "val_slot_f1": 70.26,
+      "sec": 87.4
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5325,
+      "val_intent_acc": 87.6,
+      "val_slot_f1": 74.39,
+      "sec": 116.9
+    },
+    {
+      "epoch": 5,
+      "loss": 0.4446,
+      "val_intent_acc": 88.39,
+      "val_slot_f1": 76.12,
+      "sec": 146.2
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4065,
+      "val_intent_acc": 88.79,
+      "val_slot_f1": 76.19,
+      "sec": 175.4
+    }
+  ],
+  "eps": {
+    "eps_00": {
+      "aux_acc": 88.7,
+      "fused_entity_f1": 74.24,
+      "raw_entity_f1": 73.97,
+      "interventions": {
+        "aux_sweep": {
+          "oracle_0": 74.61,
+          "real": 74.3,
+          "err_30": 74.46,
+          "err_50": 73.72,
+          "err_100": 72.91
+        },
+        "kb_sweep": {
+          "clean_M": 74.3,
+          "drop_50": 73.6,
+          "noise_50": 74.46,
+          "wrong_rows_40": 73.92,
+          "permuted_M": 73.28
+        }
+      }
+    },
+    "eps_30": {
+      "aux_acc": 73.1,
+      "fused_entity_f1": 55.07,
+      "raw_entity_f1": 55.03,
+      "interventions": {
+        "aux_sweep": {
+          "oracle_0": 55.87,
+          "real": 55.02,
+          "err_30": 55.11,
+          "err_50": 54.87,
+          "err_100": 53.61
+        },
+        "kb_sweep": {
+          "clean_M": 55.02,
+          "drop_50": 54.61,
+          "noise_50": 55.13,
+          "wrong_rows_40": 54.8,
+          "permuted_M": 55.35
+        }
+      }
+    }
+  }
+}
