@@ -25,7 +25,7 @@ For BIO \textbf{CHRG-Calib} (6 features): \texttt{tok\_cmp} $=g_{\text{tok}}(x,t
 Seed-42 validation flip counts (and helpful flip rates) across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}) are: WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views; pooled 7.5\% helpful rate); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547). All seed standard deviations in the main paper and supplemental tables use sample standard deviation ($\mathrm{ddof}=1$) across $S=3$ or $S=5$ seed means, with exact $K=10$ KB draws and $2{,}000$-replicate Holm--Bonferroni paired bootstraps.
 
 \section{Complementary Baselines and Gate Strengths}
-Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~II (removing duplicated \texttt{MainAn} and redundant \texttt{CstAll} on multiclass) alongside per-regime mean gate strengths $\mathbb{E}[g]$.
+Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~2 (removing duplicated \texttt{MainAn} and redundant \texttt{CstAll} on multiclass) alongside per-regime mean gate strengths $\mathbb{E}[g]$.
 
 \begin{table*}[t]
 \centering
@@ -74,7 +74,7 @@ Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted
 \end{tabular}%
 }
 \vspace{2pt}
-{\scriptsize $^\star$CstAll differs from main Table~II ConstGate only on BIO (raw all-token $.71/.72$ inflated by inert \texttt{O} tokens vs.\ entity-candidate $.25/.27$).}
+{\scriptsize $^\star$CstAll differs from main Table~2 ConstGate only on BIO (raw all-token $.71/.72$ inflated by inert \texttt{O} tokens vs.\ entity-candidate $.25/.27$).}
 \end{table*}
 
 \section{Full Logistic Weights, Feature Ablations, and Sensitivity}

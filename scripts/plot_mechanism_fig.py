@@ -248,8 +248,8 @@ def render_mechanism(grayscale: bool = False):
 
     # Bottom summary note Panel B
     ax.text(0.732, 0.068,
-            "Widens safe zones 1.4–5.9×  |  Beats EntGate & Temp-Ent (+3.1 to +44.6 pp, p<0.001)  |  +1.56 pp BIO / +1.21 pp ASR",
-            ha="center", va="center", fontsize=6.6, style="italic", color=C["title_b"], zorder=5)
+            "Safe zones 1.4–5.9× (primary slices)  |  Stress vs. Ent/Temp (+1.9 to +44.6 pp)  |  5-seed: +1.45 pp BIO, +0.90–0.98 pp ASR",
+            ha="center", va="center", fontsize=6.4, style="italic", color=C["title_b"], zorder=5)
 
     # Arrows Panel B
     draw_arrow(ax, (0.604, 0.76), (0.627, 0.73), color=C["arrow_blue"], lw=1.4)
@@ -279,8 +279,11 @@ def main():
     c_png, c_pdf = render_mechanism(grayscale=False)
     g_png, g_pdf = render_mechanism(grayscale=True)
     shutil.copy2(c_pdf, MS_FIG_DIR / "fig0_chrg_mechanism.pdf")
+    ieee_fig = ROOT / "manuscript_ieee" / "figures" / "fig1_chrg_mechanism.pdf"
+    if ieee_fig.parent.exists():
+        shutil.copy2(c_pdf, ieee_fig)
     print("Saved:", c_png, c_pdf, g_png, g_pdf)
-    print("Synced to:", MS_FIG_DIR / "fig0_chrg_mechanism.pdf")
+    print("Synced to:", MS_FIG_DIR / "fig0_chrg_mechanism.pdf", "and", ieee_fig)
 
 
 if __name__ == "__main__":
