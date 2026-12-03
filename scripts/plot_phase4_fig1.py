@@ -169,7 +169,7 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
 
     legend_hint = "Light = Help, Dark = Hurt, Dashed = ΔF1=0" if grayscale else "Blue = Help, Red = Hurt, Dashed = ΔF1=0"
     fig.suptitle(
-        f"Entropy-Preserving 2D Causal Phase Boundaries (ΔF1 vs. NoConst, 3-Seed Mean; {legend_hint})",
+        f"Entropy-Preserving 2D Phase Boundaries (ΔF1 vs. NoConst, 3-Seed Mean; {legend_hint})",
         fontsize=11.3,
         fontweight="bold",
         y=0.96,
@@ -199,8 +199,12 @@ def main():
     c_png, c_pdf = render_figure(df, grayscale=False)
     g_png, g_pdf = render_figure(df, grayscale=True)
     shutil.copy2(c_pdf, MS_FIG_DIR / "fig1_2d_phase_boundary_entpres.pdf")
+    ieee_fig = ROOT / "manuscript_ieee" / "figures" / "fig1_2d_phase_boundary_entpres.pdf"
+    if ieee_fig.parent.exists():
+        shutil.copy2(c_pdf, ieee_fig)
+        shutil.copy2(g_pdf, ROOT / "manuscript_ieee" / "figures" / "fig1_2d_phase_boundary_entpres_gray.pdf")
     print("Saved:", c_png, c_pdf, g_png, g_pdf)
-    print("Synced to:", MS_FIG_DIR / "fig1_2d_phase_boundary_entpres.pdf")
+    print("Synced to:", MS_FIG_DIR / "fig1_2d_phase_boundary_entpres.pdf", "and", ieee_fig)
 
 
 if __name__ == "__main__":
