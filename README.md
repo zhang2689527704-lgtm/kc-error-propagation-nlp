@@ -16,7 +16,7 @@ Explicit knowledge constraints couple an auxiliary head (coarse domain, affect, 
   1. **WOS-46985** ($7 \to 134$ near-strict deep scientific tree, `roberta-base`)
   2. **GoEmotions** ($7 \to 28$ noisy Reddit emotion hierarchy, `roberta-base`)
   3. **MASSIVE & Speech-MASSIVE** ($60 \leftrightarrow 55/54$ multilingual many-to-many BIO bipartite graph in `en-US`, `ru-RU`, and `de-DE`, `xlm-roberta-base`, plus authentic **Whisper-small** ASR on 5,948 Russian & German utterances at `16.30%` and `17.14%` WER)
-- **Scale & rigor**: **138 trained Transformer checkpoints** across **36 multi-seed configurations** (5-seed core BIO and bilingual ASR models + 3-seed trees, mechanistic ablations, and 3-seed `DeBERTa-v3-large`), plus zero-shot `Qwen2.5-3B-Instruct` and 7-shot `Qwen2.5-7B/14B-Instruct` external priors.
+- **Scale & rigor**: **138 trained Transformer checkpoints** across **38 multi-seed configurations** (5-seed core BIO and bilingual ASR models + 3-seed trees, mechanistic ablations, and 3-seed `DeBERTa-v3-large`), plus zero-shot `Qwen2.5-3B-Instruct` and 7-shot `Qwen2.5-7B/14B-Instruct` external priors.
 - **Core contributions**:
   1. **2D help-to-hurt phase boundaries** under entropy-preserving auxiliary errors and exact **logarithmic missing-vs.-noisy KB asymmetry** ($|\log \delta / \log(1-r)|$).
   2. **Collider selection bias & the Flip-AUROC paradox** (Proposition 1), explaining why NLL temperature scaling cannot rescue single-head entropy gating on override flips.

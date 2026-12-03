@@ -22,7 +22,7 @@
 For multiclass \textbf{CHRG-Calib} (7 features): \texttt{compat\_V} $=g_{\text{compat}}$; \texttt{neg\_jsd} $=g_{\text{jsd}}$; \texttt{top1\_cmp} $=(\pi V)_{\arg\max p_{\text{main}}}$; \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{main\_nent} $=1-H(p_{\text{main}})/\log K_m$; \texttt{rel\_mrg} $=(\pi^{(1)}-\pi^{(2)})-(p_{\text{main}}^{(1)}-p_{\text{main}}^{(2)})$; \texttt{cos} $=\cos(p_{\text{main}},\tilde{q})$.
 For BIO \textbf{CHRG-Calib} (6 features): \texttt{tok\_cmp} $=g_{\text{tok}}(x,t)$; \texttt{utt\_cmp} $=g_{\text{utt}}(x)$; \texttt{utt\_cos} $=\cos(\bar{q}_{\text{slot}},\pi M)$ where $\bar{q}_{\text{slot}}=\sum_t q_{\text{slot}}(t,\cdot)$ ($1$ if $\sum_t q_{\text{ent}}(t)<0.25$); \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{tok\_emass} $=q_{\text{ent}}(t)=1-p_{\text{tok}}(t,\texttt{O})$; \texttt{tok\_maxp} $=\max(1-q_{\text{ent}}(t),\max_s q_{\text{slot}}(t,s))$.
 
-Seed-42 validation flip counts (and helpful flip rates) across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}) are: WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547). All seed standard deviations in the main paper and supplemental tables use sample standard deviation ($\mathrm{ddof}=1$) across $S=3$ or $S=5$ seed means, with exact $K=10$ KB draws and $2{,}000$-replicate Holm--Bonferroni paired bootstraps.
+Seed-42 validation flip counts (and helpful flip rates) across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}) are: WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views; pooled 7.5\% helpful rate); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547). All seed standard deviations in the main paper and supplemental tables use sample standard deviation ($\mathrm{ddof}=1$) across $S=3$ or $S=5$ seed means, with exact $K=10$ KB draws and $2{,}000$-replicate Holm--Bonferroni paired bootstraps.
 
 \section{Complementary Baselines and Gate Strengths}
 Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~II (removing duplicated \texttt{MainAn} and redundant \texttt{CstAll} on multiclass) alongside per-regime mean gate strengths $\mathbb{E}[g]$.
@@ -119,14 +119,14 @@ Tables~\ref{tab:s_weights} and~\ref{tab:s_ablation} report full 7/6-feature stan
 
 \begin{table*}[t]
 \centering
-\caption{Feature-Group Ablation of CHRG-Calib ($\epsilon=0\%$, EP Aux Errors, $K=10$ KB Draws) and 24-Setting $(\gamma,p)$ Sensitivity Sweep.}
+\caption{Feature-Group Ablation of CHRG-Calib ($\epsilon=0\%$, EP Aux Errors, $K=10$ KB Draws) and Representative 16-Setting (32 Stress-Cell) Excerpt From the Full 24-Setting (48 Stress-Cell) $(\gamma,p)$ Sensitivity Sweep.}
 \label{tab:s_ablation}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccc|llcccccc}
 \toprule
-\multicolumn{7}{c|}{\textbf{Feature-Group Ablation}} & \multicolumn{8}{c}{\textbf{$(\gamma,p)$ Sensitivity (CHRG-Calib beats EntGate in 48/48 stress cells)}} \\
+\multicolumn{7}{c|}{\textbf{Feature-Group Ablation}} & \multicolumn{8}{c}{\textbf{$(\gamma,p)$ Sensitivity (CHRG-Calib beats EntGate in 48/48 full-sweep stress cells; 32/32 shown)}} \\
 \textbf{DS} & \textbf{Group} & \textbf{FlipAUC} & \textbf{Ora0} & \textbf{Err50} & \textbf{Dr50} & \textbf{Wr40} & \textbf{DS} & \textbf{Setting} & \multicolumn{2}{c}{\textbf{Ora0}} & \multicolumn{2}{c}{\textbf{Err50}} & \multicolumn{2}{c}{\textbf{Wr40}} \\
  & & & & & & & & & Ent & Cal & Ent & Cal & Ent & Cal \\
 \midrule

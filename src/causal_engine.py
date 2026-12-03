@@ -43,24 +43,42 @@ def inject_aux_errors_multiclass(
     y_aux: np.ndarray,
     error_rate: float,
     seed: int = 42,
+    mode: str = "entropy_preserving",
 ) -> np.ndarray:
     """
-    Controlled causal intervention do(p_aux):
-    Starts from oracle one-hot y_aux, then flips `error_rate` fraction of samples
-    to the model's runner-up wrong auxiliary class (realistic high-confidence error).
+    Controlled forward-pass intervention do(p_aux):
+    - mode='entropy_preserving' (default, paper Section III-C): swaps probability mass
+      between the true class y_aux and the argmax/runner-up class so Shannon entropy H(pi)
+      is preserved identically (max |Delta H| < 1e-7) while setting exact error_rate.
+    - mode='onehot' (legacy): starts from oracle one-hot y_aux and flips `error_rate`
+      fraction to the runner-up wrong class.
     """
     N, K = p_aux_real.shape
-    pi = np.eye(K, dtype=np.float64)[y_aux]
-    if error_rate <= 0.0:
-        return pi
     rng = np.random.default_rng(seed)
     n_flip = int(round(error_rate * N))
-    flip_idx = rng.choice(N, size=n_flip, replace=False)
-    for idx in flip_idx:
-        pw = p_aux_real[idx].copy()
-        pw[y_aux[idx]] = -1.0
-        wrong_c = int(np.argmax(pw))
-        pi[idx] = np.eye(K, dtype=np.float64)[wrong_c]
+    flip_idx = set(rng.choice(N, size=n_flip, replace=False).tolist()) if n_flip > 0 else set()
+
+    if mode == "onehot":
+        pi = np.eye(K, dtype=np.float64)[y_aux]
+        for idx in flip_idx:
+            pw = p_aux_real[idx].copy()
+            pw[y_aux[idx]] = -1.0
+            pi[idx] = np.eye(K, dtype=np.float64)[int(np.argmax(pw))]
+        return pi
+
+    pi = p_aux_real.astype(np.float64).copy()
+    for i in range(N):
+        y = int(y_aux[i])
+        top = int(np.argmax(pi[i]))
+        if i in flip_idx:
+            if top == y:
+                pw = pi[i].copy()
+                pw[y] = -1.0
+                runner_up = int(np.argmax(pw))
+                pi[i, y], pi[i, runner_up] = pi[i, runner_up], pi[i, y]
+        else:
+            if top != y:
+                pi[i, y], pi[i, top] = pi[i, top], pi[i, y]
     return pi
 
 
