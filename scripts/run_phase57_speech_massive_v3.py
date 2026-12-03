@@ -17,6 +17,7 @@ Directly closes two reviewer critiques on bilingual spoken SLU (`ru-RU` & `de-DE
 from __future__ import annotations
 
 import argparse
+import gc
 import io
 import json
 import os
@@ -194,10 +195,14 @@ def build_or_load_whisper_nativeid(out_dir: Path, locale: str, te_ids: List[str]
             arr = resample_poly(arr, 16000 // g, int(sr) // g).astype(np.float32)
         return {"array": np.asarray(arr, dtype=np.float32), "sampling_rate": 16000}
 
+    asr_bs = 4 if "large" in whisper_model else 16
+    flush_sz = 16 if "large" in whisper_model else 64
+
     def flush_batch():
         if not audio_batch:
             return
-        outs = asr(audio_batch, batch_size=16, generate_kwargs={"language": lang_name, "task": "transcribe"})
+        with torch.inference_mode():
+            outs = asr(audio_batch, batch_size=asr_bs, generate_kwargs={"language": lang_name, "task": "transcribe", "max_new_tokens": 128})
         for o, (m_idx, uid, r_txt, ver) in zip(outs, meta_batch):
             matched_indices.append(m_idx)
             row_ids.append(uid)
@@ -206,6 +211,8 @@ def build_or_load_whisper_nativeid(out_dir: Path, locale: str, te_ids: List[str]
             is_verified_list.append(ver)
         audio_batch.clear()
         meta_batch.clear()
+        if "large" in whisper_model:
+            torch.cuda.empty_cache()
 
     t0 = time.perf_counter()
     for row in ds:
@@ -217,7 +224,7 @@ def build_or_load_whisper_nativeid(out_dir: Path, locale: str, te_ids: List[str]
         ver = bool(row.get("is_transcript_verified", row.get("verified", True)))
         audio_batch.append(decode_16k(row["audio"]))
         meta_batch.append((m_idx, uid, r_txt, ver))
-        if len(audio_batch) >= 64:
+        if len(audio_batch) >= flush_sz:
             flush_batch()
             if len(matched_indices) % 256 == 0:
                 print(f"  [{locale} {tag}] Transcribed {len(matched_indices)}/{len(ds)} ({time.perf_counter()-t0:.1f}s)", flush=True)
@@ -237,6 +244,7 @@ def build_or_load_whisper_nativeid(out_dir: Path, locale: str, te_ids: List[str]
     }
     cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     del asr
+    gc.collect()
     torch.cuda.empty_cache()
     return payload
 
