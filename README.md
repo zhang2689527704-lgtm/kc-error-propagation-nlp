@@ -1,10 +1,10 @@
-# When Do Knowledge Constraints Help or Hurt?
-**Causal Error Propagation and Cross-Head Reliability Gating in Noisy Multi-Task NLP**
+# Operational Boundaries of Knowledge Constraints in Noisy Multi-Task NLP
+**Error Propagation and Cross-Head Reliability Gating**
 
 Official code, evaluation pipelines, audited statistical summaries, figures, and Supplemental Material (Tables S1–S4) for our IEEE Access manuscript:
 
 > **Man Zhang, Ranqi Zhang, and Yuping Qin (Senior Member, IEEE)**  
-> *When Do Knowledge Constraints Help or Hurt? Causal Error Propagation and Cross-Head Reliability Gating in Noisy Multi-Task NLP*
+> *Operational Boundaries of Knowledge Constraints in Noisy Multi-Task NLP: Error Propagation and Cross-Head Reliability Gating*
 
 ---
 
@@ -94,7 +94,7 @@ For full GPU reproduction (138 Transformer models + Whisper-small ASR + Qwen2.5-
 ```bibtex
 @article{zhang2026chrg,
   author  = {Zhang, Man and Zhang, Ranqi and Qin, Yuping},
-  title   = {When Do Knowledge Constraints Help or Hurt? Causal Error Propagation and Cross-Head Reliability Gating in Noisy Multi-Task NLP},
+  title   = {Operational Boundaries of Knowledge Constraints in Noisy Multi-Task NLP: Error Propagation and Cross-Head Reliability Gating},
   journal = {IEEE Access},
   volume  = {14},
   year    = {2026}
