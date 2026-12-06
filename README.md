@@ -1,7 +1,7 @@
 # Operational Boundaries of Knowledge Constraints in Noisy Multi-Task NLP
 **Error Propagation and Cross-Head Reliability Gating**
 
-Official code, evaluation pipelines, audited statistical summaries, figures, and Supplemental Material (Tables S1–S5) for our IEEE Access manuscript:
+Official code, evaluation pipelines, audited statistical summaries, figures, and Supplemental Material (Tables S1–S6) for our IEEE Access manuscript:
 
 > **Man Zhang, Ranqi Zhang, and Yuping Qin (Senior Member, IEEE)**  
 > *Operational Boundaries of Knowledge Constraints in Noisy Multi-Task NLP: Error Propagation and Cross-Head Reliability Gating*
@@ -47,7 +47,7 @@ Explicit knowledge constraints couple an auxiliary head (coarse domain, affect, 
 │   └── plot_*.py               # Publication-grade 300-DPI color & grayscale figure generators
 ├── colab_*.ipynb               # Reproducible Google Colab L4 GPU runners for Phases 3.5–5.7
 ├── results/                    # Audited JSON summaries, tidy CSV tables, and 300-DPI figures (Color & Grayscale)
-├── supplemental/               # Supplemental Material (Tables S1–S5, LaTeX source & compiled PDF)
+├── supplemental/               # Supplemental Material (Tables S1–S6, LaTeX source & compiled PDF)
 ├── requirements.txt
 └── LICENSE
 ```
