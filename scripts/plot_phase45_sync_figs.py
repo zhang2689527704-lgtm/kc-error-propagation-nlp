@@ -83,7 +83,7 @@ def plot_fig3_fair_baselines():
     ax.set_xticklabels([g[0] for g in groups])
     ax.set_ylabel("Macro-F1 (%) [Mean ± SD]")
     ax.set_ylim(0, 86)
-    ax.set_title("A. Fair Calibrated & LOSO Baselines", fontweight="bold")
+    ax.set_title("A. Calibrated & LOSO Baselines", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
     ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.22), frameon=False, fontsize=6.8, columnspacing=0.6)
 
@@ -191,18 +191,14 @@ def plot_fig4_paradox():
         off = (i - 1.5) * w
         bars = ax1.bar(x + off, vals, w, label=lbl, color=col, edgecolor="#111111", linewidth=0.55)
         for b, v in zip(bars, vals):
-            y_pos = v + 0.018
-            x_nudge = 0.0
-            if i == 1:
-                x_nudge = -0.025
-                if 0.45 <= v <= 0.50:
-                    y_pos = 0.52
-            elif i == 2:
-                x_nudge = 0.025
-                if 0.45 <= v <= 0.50:
-                    y_pos = 0.52
-            ax1.text(b.get_x() + b.get_width() / 2.0 + x_nudge, y_pos, f"{v:.2f}",
-                     ha="center", va="bottom", fontsize=6.4, fontweight="bold")
+            cx = b.get_x() + b.get_width() / 2.0
+            if i in (1, 2) or (i == 3 and v < 0.50):
+                # Place cleanly inside top of dark bar in crisp white — zero dashed-line strike and zero collision!
+                ax1.text(cx, v - 0.025, f"{v:.2f}",
+                         ha="center", va="top", fontsize=6.4, fontweight="bold", color="#ffffff", zorder=5)
+            else:
+                ax1.text(cx, v + 0.018, f"{v:.2f}",
+                         ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#111111", zorder=5)
 
     ax1.axhline(0.50, color="#334155", ls="--", lw=1.1, zorder=2)
     ax1.text(3.48, 1.05, "Dashed: Chance (0.50)", ha="right", va="top", fontsize=7.0, style="italic", color="#334155")

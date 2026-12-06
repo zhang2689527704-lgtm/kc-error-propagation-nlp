@@ -129,8 +129,8 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
                     ha=ha, va="center",
                     fontsize=7.6, fontweight="bold",
                     color=txt_color,
-                    bbox=dict(boxstyle="round,pad=0.12", facecolor=halo_color, edgecolor="none", alpha=0.72),
-                    zorder=6,
+                    bbox=dict(boxstyle="round,pad=0.14", facecolor=halo_color, edgecolor="none", alpha=0.92),
+                    zorder=8,
                 )
 
             ax.set_xlim(0, 100)
@@ -168,10 +168,10 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
                 fmt_labels.append(f"{t:+.1f}")
         cb.ax.set_yticklabels(fmt_labels)
 
-    legend_hint = "Light = Help, Dark = Hurt, Dashed = ΔF1=0" if grayscale else "Blue = Help, Red = Hurt, Dashed = ΔF1=0"
+    legend_hint = "Light=Help, Dark=Hurt, Dashed=0" if grayscale else "Blue=Help, Red=Hurt, Dashed=0"
     fig.suptitle(
-        f"Entropy-Preserving 2D Phase Boundaries (ΔF1 vs. NoConst, 3-Seed Mean; {legend_hint})",
-        fontsize=9.6,
+        f"Entropy-Preserving 2D Phase Boundaries (ΔF1 vs. NoConst, 3-Seed; {legend_hint})",
+        fontsize=8.6,
         fontweight="bold",
         y=0.968,
     )

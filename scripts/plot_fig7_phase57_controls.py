@@ -189,25 +189,25 @@ def render(llm, crf, speech, grayscale: bool = False):
     ax_a2.errorbar(x, llm["hyb"], yerr=llm["hyb_sd"], fmt="-s", color=PAL["chrg"], lw=1.9, ms=5.0, capsize=2.2, label="CHRG-Hyb", zorder=5)
     ax_a2.errorbar(x, llm["temp"], yerr=llm["temp_sd"], fmt="--^", color=PAL["temp"], lw=1.5, ms=4.8, mfc="white", mew=1.3, capsize=2.2, label="Temp-Ent", zorder=4)
     ax_a2.errorbar(x, llm["ent"], yerr=llm["ent_sd"], fmt="-D", color=PAL["ent"], lw=1.8, ms=4.8, capsize=2.2, label="EntGate", zorder=4)
-    ax_a2.set_ylim(18, 92)
+    ax_a2.set_ylim(14, 92)
     ax_a2.set_yticks([25, 50, 75])
-    ax_a2.set_ylabel("WOS Wr40 F1", labelpad=3)
+    ax_a2.set_ylabel("WOS Wr40 F1 (%)", labelpad=3)
     ax_a2.set_xticks(x)
     ax_a2.set_xticklabels(llm["labels"])
     ax_a2.set_xlim(-0.35, 2.42)
 
     ax_a2.text(2.0, llm["hyb"][2] + 3.5, f"{llm['hyb'][2]:.1f}%", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=PAL["chrg"])
-    ax_a2.text(1.0, llm["ent"][1] + 5.8, f"{llm['ent'][1]:.1f}%", ha="center", va="bottom", fontsize=6.4, color=PAL["ent"])
-    ax_a2.text(2.0, llm["ent"][2] - 7.0, f"{llm['ent'][2]:.1f}% (−7.0)", ha="center", va="top", fontsize=6.4, fontweight="bold", color=PAL["ent"])
-    ax_a2.legend(loc="center left", frameon=True, facecolor="white", framealpha=0.88, edgecolor="none",
-                 ncol=1, handlelength=1.5, borderpad=0.22, labelspacing=0.18, bbox_to_anchor=(0.01, 0.56))
+    ax_a2.text(1.0, llm["ent"][1] + 8.0, f"{llm['ent'][1]:.1f}%", ha="center", va="bottom", fontsize=6.4, color=PAL["ent"])
+    ax_a2.text(2.0, llm["ent"][2] - 7.5, f"{llm['ent'][2]:.1f}% (−7.0)", ha="center", va="top", fontsize=6.4, fontweight="bold", color=PAL["ent"])
+    ax_a2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.90, edgecolor="none",
+                 ncol=1, handlelength=1.4, borderpad=0.20, labelspacing=0.14, fontsize=6.4, bbox_to_anchor=(0.01, 0.02))
 
     # =========================================================================
     # PANEL (B): Exact Linear-Chain BIO-CRF Control (MASSIVE en-US)
     # =========================================================================
     ax_b = fig.add_subplot(outer[1])
     x_reg = np.arange(5)
-    reg_labels = ["Clean", "Raw $z_0$", "Drop50", "Wrong40", "Perm"]
+    reg_labels = ["Clean", "Raw\nz₀", "Drop\n50", "Wrong\n40", "Perm"]
     w = 0.195
     specs = [
         ("NoConst_CRF", "NoConst-CRF", PAL["noc"], "#334155", ""),
@@ -231,37 +231,37 @@ def render(llm, crf, speech, grayscale: bool = False):
             label=mlab, zorder=3,
         )
 
-    ax_b.set_ylim(50, 91)
-    ax_b.set_yticks([55, 65, 75, 85])
+    ax_b.set_ylim(0, 102)
+    ax_b.set_yticks([0, 20, 40, 60, 80])
     ax_b.set_xticks(x_reg)
     ax_b.set_xticklabels(reg_labels)
     ax_b.set_ylabel("CoNLL Entity-F1 (%)", labelpad=3)
     ax_b.set_title("(B) Exact BIO-CRF Hollowing & Drift Collapse", fontweight="bold", pad=8)
-    ax_b.text(2.95, base_crf + 1.4, f"NoConst-CRF = {base_crf:.2f}%", ha="center", fontsize=6.3, color=PAL["noc_line"], va="bottom")
+    ax_b.text(2.45, base_crf + 2.2, f"NoConst-CRF = {base_crf:.2f}%", ha="center", fontsize=6.4, color=PAL["noc_line"], va="bottom")
 
     # Callout 1: Raw z0 hollowing (-2.46 pp) placed cleanly ABOVE bars on pure white!
     x_ent_z0 = 1 + (2 - 1.5) * w
     y_ent_z0 = crf["Train_EntGate_CRF"]["mean"][1]
     ax_b.annotate(
-        "Raw $z_0$: −2.46 pp", xy=(x_ent_z0, y_ent_z0 + 1.1), xytext=(0.95, 87.2),
-        ha="center", va="center", fontsize=6.4, fontweight="bold", color=PAL["ent"],
-        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=PAL["ent"], lw=0.8),
+        "Raw z₀: −2.46 pp", xy=(x_ent_z0, y_ent_z0 + 1.8), xytext=(0.95, 95.0),
+        ha="center", va="center", fontsize=6.5, fontweight="bold", color=PAL["ent"],
+        bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=PAL["ent"], lw=0.8),
         arrowprops=dict(arrowstyle="->", color=PAL["ent"], lw=1.1),
         zorder=6,
     )
 
-    # Callout 2: Perm collapse (-22.21 pp) placed cleanly in open white space ABOVE the 58.6% crater!
+    # Callout 2: Perm collapse (-22.21 pp) placed cleanly ABOVE bars on pure white — zero bar coverage!
     x_ent_pm = 4 + (2 - 1.5) * w
     y_ent_pm = crf["Train_EntGate_CRF"]["mean"][4]
     ax_b.annotate(
-        "58.6%\n(−22.2 pp)", xy=(x_ent_pm, y_ent_pm + 2.3), xytext=(3.92, 69.5),
+        "58.6% (−22.2 pp)", xy=(x_ent_pm, y_ent_pm + 3.0), xytext=(3.55, 95.0),
         ha="center", va="center", fontsize=6.5, fontweight="bold", color=PAL["ent"],
-        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=PAL["ent"], lw=0.8),
+        bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=PAL["ent"], lw=0.8),
         arrowprops=dict(arrowstyle="->", color=PAL["ent"], lw=1.1),
         zorder=6,
     )
 
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, -0.33), frameon=False,
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, -0.35), frameon=False,
                 ncol=2, columnspacing=0.9, handlelength=1.1, fontsize=6.8)
 
     # =========================================================================
@@ -284,7 +284,7 @@ def render(llm, crf, speech, grayscale: bool = False):
         ax_c.plot(xs, sp["tok_perm"], ":^", color=PAL["chrg_perm"], lw=1.5, ms=4.6, label="Tr-CHRG-Tok (Perm)", zorder=4)
         ax_c.plot(xs, sp["ent_perm"], "-D", color=PAL["ent"], lw=2.0, ms=4.8, label="Tr-EntGate (Perm)", zorder=5)
 
-        ax_c.set_xlim(-0.22, 1.36)
+        ax_c.set_xlim(-0.22, 1.24)
         ax_c.set_ylim(21, 66)
         ax_c.set_xticks([0, 1])
         ax_c.set_xticklabels([f"Small\n({sp['wer'][0]:.1f}%)", f"Large-v3\n({sp['wer'][1]:.1f}%)"])
@@ -299,20 +299,20 @@ def render(llm, crf, speech, grayscale: bool = False):
 
         # Annotate exact JSON Clean ASR gain widening above top line
         g0, g1 = sp["gain_vs_noc"]
-        ax_c.text(0.55, max(sp["tok_asr"]) + 2.5, f"vs NoC: +{g0:.2f}→+{g1:.2f}",
+        ax_c.text(0.50, max(sp["tok_asr"]) + 2.5, f"vs NoC: +{g0:.2f}→+{g1:.2f}",
                   ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=PAL["gain_txt"])
 
-        # Annotate widening Perm collapse gap arrows at x=0 and x=1
+        # Annotate widening Perm collapse gap arrows INSIDE x in [0, 1] — zero edge clipping or label touch!
         d0, d1 = sp["perm_gap"]
         ax_c.annotate("", xy=(0.06, sp["tok_perm"][0] - 0.8), xytext=(0.06, sp["ent_perm"][0] + 0.8),
                       arrowprops=dict(arrowstyle="<->", color=PAL["gap_arrow"], lw=1.0))
-        ax_c.text(0.11, 0.5 * (sp["tok_perm"][0] + sp["ent_perm"][0]), f"+{d0:.1f}",
+        ax_c.text(0.11, 0.5 * (sp["tok_perm"][0] + sp["ent_perm"][0]) - 2.8, f"+{d0:.1f}",
                   ha="left", va="center", fontsize=6.4, fontweight="bold", color=PAL["gap_arrow"])
 
-        ax_c.annotate("", xy=(1.06, sp["tok_perm"][1] - 0.8), xytext=(1.06, sp["ent_perm"][1] + 0.8),
+        ax_c.annotate("", xy=(0.94, sp["tok_perm"][1] - 0.8), xytext=(0.94, sp["ent_perm"][1] + 0.8),
                       arrowprops=dict(arrowstyle="<->", color=PAL["gap_arrow"], lw=1.15))
-        ax_c.text(1.11, 0.5 * (sp["tok_perm"][1] + sp["ent_perm"][1]), f"+{d1:.1f}",
-                  ha="left", va="center", fontsize=6.4, fontweight="bold", color=PAL["gap_arrow"])
+        ax_c.text(0.89, 0.5 * (sp["tok_perm"][1] + sp["ent_perm"][1]) + 2.8, f"+{d1:.1f}",
+                  ha="right", va="center", fontsize=6.4, fontweight="bold", color=PAL["gap_arrow"])
 
         # Bottom Perm endpoint values
         ax_c.text(0.0, sp["ent_perm"][0] - 2.3, f"{sp['ent_perm'][0]:.1f}", ha="center", va="top", fontsize=6.2, color=PAL["ent"])

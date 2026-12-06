@@ -1,5 +1,5 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.72in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=0.56in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -17,36 +17,42 @@
 \begin{document}
 \maketitle
 
-\section{Feature Formulas, 174-Checkpoint Inventory, and Provenance Notes}
+\section{Standalone Formulas, 174-Checkpoint Inventory, and Provenance Notes}
 \label{sec:s1}
+
+\paragraph{CHRG-Calib, Feature-Group Ablation, and Two-Feature Formulas.}
 For multiclass \textbf{CHRG-Calib} (7 features): \texttt{compat\_V} $=g_{\text{compat}}$; \texttt{neg\_jsd} $=g_{\text{jsd}}$; \texttt{top1\_cmp} $=(\pi V)_{\arg\max p_{\text{main}}}$; \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{main\_nent} $=1-H(p_{\text{main}})/\log K_m$; \texttt{rel\_mrg} $=(\pi^{(1)}-\pi^{(2)})-(p_{\text{main}}^{(1)}-p_{\text{main}}^{(2)})$; \texttt{cos} $=\cos(p_{\text{main}},\tilde{q})$.
 For BIO \textbf{CHRG-Calib} (6 features): \texttt{tok\_cmp} $=g_{\text{tok}}(x,t)$; \texttt{utt\_cmp} $=g_{\text{utt}}(x)$; \texttt{utt\_cos} $=\cos(\bar{q}_{\text{slot}},\pi M)$ where $\bar{q}_{\text{slot}}=\sum_t q_{\text{slot}}(t,\cdot)$ ($1$ if $\sum_t q_{\text{ent}}(t)<0.25$); \texttt{aux\_nent} $=1-H(\pi)/\log K_a$; \texttt{tok\_emass} $=q_{\text{ent}}(t)=1-p_{\text{tok}}(t,\texttt{O})$; \texttt{tok\_maxp} $=\max(1-q_{\text{ent}}(t),\max_s q_{\text{slot}}(t,s))$.
-In Table~\ref{tab:s_ablation}, the three feature-group ablations correspond strictly to \texttt{AuxEnt} $=\{\texttt{aux\_nent}\}$ (identical to \texttt{CalEnt} in Table~\ref{tab:s_full}), \texttt{MainUnc} $=\{\texttt{main\_nent}\}$ for multiclass or $\{\texttt{tok\_emass},\texttt{tok\_maxp}\}$ for BIO (identical to \texttt{MainCal} in Table~\ref{tab:s_full}), and \texttt{CrossH} $=\{\texttt{compat\_V},\texttt{neg\_jsd},\texttt{top1\_cmp},\texttt{rel\_mrg},\texttt{cos}\}$ for multiclass or $\{\texttt{tok\_cmp},\texttt{utt\_cmp},\texttt{utt\_cos}\}$ for BIO; \texttt{ClnVal} in Table~\ref{tab:s_full} fits CHRG-Calib strictly on clean-validation flips with zero drift views.
+In Table~\ref{tab:s_ablation}, the three feature-group ablations correspond strictly to \texttt{AuxEnt} $=\{\texttt{aux\_nent}\}$ (identical to \texttt{CalEnt} in Table~\ref{tab:s_full}), \texttt{MainUnc} $=\{\texttt{main\_nent}\}$ for multiclass or $\{\texttt{tok\_emass},\texttt{tok\_maxp}\}$ for BIO, and \texttt{CrossH} $=\{\texttt{compat\_V},\texttt{neg\_jsd},\texttt{top1\_cmp},\texttt{rel\_mrg},\texttt{cos}\}$ for multiclass or $\{\texttt{tok\_cmp},\texttt{utt\_cmp},\texttt{utt\_cos}\}$ for BIO; \texttt{ClnVal} in Table~\ref{tab:s_full} fits CHRG-Calib strictly on clean-validation flips with zero drift views. Orthogonal \textbf{CHRG-Calib-2Feat} (Table~\ref{tab:s_weights}, Panel~B1) uses strictly $\{\texttt{main\_nent},\texttt{compat\_V}\}$ on multiclass and $\{\texttt{tok\_maxp},\texttt{tok\_cmp}\}$ on BIO.
 
-Seed-42 validation flip counts (and helpful flip rates) across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}) are: WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views; pooled 7.5\% helpful rate); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547).
+\paragraph{Standalone Baseline and Perturbation Specifications.}
+(1) \emph{BIO Token-Level Loss-Only Baselines:} On valid word positions ($y_t\neq -100$), let $v^{\text{bio}}(\pi_{\text{det}})\in[0,1]^{1+2S}$ assign support $1.0$ to \texttt{O} and $\mathrm{clip}((\pi_{\text{det}}V)_s,0,1)$ to both \texttt{B-}$s$ and \texttt{I-}$s$, and define valid probability mass $m_t=\mathrm{clip}(\sum_c p_{\text{tok}}(t,c)\,v^{\text{bio}}_c(\pi_{\text{det}}),10^{-6},1)$. \texttt{Tr-SemLoss} adds $+0.35\,\mathrm{mean}_t(-\log m_t)$ and \texttt{Tr-ForbMass} adds $+0.50\,\mathrm{mean}_t(1-m_t)$ (with \texttt{Tr-SemLoss-NoDet} omitting $\mathrm{detach}$ on $z_{\text{aux}}$).
+(2) \emph{Adapted \texttt{CoCoA-R\'enyiEnt}:} $g_{\text{CoCoA}}(x)=\sigma(2(\tilde{H}(p_{\text{main}})-\tilde{H}(\pi)))\exp(-D_{0.5}(p_{\text{main}}\,\|\,\tilde{q}))$, with normalized entropy $\tilde{H}(p)=H(p)/\log K$ and R\'enyi divergence $D_{0.5}(p\,\|\,q)=-2\log\mathrm{clip}(\sum_j\sqrt{p'_j q'_j},10^{-12},1)$, where $p'_j=\mathrm{clip}(p_j,10^{-12},1)$ and $q'_j=\mathrm{clip}(q_j,10^{-12},1)$.
+(3) \emph{KB Perturbation Operators (\texttt{src/noise\_and\_graph.py}):} \texttt{noise} sets $M_{\text{shift}}[i]=M[(i{+}1)\bmod K_a]$ and $M'=(1{-}r)M+r M_{\text{shift}}$ (row-normalized on multiclass, $V'=\mathbb{I}[M'>0.02]$); \texttt{wrong\_40} samples $\max(1,\mathrm{round}(0.40 K_a))$ distinct rows $r$ and replaces each with $M[w]$ for a uniform random $w\neq r$; \texttt{drop} zeroes each nonzero edge independently with probability $r$, renormalizing multiclass rows to sum to $1$ (or uniform $1/K_m$ if a row empties) and computing BIO $M^{\text{rel}}_{is}=M'_{is}/\max(\max_{s'} M'_{is'},10^{-12})$.
+(4) \emph{Seed-42 Validation Flip Counts (and Helpful Flip Rates)} across (\texttt{clean}, EP-\texttt{err30}, \texttt{drop40}, \texttt{wrong40}): WOS-46985 96/276/1,778/1,758 (43.8\%, 33.0\%, 5.6\%, 3.5\%; total 3,908; 90.5\% KB-drift views; pooled 7.5\% helpful rate); GoEmotions 362/1,016/826/855 (53.0\%, 44.2\%, 15.4\%, 39.2\%; total 3,059); MASSIVE en-US 159/314/612/446 (44.0\%, 29.9\%, 20.1\%, 25.1\%; total 1,531); MASSIVE ru-RU 164/308/596/479 (38.4\%, 32.8\%, 19.1\%, 24.0\%; total 1,547).
 
-\paragraph{Complete 174-Checkpoint Inventory (50 Multi-Seed Configurations).}
-All reported Transformer models are trained over $S\in\{3,5\}$ fixed seeds with zero single-seed models and zero checkpoint double-counting: 12 post-hoc base models (4 benchmarks $\times$ 3 seeds; MASSIVE en-US and GoEmotions \texttt{NoConst} seeds 42--44 are counted once here), 6 DeBERTa-v3-large external priors ($2\times 3$), 15 GoEmotions E2E ($5\times 3$ constrained variants reusing the 3 post-hoc \texttt{NoConst} checkpoints), 18 WOS-46985 E2E ($6\times 3$, including its matched E2E \texttt{NoConst} baseline), 35 MASSIVE en-US Softmax E2E (6 constrained three-seed models [\texttt{BndAdd}, \texttt{CHRG}, \texttt{EntGate}, \texttt{TokOnly}, \texttt{ForbMass}, \texttt{SemLoss}; 18] + 3 three-seed mechanistic ablations [9] + 8 seeds $\{45,46\}$ expanding the 4 core models including \texttt{NoConst} to $S=5$ [8]), 12 MASSIVE en-US linear-chain BIO-CRF E2E ($4\times 3$), 26 five-seed Speech-MASSIVE ru-RU E2E ($4\times 5$ core + $2\times 3$ loss-only), 26 five-seed Speech-MASSIVE de-DE E2E ($4\times 5$ core + $2\times 3$ loss-only), and 24 zero-collision native-\texttt{id} dual-WER Speech-MASSIVE E2E controls ($2\text{ locales}\times 4\text{ modes}\times 3\text{ seeds}$).
+\paragraph{Complete 174-Checkpoint Inventory (50 Multi-Seed Configurations; All 50 Reported).}
+All Transformer models use $S\in\{3,5\}$ fixed seeds with zero single-seed models and zero double-counting: 12 post-hoc base models (4 benchmarks $\times$ 3 seeds; MASSIVE en-US and GoEmotions \texttt{NoConst} seeds 42--44 are counted once here), 6 DeBERTa-v3-large external priors ($2\times 3$), 15 GoEmotions E2E ($5\times 3$ constrained variants reusing the 3 post-hoc \texttt{NoConst} checkpoints), 18 WOS-46985 E2E ($6\times 3$, including its matched E2E \texttt{NoConst} baseline), 35 MASSIVE en-US Softmax E2E (6 constrained three-seed models [\texttt{BndAdd}, \texttt{EntGate}, \texttt{TokOnly}, \texttt{ForbMass}, \texttt{SemLoss}, plus the earlier mixed-term \texttt{Tr-CHRG} variant scaling $g_{\text{tok}}$ by $1{-}0.5\,\texttt{tok\_maxp}$; 18] + 3 three-seed mechanistic ablations [9] + 8 seeds $\{45,46\}$ expanding the 4 core models including \texttt{NoConst} to $S=5$ [8]), 12 MASSIVE en-US linear-chain BIO-CRF E2E ($4\times 3$), 26 five-seed Speech-MASSIVE ru-RU E2E ($4\times 5$ core + $2\times 3$ loss-only), 26 five-seed Speech-MASSIVE de-DE E2E ($4\times 5$ core + $2\times 3$ loss-only), and 24 zero-collision native-\texttt{id} dual-WER Speech-MASSIVE E2E controls ($2\text{ locales}\times 4\text{ modes}\times 3\text{ seeds}$). For completeness, the superseded 3-seed mixed-term BIO \texttt{Tr-CHRG} configuration scored $75.01\pm 0.54\%$ Clean, $54.93\pm 0.91\%$ $\epsilon=30\%$, $74.09\pm 0.75\%$ \texttt{Err50}, $74.78\pm 0.16\%$ \texttt{Drop50}, $74.43\pm 0.77\%$ \texttt{Wrong40}, and $74.04\pm 0.70\%$ \texttt{Perm} (outperformed on Clean/$\epsilon=30\%$ by parameter-free \texttt{Tr-CHRG-Tok} at $75.41\pm 0.66\%$ / $55.44\pm 0.66\%$ over the matched 3 seeds).
 
 \paragraph{Pipeline Provenance and Holm Family Sizes.}
 (1) \emph{WOS-46985 E2E vs.\ Post-Hoc Baseline:} Both pipelines share bit-for-bit identical \texttt{y\_val}/\texttt{y\_test} splits (\texttt{split\_seed=2026}) and closely matching validation Macro-F1 ($78.92\%$ post-hoc TF32 vs.\ $78.68\%$ E2E explicit \texttt{.float()} master weights; test $77.40\%$ vs.\ $78.43\%$). The E2E WOS noise generator used \texttt{seed=2055} ($-2.06$\,pp harder than \texttt{seed=2026}, $p=0.002$), so all WOS E2E comparisons use the matched NoConst baseline ($78.43\%$ clean / $67.16\%$ noisy) trained inside the identical pipeline.
-(2) \emph{Speech-MASSIVE Alignment:} In the five-seed \texttt{whisper-small} main suite (main Table~V, Panel~A), normalized-text lookup aligned all $2{,}974$ utterances per language ($2{,}913$ unique ru-RU, $2{,}955$ unique de-DE; $0.47\%$ intent and $0.20\%$ slot-bag conflicts across 46 repeated short Russian phrases, symmetric across all models, retaining the 5 unverified utterances per language). The three-seed native-\texttt{id} dual-WER suite (main Table~V Panel~B and Table~\ref{tab:s_p57}) matches $2{,}974/2{,}974$ utterances 1-to-1 by official \texttt{id} with zero collisions and confirms identical gains.
-(3) \emph{Holm--Bonferroni Family Sizes $m$:} $m=6$ per dataset in main Table~II and Table~\ref{tab:s_boot}; $m=3$ (Macro-F1) and $m=2$ (Micro-Acc) per external-prior pair and $m=4$ for the asymmetric primary control family (\texttt{Clean Hyb$-$NoConst} and \texttt{Wrong40 Hyb$-$TempE} on WOS/GoE, alongside a separate $m=2$ \texttt{Clean Hyb$-$TempE} diagnostic family) in main Table~VI; $m=5$ on aligned WOS E2E, $m=10$ on five-seed MASSIVE en-US, and $m=11$ per five-seed ASR locale in Table~\ref{tab:s_e2e_boot}; $m=9$ on three-seed BIO-CRF and $m=6$ per native-\texttt{id} dual-WER ASR block in Table~\ref{tab:s_p57}.
+(2) \emph{Speech-MASSIVE Alignment:} In the five-seed \texttt{whisper-small} main suite (main Table~5, Panel~A), normalized-text lookup aligned all $2{,}974$ utterances per language ($2{,}913$ unique ru-RU, $2{,}955$ unique de-DE; $0.47\%$ intent and $0.20\%$ slot-bag conflicts across 46 repeated short Russian phrases, symmetric across all models, retaining the 5 unverified utterances per language). The three-seed native-\texttt{id} dual-WER suite (main Table~5 Panel~B and Table~\ref{tab:s_p57}) matches $2{,}974/2{,}974$ utterances 1-to-1 by official \texttt{id} with zero collisions and confirms identical gains.
+(3) \emph{Holm--Bonferroni Family Sizes $m$:} $m=6$ per dataset in main Table~2 and Table~\ref{tab:s_boot} (plus $m=2$ across BIO locales for post-hoc noisy $\epsilon=30\%$ CHRG-Calib vs.\ NoConst: $p_{\text{holm}}=0.088$ en, $0.689$ ru); $m=3$ (Macro-F1) and $m=2$ (Micro-Acc) per external-prior pair and $m=4$ for the asymmetric primary control family (\texttt{Clean Hyb$-$NoConst} and \texttt{Wrong40 Hyb$-$TempE} on WOS/GoE, alongside a separate $m=2$ \texttt{Clean Hyb$-$TempE} diagnostic family giving $p_{\text{holm}}=0.010$ on WOS) in main Table~6; $m=5$ on aligned WOS E2E, $m=10$ on five-seed MASSIVE en-US, and $m=11$ per five-seed ASR locale in Table~\ref{tab:s_e2e_boot}; $m=9$ on three-seed BIO-CRF and $m=6$ per native-\texttt{id} dual-WER ASR block in Table~\ref{tab:s_p57}.
 
 \section{Complementary Baselines, Gate Strengths, and CalEnt Mechanism}
-Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~II alongside per-regime mean gate strengths $\mathbb{E}[g]$. Because $90.5\%$ of WOS validation flips (and $55.0\%$--$69.5\%$ on GoE/MASSIVE) come from KB-drift views with a low pooled helpful rate ($7.5\%$ on WOS), even under \texttt{class\_weight="balanced"} logistic regression, single-feature \texttt{CalEnt} (\texttt{AuxEnt-Only}) learns a collider-induced negative slope on \texttt{aux\_neg\_ent} ($-1.01$ on WOS) alongside $p=2$ squaring, keeping gates globally attenuated ($\mathbb{E}[g]=0.20$--$0.25$) and letting \texttt{CalEnt} survive \texttt{WOS Drop 50\%} at $74.13\%$. In contrast, zero-parameter CHRG-Compat/Hybrid and CHRG-TokCompat close dynamically only on conflict ($\mathbb{E}[g]: 0.88\to 0.03$ WOS, $0.68\to 0.05$ GoE, $0.88\to 0.31$ BIO).
+Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted from main Table~2 alongside per-regime mean gate strengths $\mathbb{E}[g]$. Because $90.5\%$ of WOS validation flips (and $55.0\%$--$69.5\%$ on GoE/MASSIVE) come from KB-drift views with a low pooled helpful rate ($7.5\%$ on WOS), even under \texttt{class\_weight="balanced"} logistic regression, single-feature \texttt{CalEnt} (\texttt{AuxEnt-Only}) learns a collider-induced negative slope on \texttt{aux\_neg\_ent} ($-1.01$ on WOS) alongside $p=2$ squaring, keeping gates globally attenuated ($\mathbb{E}[g]=0.20$--$0.25$) and letting \texttt{CalEnt} survive \texttt{WOS Drop 50\%} at $74.13\%$. In contrast, zero-parameter CHRG-Compat/Hybrid and CHRG-TokCompat close dynamically only on conflict ($\mathbb{E}[g]: 0.88\to 0.03$ WOS, $0.68\to 0.05$ GoE, $0.88\to 0.31$ BIO).
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Deduplicated Complementary Baselines (3-Seed Mean, $K=10$ KB, EP Aux Errors) and Per-Regime Mean Gate Strengths $\mathbb{E}[g]$.}
 \label{tab:s_full}
-\scriptsize
-\setlength{\tabcolsep}{2.6pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{llccccccc|ccccc}
 \toprule
  & & \multicolumn{7}{c|}{\textbf{Complementary Baselines}} & \multicolumn{5}{c}{\textbf{Mean Gate $\mathbb{E}[g]$ (BIO: $q_{\text{ent}}\ge 0.2$)}} \\
-\textbf{Dataset} & \textbf{Regime} & \textbf{HardM} & \textbf{LogBar} & \textbf{CstAll}$^\star$ & \textbf{CalEnt} & \textbf{MainCal} & \textbf{2Feat} & \textbf{ClnVal} & \textbf{EntG} & \textbf{CstG} & \textbf{MainAn} & \textbf{Cmp} & \textbf{Calib} \\
+\textbf{Dataset} & \textbf{Regime} & \textbf{HardM} & \textbf{LogBar} & \textbf{CstAll}$^\star$ & \textbf{CalEnt} & \textbf{MainUnc} & \textbf{2Feat} & \textbf{ClnVal} & \textbf{EntG} & \textbf{CstG} & \textbf{MainAn} & \textbf{Cmp} & \textbf{Calib} \\
 \midrule
 \multirow{6}{*}{WOS}
   & Real ($\epsilon=0\%$) & 77.05 & 76.82 & --- & 77.59 & 77.40 & 76.88 & 77.51 & .86 & .61 & .16 & .88 & .61 \\
@@ -80,60 +86,96 @@ Table~\ref{tab:s_full} provides the deduplicated complementary baselines omitted
   & KB Wrong 40\% & 59.28 & 62.14 & 65.09 & 68.97 & 68.84 & 68.71 & 68.48 & .88 & .27 & .21 & .66 & .27 \\
   & KB Permuted & 33.98 & 43.12 & 55.30 & 68.55 & 68.50 & 68.76 & 66.82 & .88 & .27 & .21 & .31 & .27 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 
-\vspace{2pt}
-{\scriptsize $^\star$CstAll differs from main Table~II ConstGate only on BIO (raw all-token $.71/.72$ inflated by inert \texttt{O} tokens vs.\ entity-candidate $.25/.27$). \textbf{KB Noise 50\%} (spurious off-support mass $\eta=0.50$, HardM/LogBar/EntG/BndAdd/Cmp/Hyb/Calib): WOS $43.04/76.64/76.88/77.45/77.56/77.50/76.92$; GoE $45.07/46.53/50.53/52.14/50.04/50.89/50.90$; MAS.\,en $72.68/72.64/72.77/73.17/72.89/72.89/73.59$; MAS.\,ru $68.72/68.26/68.24/68.21/68.39/68.34/68.99$ (EntGate drop $\le 1.77$\,pp vs.\ NoConst across all four benchmarks, confirming the $10\times$ missing-vs.-spurious asymmetry).}
-\end{table*}
+\vspace{3pt}
+\parbox{\textwidth}{\footnotesize $^\star$CstAll differs from main Table~2 ConstGate only on BIO (raw all-token $.71/.72$ inflated by inert \texttt{O} tokens vs.\ entity-candidate $.25/.27$). \textbf{KB Noise 50\%} (spurious off-support mass $r=0.50$, HardM / LogBar / EntG / BndAdd / Cmp / Hyb / unified EP Calib): WOS $43.04 / 76.64 / 76.88 / 77.45 / 77.56 / 77.50 / 77.16$; GoE $45.07 / 46.53 / 50.53 / 52.14 / 50.04 / 50.89 / 50.32$; MAS.\,en $72.68 / 72.64 / 72.77 / 73.17 / 72.89 / 72.89 / 73.59$; MAS.\,ru $68.72 / 68.26 / 68.24 / 68.21 / 68.39 / 68.34 / 69.11$ (EntGate drop $\le 1.77$\,pp vs.\ NoConst across all four benchmarks, confirming the $10\times$ missing-vs.-spurious asymmetry).}
+\end{table}
 
 \section{Logistic Weights, Smooth-Gate Sweep, Feature Ablations, and Sensitivity}
 Table~\ref{tab:s_weights} consolidates full 7/6-feature standardized logistic weights, orthogonal 2-feature weights (negative primary certainty in $12/12$ runs and positive compatibility in $11/12$ runs), and the BIO hard-threshold versus continuous smooth Sigmoid invariance sweep ($0.00$\,pp difference across $\tau_{\text{ent}}\in[0.05,0.50]$ and $T_s\le 0.05$). Table~\ref{tab:s_ablation} reports feature-group ablations and the $(\gamma,p)$ sensitivity sweep.
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Panel~A: Full 7/6-Feature Standardized CHRG-Calib Weights (12 Core Runs). Panel~B: Orthogonal 2-Feature Weights \& Val NLL $T_{\text{aux}}$ Alongside BIO $q_{\text{ent}}$ Hard-Threshold vs.\ Smooth Sigmoid Sweep ($K=10$, 3-Seed Mean Entity-F1).}
 \label{tab:s_weights}
-\scriptsize
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{3.4pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llccccccccc}
+\toprule
+\multicolumn{11}{l}{\textbf{Panel A1: Multiclass Full 7-Feature CHRG-Calib Standardized Weights}} \\
+\textbf{DS} & \textbf{Seed} & \textbf{Flips} & \textbf{Bias} & \texttt{compat\_V} & \texttt{neg\_jsd} & \texttt{top1\_cmp} & \texttt{aux\_nent} & \texttt{main\_nent} & \texttt{rel\_mrg} & \texttt{cos} \\
+\midrule
+\multirow{3}{*}{WOS}
+  & s42 & 3,908 & $-1.15$ & $\mathbf{+1.08}$ & $+0.71$ & $-0.51$ & $-0.39$ & $-0.40$ & $+0.13$ & $-0.42$ \\
+  & s43 & 3,520 & $-1.30$ & $\mathbf{+1.05}$ & $+0.69$ & $-0.45$ & $-0.65$ & $-0.35$ & $+0.22$ & $-0.52$ \\
+  & s44 & 3,909 & $-1.17$ & $\mathbf{+1.34}$ & $+0.65$ & $-0.71$ & $-0.61$ & $-0.26$ & $+0.33$ & $-0.65$ \\
+\cmidrule(lr){1-11}
+\multirow{3}{*}{GoE}
+  & s42 & 3,059 & $-0.12$ & $-0.09$ & $\mathbf{+1.34}$ & $-0.21$ & $-0.51$ & $+0.31$ & $+0.46$ & $-0.41$ \\
+  & s43 & 3,660 & $-0.13$ & $-0.21$ & $\mathbf{+1.31}$ & $-0.34$ & $-0.13$ & $+0.10$ & $+0.22$ & $-0.06$ \\
+  & s44 & 4,723 & $-0.32$ & $+0.25$ & $\mathbf{+1.46}$ & $-0.30$ & $-0.78$ & $+0.24$ & $+0.32$ & $-0.71$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
 \begin{tabular}{llcccccccc}
 \toprule
-\multicolumn{10}{l}{\textbf{Panel A1: Multiclass Full 7-Feature CHRG-Calib Weights (WOS-46985 \& GoEmotions)}} \\
-\textbf{Dataset} & \textbf{Seed} & \textbf{Val Flips} & \textbf{Bias} & \texttt{compat\_V} & \texttt{neg\_jsd} & \texttt{top1\_cmp} & \texttt{aux\_nent} & \texttt{main\_nent} & \texttt{rel\_mrg} / \texttt{cos} \\
+\multicolumn{10}{l}{\textbf{Panel A2: BIO Full 6-Feature CHRG-Calib Standardized Weights}} \\
+\textbf{DS} & \textbf{Seed} & \textbf{Flips} & \textbf{Bias} & \texttt{tok\_cmp} & \texttt{utt\_cmp} & \texttt{utt\_cos} & \texttt{aux\_nent} & \texttt{tok\_emass} & \texttt{tok\_maxp} \\
 \midrule
-WOS-46985 & s42/s43/s44 & 3,908 / 3,520 / 3,909 & $-1.15/-1.30/-1.17$ & $\mathbf{+1.08/+1.05/+1.34}$ & $+.71/+.69/+.65$ & $-.51/-.45/-.71$ & $-.39/-.65/-.61$ & $-.40/-.35/-.26$ & $+.13/+.22/+.33$ \;|\; $-.42/-.52/-.65$ \\
-GoEmotions & s42/s43/s44 & 3,059 / 3,660 / 4,723 & $-0.12/-0.13/-0.32$ & $-.09/-.21/+.25$ & $\mathbf{+1.34/+1.31/+1.46}$ & $-.21/-.34/-.30$ & $-.51/-.13/-.78$ & $+.31/+.10/+.24$ & $+.46/+.22/+.32$ \;|\; $-.41/-.06/-.71$ \\
-\midrule
-\multicolumn{10}{l}{\textbf{Panel A2: BIO Full 6-Feature CHRG-Calib Weights (MASSIVE en-US \& ru-RU)}} \\
-\textbf{Dataset} & \textbf{Seed} & \textbf{Val Flips} & \textbf{Bias} & \texttt{tok\_cmp} & \texttt{utt\_cmp} & \texttt{utt\_cos} & \texttt{aux\_nent} & \texttt{tok\_emass} & \texttt{tok\_maxp} \\
-\midrule
-MASSIVE en & s42/s43/s44 & 1,531 / 1,719 / 1,811 & $-0.24/-0.23/-0.27$ & $+.14/-.09/-.01$ & $+.02/+.06/+.20$ & $+.01/+.09/-.07$ & $-.24/-.17/-.43$ & $-.35/-.39/-.42$ & $\mathbf{-.63/-.59/-.46}$ \\
-MASSIVE ru & s42/s43/s44 & 1,547 / 1,737 / 1,924 & $-0.17/-0.21/-0.21$ & $+.32/+.35/-.17$ & $-.06/-.04/+.21$ & $-.07/-.18/-.12$ & $-.29/-.37/-.33$ & $\mathbf{-.37/-.35/-.64}$ & $-.34/-.43/-.30$ \\
-\midrule
-\multicolumn{5}{c|}{\textbf{Panel B1: Orthogonal CHRG-Calib-2Feat (s42 / s43 / s44)}} & \multicolumn{5}{c}{\textbf{Panel B2: BIO $q_{\text{ent}}$ Hard-Threshold vs.\ Smooth Sigmoid ($K=10$)}} \\
-\textbf{Dataset} & $w_{\text{main}}$ & $w_{\text{compat}}$ & \textbf{Bias} & $T_{\text{aux}}$ & \textbf{Variant (en / ru)} & \textbf{Clean} & \textbf{Err50} & \textbf{Drop50} & \textbf{Wr40 / Perm} \\
-\midrule
-WOS-46985 & $-1.09/-1.17/-1.05$ & $+.67/+.66/+.67$ & $-1.02/-1.09/-0.97$ & $1.07/1.05/1.08$ & Hard $\tau_{\text{ent}}\in\{.05,.10,.20,.30,.50\}$ (en) & 72.53 & 72.01 & 73.13 & 72.52 / 72.76 \\
-GoEmotions & $-0.61/-0.63/-0.82$ & $+.19/+.11/+.50$ & $-0.07/-0.07/-0.22$ & $1.25/1.18/1.25$ & Smooth Sigmoid $T_s\in\{.02,.05\}$ (en) & 72.53 & 72.01 & 73.13 & 72.52 / 72.76 \\
-MASSIVE en & $-0.85/-0.85/-0.79$ & $+.20/-.01/+.14$ & $-0.21/-0.19/-0.20$ & $0.98/0.99/0.97$ & Smooth Sigmoid $T_s=.10$ (en) & 72.53 & 71.98 & 73.12 & 72.51 / 72.74 \\
-MASSIVE ru & $-0.54/-0.66/-0.66$ & $+.29/+.25/+.08$ & $-0.12/-0.15/-0.12$ & $0.96/0.98/0.95$ & Hard $\{.05\text{--}.50\}$ \& Smooth $T_s\{.02,.05\}$ (ru) & 67.96 & 67.71 & 68.61 & 67.93 / 67.95 \\
+\multirow{3}{*}{MAS.\,en}
+  & s42 & 1,531 & $-0.24$ & $+0.14$ & $+0.02$ & $+0.01$ & $-0.24$ & $-0.35$ & $\mathbf{-0.63}$ \\
+  & s43 & 1,719 & $-0.23$ & $-0.09$ & $+0.06$ & $+0.09$ & $-0.17$ & $-0.39$ & $\mathbf{-0.59}$ \\
+  & s44 & 1,811 & $-0.27$ & $-0.01$ & $+0.20$ & $-0.07$ & $-0.43$ & $-0.42$ & $\mathbf{-0.46}$ \\
+\cmidrule(lr){1-10}
+\multirow{3}{*}{MAS.\,ru}
+  & s42 & 1,547 & $-0.17$ & $+0.32$ & $-0.06$ & $-0.07$ & $-0.29$ & $\mathbf{-0.37}$ & $-0.34$ \\
+  & s43 & 1,737 & $-0.21$ & $+0.35$ & $-0.04$ & $-0.18$ & $-0.37$ & $-0.35$ & $\mathbf{-0.43}$ \\
+  & s44 & 1,924 & $-0.21$ & $-0.17$ & $+0.21$ & $-0.12$ & $-0.33$ & $\mathbf{-0.64}$ & $-0.30$ \\
 \bottomrule
-\end{tabular}%
-}
-\end{table*}
+\end{tabular}
 
-\begin{table*}[t]
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{l}{\textbf{Panel B1: Orthogonal CHRG-Calib-2Feat (s42 / s43 / s44)}} \\
+\textbf{Dataset} & $w_{\text{main}}$ (\texttt{main\_nent} / \texttt{tok\_maxp}) & $w_{\text{compat}}$ (\texttt{compat\_V} / \texttt{tok\_cmp}) & \textbf{Bias} & $T_{\text{aux}}$ \\
+\midrule
+WOS-46985 & $-1.09 / -1.17 / -1.05$ & $+0.67 / +0.66 / +0.67$ & $-1.02 / -1.09 / -0.97$ & $1.07 / 1.05 / 1.08$ \\
+GoEmotions & $-0.61 / -0.63 / -0.82$ & $+0.19 / +0.11 / +0.50$ & $-0.07 / -0.07 / -0.22$ & $1.25 / 1.18 / 1.25$ \\
+MASSIVE en & $-0.85 / -0.85 / -0.79$ & $+0.20 / -0.01 / +0.14$ & $-0.21 / -0.19 / -0.20$ & $0.98 / 0.99 / 0.97$ \\
+MASSIVE ru & $-0.54 / -0.66 / -0.66$ & $+0.29 / +0.25 / +0.08$ & $-0.12 / -0.15 / -0.12$ & $0.96 / 0.98 / 0.95$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{6}{l}{\textbf{Panel B2: BIO $q_{\text{ent}}$ Hard-Threshold vs.\ Smooth Sigmoid Sweep ($K=10$, 3-Seed Mean Entity-F1)}} \\
+\textbf{Variant (Locale)} & \textbf{Clean} & \textbf{Err50 (EP)} & \textbf{Drop50} & \textbf{Wrong40} & \textbf{Perm} \\
+\midrule
+Hard $\tau_{\text{ent}}\in\{.05,.10,.20,.30,.50\}$ (en-US) & 72.53 & 72.01 & 73.13 & 72.52 & 72.76 \\
+Smooth Sigmoid $T_s\in\{.02,.05\}$ (en-US) & 72.53 & 72.01 & 73.13 & 72.52 & 72.76 \\
+Smooth Sigmoid $T_s=.10$ (en-US) & 72.53 & 71.98 & 73.12 & 72.51 & 72.74 \\
+Hard $\{.05\text{--}.50\}$ \& Smooth $T_s\in\{.02,.05\}$ (ru-RU) & 67.96 & 67.71 & 68.61 & 67.93 & 67.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
 \centering
 \caption{Feature-Group Ablation of CHRG-Calib ($\epsilon=0\%$, EP Aux Errors, $K=10$ KB Draws) and Representative 16-Setting (32 Stress-Cell) Excerpt From the Full 24-Setting (48 Stress-Cell) $(\gamma,p)$ Sensitivity Sweep.}
 \label{tab:s_ablation}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{llccccc|llcccccc}
 \toprule
-\multicolumn{7}{c|}{\textbf{Feature-Group Ablation}} & \multicolumn{8}{c}{\textbf{$(\gamma,p)$ Sensitivity (CHRG-Calib beats EntGate in 48/48 full-sweep stress cells; 32/32 shown)}} \\
+\multicolumn{7}{c|}{\textbf{Feature-Group Ablation}} & \multicolumn{8}{c}{\textbf{$(\gamma,p)$ Sensitivity (CHRG-Calib beats EntG in 48/48; 32 shown)}} \\
 \textbf{DS} & \textbf{Group} & \textbf{FlipAUC} & \textbf{Ora0} & \textbf{Err50} & \textbf{Dr50} & \textbf{Wr40} & \textbf{DS} & \textbf{Setting} & \multicolumn{2}{c}{\textbf{Ora0}} & \multicolumn{2}{c}{\textbf{Err50}} & \multicolumn{2}{c}{\textbf{Wr40}} \\
  & & & & & & & & & Ent & Cal & Ent & Cal & Ent & Cal \\
 \midrule
@@ -161,24 +203,22 @@ MASSIVE ru & $-0.54/-0.66/-0.66$ & $+.29/+.25/+.08$ & $-0.12/-0.15/-0.12$ & $0.9
   & CrossH & .409 & 68.91 & 68.71 & \textbf{68.69} & 68.77 & & $\gamma{=}2,p{=}2$ & 67.36 & \textbf{68.97} & 62.50 & \textbf{68.17} & 56.83 & \textbf{68.22} \\
   & Full & \textbf{.655} & 69.18 & \textbf{69.03} & \textbf{68.69} & 68.87 & & $\gamma{=}1,p{=}3$ & 68.64 & \textbf{69.43} & 65.85 & \textbf{69.27} & 62.82 & \textbf{69.23} \\
 \bottomrule
-\end{tabular}%
-}
-\end{table*}
+\end{tabular}
+\end{table}
 
 \section{Complete Post-Hoc, End-to-End, and Control Statistical Audits}
-Tables~\ref{tab:s_boot}, \ref{tab:s_e2e_boot}, and~\ref{tab:s_p57} archive the full exact $K=10$ paired-bootstrap 95\% CIs, two-stage hierarchical bootstrap CIs, and exact seed-level paired $t$-tests supporting main Tables~II, IV, V, and~VI.
+Tables~\ref{tab:s_boot}, \ref{tab:s_e2e_boot}, and~\ref{tab:s_p57} archive the full exact $K=10$ paired-bootstrap 95\% CIs, two-stage hierarchical bootstrap CIs, and exact seed-level paired $t$-tests supporting main Tables~2, 4, 5, and~6.
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Complete 24-Row Exact $K=10$ Dataset-Level Paired Bootstrap 95\% CIs ($2{,}000$ Replicates, $m=6$ Holm--Bonferroni) for Post-Hoc CHRG-Calib Minus EntGate and Minus Temp-Ent.}
 \label{tab:s_boot}
 \scriptsize
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{llcccc}
 \toprule
-\textbf{Dataset (Metric)} & \textbf{Regime ($m=6$, $K=10$ KB)} & \textbf{CHRG-Calib $-$ EntGate [95\% CI] (pp)} & $p_{\text{holm}}$ & \textbf{CHRG-Calib $-$ Temp-Ent [95\% CI] (pp)} & $p_{\text{holm}}$ \\
+\textbf{Dataset (Metric)} & \textbf{Regime ($m=6$, $K=10$)} & \textbf{Calib $-$ EntGate [95\% CI]} & $p_{\text{holm}}$ & \textbf{Calib $-$ Temp-Ent [95\% CI]} & $p_{\text{holm}}$ \\
 \midrule
 \multirow{6}{*}{WOS-46985 (Macro-F1)}
   & \texttt{eps00\_err50\_ep} & $+3.07\;[+2.51,+3.61]$ & $<0.001$ & $+1.92\;[+1.39,+2.40]$ & $<0.001$ \\
@@ -212,101 +252,96 @@ Tables~\ref{tab:s_boot}, \ref{tab:s_e2e_boot}, and~\ref{tab:s_p57} archive the f
   & \texttt{eps30\_real} & $+0.23\;[-0.10,+0.53]$ & $0.154$ & $+0.31\;[-0.02,+0.63]$ & $0.063$ \\
   & \texttt{eps30\_wrong40} & $+4.49\;[+4.03,+4.96]$ & $<0.001$ & $+4.77\;[+4.31,+5.25]$ & $<0.001$ \\
 \bottomrule
-\end{tabular}%
-}
-\end{table*}
+\end{tabular}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
-\caption{Complete End-to-End Statistical Audit: Fixed-Weights Holm Bootstrap ($p_{\text{holm}}$), Two-Stage Hierarchical Bootstrap ($p_{\text{hier},\text{holm}}$), and Exact Seed-Level Paired $t$-Tests ($df=S-1$, $p_{t,\text{holm}}$; $2{,}000$ Replicates; $1{,}000$ for $S=3$ WOS Drift).}
+\caption{Complete End-to-End Statistical Audit: Fixed-Weights Holm Bootstrap ($p_{\text{holm}}$), Two-Stage Hierarchical Bootstrap ($p_{\text{hier},\text{holm}}$, or unadjusted \texttt{raw} where noted on $S=3$ null checks), and Exact Seed-Level Paired $t$-Tests ($df=S-1$, $p_t / p_{t,\text{holm}}$; $2{,}000$ Replicates; $1{,}000$ for $S=3$ WOS Drift).}
 \label{tab:s_e2e_boot}
 \scriptsize
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{2.3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccc}
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.8cm}c>{\raggedright\arraybackslash}p{2.9cm}c>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
 \toprule
-\textbf{Benchmark \& Comparison ($S$)} & \textbf{Regime} & \textbf{Diff} & \textbf{Per-Seed Deltas (pos)} & \textbf{Fixed $p_{\text{holm}}$} & \textbf{Hier.\ 95\% CI ($p_{\text{hier},\text{holm}}$)} & \textbf{Paired $t$ 95\% CI ($p_t / p_{t,\text{holm}}$)} \\
+\textbf{Benchmark \& Contrast ($S$)} & \textbf{Regime} & \textbf{Diff} & \textbf{Per-Seed Deltas (pos)} & \textbf{Fix $p_{\text{h}}$} & \textbf{Hier.\ 95\% CI ($p_{\text{h,h}}$)} & \textbf{Paired $t$ ($p_t / p_{t,\text{h}}$)} \\
 \midrule
-GoE ($S=3$): Tr-CHRG / Tr-BndAdd $-$ NoConst & Clean ($\epsilon=0\%$) & $+0.28 / +0.45$ & $2/3$ / $3/3$ & --- & $[-0.44,+1.12]$ (.468) / $[-0.39,+1.33]$ (.253) & $[-0.81,+1.37]$ (.386) / $[-0.40,+1.30]$ (.150) \\
-WOS ($S=3$): Tr-CHRG $-$ NoConst (matched) & Clean / $\epsilon30$ (s2055) & $-0.20 / +0.35$ & $1/3$ / $3/3$ & $1.000 / 0.432$ & $[-0.89,+0.56]$ (.508) / $[-0.24,+0.95]$ (.251) & $df{=}2$: $.549 / .184$ (n.s.) \\
-WOS ($S=3$): Tr-CHRG $-$ Tr-EntGate & Err50 / Dr50 / Wr40 / Pm & $+15.30$ to $+48.49$ & $3/3$ in all 4 & all $<0.001$ & all $[+14.2,+50.7]$ ($<0.001$) & all $p_t\le 0.0084$ ($df{=}2$) \\
+GoE ($S=3$): CHRG / Bnd $-$ NoC & Clean ($\epsilon=0\%$) & $+.28/+.45$ & $2/3$ / $3/3$ & --- & $[-.44,+1.12]$ (.468 raw) / $[-.39,+1.33]$ (.253 raw) & $[-.81,+1.37]$ (.386 raw) / $[-.40,+1.30]$ (.150 raw) \\
+WOS ($S=3$): CHRG $-$ NoC (match) & Clean / $\epsilon30$ (s2055) & $-.20/+.35$ & $1/3$ / $3/3$ & $1.00/.432$ & $[-.89,+.56]$ (.508 raw) / $[-.24,+.95]$ (.251 raw) & $df{=}2$: $.549/.184$ (raw, n.s.) \\
+WOS ($S=3$): CHRG $-$ EntGate & Err50/Dr50/ Wr40/Pm & $+15.3$ to $+48.5$ & $3/3$ in all 4 & all $<.001$ & spanning $[+14.2,+50.7]$ ($<.001$) & all $p_t\le .0084$ ($df{=}2$) \\
 \midrule
-MAS.\,en ($S=5, m=10$): Tr-CHRG-Tok $-$ NoConst & Clean ($\epsilon=0\%$) & $+1.45$ & $+1.71,+0.88,+2.10,+1.69,+0.87$ (5/5) & $<0.001$ & $[+0.67,+2.14]$ ($0.007$) & $[+0.76,+2.13]$ ($0.004 / \mathbf{0.029}$) \\
-MAS.\,en ($S=5$): Tr-CHRG-Tok $-$ NoConst & Noisy ($\epsilon=30\%$) & $+1.18$ & $+0.60,+1.44,+1.32,+0.67,+1.87$ (5/5) & $<0.001$ & $[+0.40,+1.92]$ ($0.035$) & $[+0.51,+1.85]$ ($0.008 / \mathbf{0.049}$) \\
-MAS.\,en ($S=5$): Tr-BndAdd $-$ NoConst & Clean / Noisy ($\epsilon=30\%$) & $+1.14 / +0.64$ & $5/5$ / $4/5$ & $<0.001 / 0.004$ & $[+0.44,+1.86]$ (.018) / $[-0.08,+1.40]$ (.324) & $.013/.066$ / $.105/.418$ \\
-MAS.\,en ($S=5$): Tr-CHRG-Tok $-$ Tr-BndAdd & Clean / Noisy ($\epsilon=30\%$) & $+0.31 / +0.55$ & $3/5$ / $5/5$ & $0.194 / 0.024$ & $[-0.37,+1.00]$ (.606) / $[-0.18,+1.33]$ (.438) & $.304/.464$ / $.127/.418$ \\
-MAS.\,en ($S=5$): Tr-CHRG-Tok $-$ Tr-EntGate & Wr40 / Dr50 / Perm & $+11.18 / +19.21 / +36.12$ & $5/5$ in all 3 & all $<0.001$ & all $[+10.3,+37.9]$ ($<0.001$) & all $p_{t,\text{holm}}\le 0.0001$ \\
+MAS.\,en ($S=5,m=10$): Tok$-$NoC & Clean ($\epsilon=0\%$) & $+1.45$ & $+1.71$, $+.88$, $+2.10$, $+1.69$, $+.87$ (5/5) & $<.001$ & $[+0.67,+2.14]$ (.007) & $[+0.76,+2.13]$ (.004/\textbf{.029}) \\
+MAS.\,en ($S=5$): Tok$-$NoC & Noisy ($\epsilon=30\%$) & $+1.18$ & $+.60$, $+1.44$, $+1.32$, $+.67$, $+1.87$ (5/5) & $<.001$ & $[+0.40,+1.92]$ (.035) & $[+0.51,+1.85]$ (.008/\textbf{.049}) \\
+MAS.\,en ($S=5$): Bnd$-$NoC & Clean / $\epsilon30$ & $+1.14/+.64$ & $5/5$ / $4/5$ & $<.001/.004$ & $[+.44,+1.86]$ (.018) / $[-.08,+1.40]$ (.324) & $.013/.066$; $.105/.418$ \\
+MAS.\,en ($S=5$): Tok$-$Bnd & Clean / $\epsilon30$ & $+.31/+.55$ & $3/5$ / $5/5$ & $.194/.024$ & $[-.37,+1.00]$ (.606) / $[-.18,+1.33]$ (.438) & $.304/.464$; $.127/.418$ \\
+MAS.\,en ($S=5$): Tok$-$Ent & Wr40/Dr50/ Perm & $+11.2 / +19.2 / +36.1$ & $5/5$ in all 3 & all $<.001$ & spanning $[+10.3,+37.9]$ ($<.001$) & all $p_{t,\text{h}}\le .0001$ \\
 \midrule
-Sp-MAS.\,ru ($S=5, m=11$): Tr-CHRG-Tok $-$ NoConst & Clean Text & $+1.58$ & $+2.35,+0.96,+1.50,+1.30,+1.78$ (5/5) & $<0.001$ & $[+0.85,+2.38]$ ($0.008$) & $[+0.92,+2.23]$ ($0.003 / \mathbf{0.021}$) \\
-Sp-MAS.\,ru ($S=5$): Tr-CHRG-Tok $-$ NoConst & Real ASR ($16.3\%$ WER) & $+0.98$ & $+1.10,+0.98,+1.54,+0.73,+0.52$ (5/5) & $<0.001$ & $[+0.39,+1.58]$ ($0.008$) & $[+0.49,+1.46]$ ($0.005 / \mathbf{0.030}$) \\
-Sp-MAS.\,ru ($S=5$): Tr-BndAdd $-$ NoConst & Clean / Real ASR & $+0.98 / +0.73$ & $4/5$ / $5/5$ & all $<0.001$ & $[+0.15,+1.82]$ (.076) / $[+0.20,+1.26]$ (.036) & $.054/.162$ / $.008/\mathbf{.033}$ \\
-Sp-MAS.\,ru ($S=5$): Tr-CHRG-Tok $-$ Tr-BndAdd & Real ASR ($16.3\%$ WER) & $+0.25$ & $+0.02,+0.31,+0.50,+0.44,-0.03$ (4/5) & $0.290$ & $[-0.24,+0.73]$ ($0.636$) & $[-0.05,+0.55]$ ($0.085 / 0.169$) \\
-Sp-MAS.\,ru ($S=5$): Tr-CHRG-Tok $-$ NoConst & ASR+Dr50 / ASR+Wr40 & $+0.66 / +0.64$ & $5/5$ in both & $<0.001 / 0.003$ & $[+0.12,+1.21]$ (.076) / $[+0.13,+1.18]$ (.075) & $.004/\mathbf{.030}$ / $.005/\mathbf{.030}$ \\
-Sp-MAS.\,ru ($S=5$): Tr-CHRG-Tok $-$ Tr-EntGate & Wr40 / Dr50 / Perm & $+7.10 / +12.82 / +23.73$ & $5/5$ in all 3 & all $<0.001$ & all $[+6.16,+25.5]$ ($<0.001$) & all $p_{t,\text{holm}}\le 0.0013$ \\
+Sp-ru ($S=5,m=11$): Tok$-$NoC & Clean Text & $+1.58$ & $+2.35$, $+.96$, $+1.50$, $+1.30$, $+1.78$ (5/5) & $<.001$ & $[+0.85,+2.38]$ (.008) & $[+0.92,+2.23]$ (.003/\textbf{.021}) \\
+Sp-ru ($S=5$): Tok$-$NoC & Real ASR ($16.3\%$) & $+0.98$ & $+1.10$, $+.98$, $+1.54$, $+.73$, $+.52$ (5/5) & $<.001$ & $[+0.39,+1.58]$ (.008) & $[+0.49,+1.46]$ (.005/\textbf{.030}) \\
+Sp-ru ($S=5$): Bnd$-$NoC & Clean / ASR & $+.98/+.73$ & $4/5$ / $5/5$ & all $<.001$ & $[+.15,+1.82]$ (.076) / $[+.20,+1.26]$ (.036) & $.054/.162$; $.008/\mathbf{.033}$ \\
+Sp-ru ($S=5$): Tok$-$Bnd & Real ASR ($16.3\%$) & $+0.25$ & $+.02$, $+.31$, $+.50$, $+.44$, $-.03$ (4/5) & $.290$ & $[-0.24,+0.73]$ (.636) & $[-0.05,+0.55]$ (.085/.169) \\
+Sp-ru ($S=5$): Tok$-$NoC & ASR+Dr50 / Wr40 & $+.66/+.64$ & $5/5$ in both & $<.001/.003$ & $[+.12,+1.21]$ (.076) / $[+.13,+1.18]$ (.075) & $.004/\mathbf{.030}$; $.005/\mathbf{.030}$ \\
+Sp-ru ($S=5$): Tok$-$Ent & Wr40/Dr50/ Perm & $+7.1 / +12.8 / +23.7$ & $5/5$ in all 3 & all $<.001$ & spanning $[+6.16,+25.5]$ ($<.001$) & all $p_{t,\text{h}}\le .0013$ \\
 \midrule
-Sp-MAS.\,de ($S=5, m=11$): Tr-CHRG-Tok $-$ NoConst & Clean Text & $+1.29$ & $+1.68,+2.00,+1.17,+1.15,+0.43$ (5/5) & $<0.001$ & $[+0.54,+2.08]$ ($0.006$) & $[+0.55,+2.03]$ ($0.009 / \mathbf{0.044}$) \\
-Sp-MAS.\,de ($S=5$): Tr-CHRG-Tok $-$ NoConst & Real ASR ($17.1\%$ WER) & $+0.90$ & $+0.81,+1.55,+0.73,+0.55,+0.87$ (5/5) & $<0.001$ & $[+0.35,+1.43]$ ($0.006$) & $[+0.43,+1.38]$ ($0.006 / \mathbf{0.043}$) \\
-Sp-MAS.\,de ($S=5$): Tr-BndAdd $-$ NoConst & Clean / Real ASR & $+1.59 / +1.01$ & $5/5$ / $5/5$ & all $<0.001$ & $[+0.88,+2.37]$ ($<.001$) / $[+0.46,+1.59]$ ($<.001$) & $.005/\mathbf{.038}$ / $.007/\mathbf{.044}$ \\
-Sp-MAS.\,de ($S=5$): Tr-CHRG-Tok $-$ Tr-BndAdd & Real ASR ($17.1\%$ WER) & $-0.11$ & $-0.70,+0.66,+0.41,-0.63,-0.30$ (2/5) & $0.658$ & $[-0.70,+0.58]$ ($0.872$) & $[-0.88,+0.65]$ ($0.706 / 0.706$) \\
-Sp-MAS.\,de ($S=5$): Tr-CHRG-Tok $-$ NoConst & ASR+Dr50 / ASR+Wr40 & $+0.53 / +0.56$ & $5/5$ in both & $<0.001 / 0.003$ & $[+0.01,+1.09]$ (.144) / $[+0.07,+1.05]$ (.128) & $.031/.068$ / $.015/.058$ \\
-Sp-MAS.\,de ($S=5$): Tr-CHRG-Tok $-$ Tr-EntGate & Wr40 / Dr50 / Perm & $+6.80 / +12.48 / +22.86$ & $5/5$ in all 3 & all $<0.001$ & all $[+5.94,+24.5]$ ($<0.001$) & all $p_{t,\text{holm}}\le 0.0005$ \\
+Sp-de ($S=5,m=11$): Tok$-$NoC & Clean Text & $+1.29$ & $+1.68$, $+2.00$, $+1.17$, $+1.15$, $+.43$ (5/5) & $<.001$ & $[+0.54,+2.08]$ (.006) & $[+0.55,+2.03]$ (.009/\textbf{.044}) \\
+Sp-de ($S=5$): Tok$-$NoC & Real ASR ($17.1\%$) & $+0.90$ & $+.81$, $+1.55$, $+.73$, $+.55$, $+.87$ (5/5) & $<.001$ & $[+0.35,+1.43]$ (.006) & $[+0.43,+1.38]$ (.006/\textbf{.043}) \\
+Sp-de ($S=5$): Bnd$-$NoC & Clean / ASR & $+1.59/+1.01$ & $5/5$ / $5/5$ & all $<.001$ & $[+.88,+2.37]$ ($<.001$) / $[+.46,+1.59]$ ($<.001$) & $.005/\mathbf{.038}$; $.007/\mathbf{.044}$ \\
+Sp-de ($S=5$): Tok$-$Bnd & Real ASR ($17.1\%$) & $-0.11$ & $-.70$, $+.66$, $+.41$, $-.63$, $-.30$ (2/5) & $.658$ & $[-0.70,+0.58]$ (.872) & $[-0.88,+0.65]$ (.706/.706) \\
+Sp-de ($S=5$): Tok$-$NoC & ASR+Dr50 / Wr40 & $+.53/+.56$ & $5/5$ in both & $<.001/.003$ & $[+.01,+1.09]$ (.144) / $[+.07,+1.05]$ (.128) & $.031/.068$; $.015/.058$ \\
+Sp-de ($S=5$): Tok$-$Ent & Wr40/Dr50/ Perm & $+6.8 / +12.5 / +22.9$ & $5/5$ in all 3 & all $<.001$ & spanning $[+5.94,+24.5]$ ($<.001$) & all $p_{t,\text{h}}\le .0005$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 
-\vspace{2pt}
-{\scriptsize Step-down Holm families include one omitted clean/ASR Tr-CHRG-Tok vs.\ Tr-EntGate contrast per 5-seed block ($m=10$: \texttt{eps30} $+0.37$\,pp, $p_t=.232, p_{t,\text{holm}}=.464$; $m=11$: ru ASR $-0.07$\,pp, $p_t=.763, p_{t,\text{holm}}=.763$; de ASR $+0.18$\,pp, $p_t=.023, p_{t,\text{holm}}=.068$). 5-seed MASSIVE en-US SDs (NoC/Bnd/Ent/Tok): Clean $\pm.82/.90/.82/1.02$; $\epsilon30\;\pm1.88/1.60/1.65/1.38$.}
-\end{table*}
+\vspace{3pt}
+\parbox{\textwidth}{\footnotesize Step-down Holm families include one omitted clean/ASR Tr-CHRG-Tok vs.\ Tr-EntGate contrast per 5-seed block ($m=10$: \texttt{eps30} $+0.37$\,pp, $p_t=.232, p_{t,\text{holm}}=.464$; $m=11$: ru ASR $-0.07$\,pp, $p_t=.763, p_{t,\text{holm}}=.763$; de ASR $+0.18$\,pp, $p_t=.023, p_{t,\text{holm}}=.068$). 5-seed MASSIVE en-US SDs (NoC/Bnd/Ent/Tok): Clean $\pm.82/.90/.82/1.02$; $\epsilon30\;\pm1.88/1.60/1.65/1.38$.}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
-\caption{Complete Statistical Audit of Targeted Three-Seed Controls: BIO-CRF ($m=9$), Full Native-\texttt{id} Dual-WER ASR ($m=6$ per Block Including \texttt{Bnd$-$NoConst}), All Omitted $\epsilon=30\%$ LLM Rows ($m=3$), and Zero-Shot CHRG-Transfer Summary.}
+\caption{Complete Statistical Audit of Targeted Three-Seed Controls: BIO-CRF ($m=9$), Full Native-\texttt{id} Dual-WER ASR ($m=6$ per Block Including \texttt{Bnd$-$NoConst}), All 6 Omitted $\epsilon=30\%$ LLM Rows ($m=3$), and Zero-Shot CHRG-Transfer Summary.}
 \label{tab:s_p57}
 \scriptsize
-\renewcommand{\arraystretch}{0.82}
-\setlength{\tabcolsep}{2.8pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccc}
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.9cm}c>{\raggedright\arraybackslash}p{3.1cm}c>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule
-\textbf{Control Suite} & \textbf{Comparison \& Regime} & \textbf{Diff (pp)} & \textbf{Fixed Boot 95\% CI ($p_{\text{fix,holm}}$)} & \textbf{Pos Seeds} & \textbf{Paired $t$ ($df{=}2$) 95\% CI ($p_t / p_{t,\text{holm}}$)} \\
+\textbf{Control Suite} & \textbf{Comparison \& Regime} & \textbf{Diff (pp)} & \textbf{Fixed Boot 95\% CI ($p_{\text{fix,h}}$)} & \textbf{Pos} & \textbf{Paired $t$ ($df{=}2$) ($p_t / p_{t,\text{h}}$)} \\
 \midrule
-\multirow{7}{*}{MASSIVE en BIO-CRF ($m=9$)}
+\multirow{7}{*}{\parbox{2.2cm}{MASSIVE en BIO-CRF ($m=9$)}}
   & Tr-CHRG-Tok-CRF $-$ NoConst-CRF (Clean) & $+0.32$ & $[-0.08,+0.73]$ ($0.344$) & $3/3$ & $[+0.03,+0.62]$ ($0.042 / 0.249$) \\
   & Tr-CHRG-Tok-CRF $-$ NoConst-CRF ($\epsilon=30\%$) & $+0.23$ & $[-0.27,+0.72]$ ($0.730$) & $2/3$ & $[-2.22,+2.69]$ ($0.722 / 1.000$) \\
-  & Tr-BndAdd-CRF $-$ NoConst-CRF (Clean / $\epsilon30$) & $+0.33 / +0.69$ & $[-0.05,+0.69]$ (.344) / $[+0.20,+1.21]$ (.024) & $2/3$ / $2/3$ & $.278/1.0$ / $.478/1.0$ \\
-  & Tr-CHRG-Tok-CRF $-$ Tr-BndAdd-CRF (Clean / $\epsilon30$) & $-0.01 / -0.46$ & $[-0.39,+0.38]$ (.988) / $[-0.97,+0.03]$ (.340) & $2/3$ / $1/3$ & $.976/1.0$ / $.335/1.0$ \\
-  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Drop50}) & $+10.39$ & $[+9.69,+11.12]$ ($<0.001$) & $3/3$ & $[+8.44,+12.35]$ ($0.0019 / \mathbf{0.017}$) \\
-  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Wrong40}) & $+6.13$ & $[+5.57,+6.70]$ ($<0.001$) & $3/3$ & $[+5.00,+7.27]$ ($0.0019 / \mathbf{0.017}$) \\
-  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Perm}) & $+21.69$ & $[+20.29,+23.09]$ ($<0.001$) & $3/3$ & $[+16.51,+26.86]$ ($0.0031 / \mathbf{0.021}$) \\
+  & Tr-BndAdd-CRF $-$ NoConst-CRF (Clean / $\epsilon30$) & $+.33/+.69$ & $[-.05,+.69]$ (.344) / $[+.20,+1.21]$ (.024) & $2/3, 2/3$ & $.278/1.0$ / $.478/1.0$ \\
+  & Tr-CHRG-Tok-CRF $-$ Tr-BndAdd-CRF (Clean / $\epsilon30$) & $-.01/-.46$ & $[-.39,+.38]$ (.988) / $[-.97,+.03]$ (.340) & $2/3, 1/3$ & $.976/1.0$ / $.335/1.0$ \\
+  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Drop50}) & $+10.39$ & $[+9.69,+11.12]$ ($<.001$) & $3/3$ & $[+8.44,+12.35]$ (.0019 / \textbf{.017}) \\
+  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Wrong40}) & $+6.13$ & $[+5.57,+6.70]$ ($<.001$) & $3/3$ & $[+5.00,+7.27]$ (.0019 / \textbf{.017}) \\
+  & Tr-CHRG-Tok-CRF $-$ Tr-EntGate-CRF (\texttt{Perm}) & $+21.69$ & $[+20.29,+23.09]$ ($<.001$) & $3/3$ & $[+16.51,+26.86]$ (.0031 / \textbf{.021}) \\
 \midrule
-\multirow{6}{*}{Native-\texttt{id} ru-RU ($m=6$)}
-  & Whisper-s ($16.30\%$): NoC $49.92$ / Bnd $50.96$ / Ent $51.33$ / Tok $51.20$ & Tok$-$NoC $+1.27$ & $[+0.76,+1.76]$ ($<.001$) & $3/3$ & $.019/\mathbf{.037}$ (Tok$-$Bnd $+0.23$, $.008/\mathbf{.024}$) \\
+\multirow{6}{*}{\parbox{2.2cm}{Native-\texttt{id} ru-RU ($m=6$)}}
+  & Whisper-s ($16.30\%$): NoC 49.92 / Bnd 50.96 / Ent 51.33 / Tok 51.20 & $+1.27$ & $[+0.76,+1.76]$ ($<.001$) & $3/3$ & $.019/\mathbf{.037}$ (Tok$-$Bnd $+.23$, $.008/\mathbf{.024}$) \\
   & Whisper-s ($16.30\%$): Tr-BndAdd $-$ NoConst & $+1.04$ & $[+0.61,+1.43]$ ($<.001$) & $3/3$ & $[+0.34,+1.74]$ ($0.024 / \mathbf{0.037}$) \\
-  & Whisper-s: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+12.46/+6.31/+22.92$ & all $<0.001$ & $3/3$ all & $p_{t,\text{holm}}=\mathbf{.007/.011/.003}$ \\
-  & Whisper-lv3 ($9.71\%$): Tok $-$ NoConst / Tok $-$ Bnd & $+1.41 / +0.18$ & $[+0.87,+1.95]$ ($<.001$) / $[-0.26,+0.64]$ (.408) & $3/3$ / $3/3$ & $.011/\mathbf{.022}$ / $.160/.160$ \\
+  & Whisper-s: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+12.5/+6.3/+22.9$ & all $<.001$ & $3/3$ & $p_{t,\text{h}}=\mathbf{.007/.011/.003}$ \\
+  & Whisper-lv3 ($9.71\%$): Tok $-$ NoConst / Tok $-$ Bnd & $+1.41/+.18$ & $[+.87,+1.95]$ ($<.001$) / $[-.26,+.64]$ (.408) & $3/3, 3/3$ & $.011/\mathbf{.022}$ / $.160/.160$ \\
   & Whisper-lv3 ($9.71\%$): Tr-BndAdd $-$ NoConst & $+1.23$ & $[+0.80,+1.66]$ ($<.001$) & $3/3$ & $[+0.84,+1.62]$ ($0.005 / \mathbf{0.016}$) \\
-  & Whisper-lv3: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+14.35/+7.40/+26.67$ & all $<0.001$ & $3/3$ all & $p_{t,\text{holm}}=\mathbf{.009/.010/.005}$ \\
+  & Whisper-lv3: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+14.4/+7.4/+26.7$ & all $<.001$ & $3/3$ & $p_{t,\text{h}}=\mathbf{.009/.010/.005}$ \\
 \midrule
-\multirow{6}{*}{Native-\texttt{id} de-DE ($m=6$)}
-  & Whisper-s ($15.68\%$): NoC $52.74$ / Bnd $53.48$ / Ent $53.51$ / Tok $53.82$ & Tok$-$NoC $+1.07$ & $[+0.61,+1.56]$ ($<.001$) & $3/3$ & $.0005/\mathbf{.002}$ (Tok$-$Bnd $+0.34$, $.391/.391$) \\
+\multirow{6}{*}{\parbox{2.2cm}{Native-\texttt{id} de-DE ($m=6$)}}
+  & Whisper-s ($15.68\%$): NoC 52.74 / Bnd 53.48 / Ent 53.51 / Tok 53.82 & $+1.07$ & $[+0.61,+1.56]$ ($<.001$) & $3/3$ & $.0005/\mathbf{.002}$ (Tok$-$Bnd $+.34$, $.391/.391$) \\
   & Whisper-s ($15.68\%$): Tr-BndAdd $-$ NoConst & $+0.73$ & $[+0.32,+1.16]$ ($<.001$) & $3/3$ & $[-0.60,+2.07]$ ($0.141 / 0.282$) \\
-  & Whisper-s: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+12.58/+6.48/+22.18$ & all $<0.001$ & $3/3$ all & $p_{t,\text{holm}}=\mathbf{.001/.002/.002}$ \\
-  & Whisper-lv3 ($11.12\%$): Tok $-$ NoConst / Tok $-$ Bnd & $+1.14 / +0.23$ & $[+0.64,+1.63]$ ($<.001$) / $[-0.19,+0.67]$ (.277) & $3/3$ / $2/3$ & $.064/.191$ / $.534/.534$ \\
+  & Whisper-s: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+12.6/+6.5/+22.2$ & all $<.001$ & $3/3$ & $p_{t,\text{h}}=\mathbf{.001/.002/.002}$ \\
+  & Whisper-lv3 ($11.12\%$): Tok $-$ NoConst / Tok $-$ Bnd & $+1.14/+.23$ & $[+.64,+1.63]$ ($<.001$) / $[-.19,+.67]$ (.277) & $3/3, 2/3$ & $.064/.191$ / $.534/.534$ \\
   & Whisper-lv3 ($11.12\%$): Tr-BndAdd $-$ NoConst & $+0.91$ & $[+0.46,+1.38]$ ($<.001$) & $2/3$ & $[-1.20,+3.02]$ ($0.206 / 0.411$) \\
-  & Whisper-lv3: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+13.47/+6.90/+24.20$ & all $<0.001$ & $3/3$ all & $p_{t,\text{holm}}=\mathbf{.001/.001/.001}$ \\
+  & Whisper-lv3: Tok $-$ Ent (\texttt{Dr50/Wr40/Perm}) & $+13.5/+6.9/+24.2$ & all $<.001$ & $3/3$ & $p_{t,\text{h}}=\mathbf{.001/.001/.001}$ \\
 \midrule
-\multirow{7}{*}{LLM $\epsilon=30\%$ \& Transfer ($m=3$)}
-  & Qwen7B-NF4 GoE ($\epsilon=30\%$): Hyb ($44.19$) $-$ TempE ($44.33$) & $-0.15$ & $[-0.74,+0.46]$ ($0.722$) & \multicolumn{2}{c}{Flip-AUROC: Ent $0.491$ vs.\ Hyb $0.754$; CoCoA $44.02$} \\
-  & Qwen7B-NF4 WOS ($\epsilon=30\%$): Hyb ($68.05$) $-$ TempE ($68.52$) & $-0.47$ & $[-0.77,-0.16]$ ($\mathbf{0.002}$) & \multicolumn{2}{c}{Flip-AUROC: Ent $0.451$ vs.\ Hyb $0.883$; CoCoA $68.59$} \\
-  & Qwen7B-BF16 GoE ($\epsilon=30\%$): Hyb ($43.77$) $-$ TempE ($44.19$) & $-0.42$ & $[-1.06,+0.19]$ ($0.372$) & \multicolumn{2}{c}{Ent $28.71$; CoCoA $43.76$; Trans$-$EntG $+14.27$ ($<.001$)} \\
-  & Qwen7B-BF16 WOS ($\epsilon=30\%$): Hyb ($68.15$) $-$ TempE ($68.33$) & $-0.18$ & $[-0.46,+0.10]$ ($0.428$) & \multicolumn{2}{c}{Ent $57.17$; CoCoA $68.63$; Trans$-$EntG $+9.84$ ($<.001$)} \\
-  & Qwen3B GoE ($\epsilon=30\%$): Hyb ($42.41$) $-$ TempE ($44.12$) & $-1.71$ & $[-2.56,-0.96]$ ($\mathbf{0.003}$) & \multicolumn{2}{c}{Ent $23.30$; CoCoA $42.42$; Trans$-$EntG $+18.21$ ($<.001$)} \\
-  & Qwen3B WOS ($\epsilon=30\%$): Hyb ($68.48$) $-$ TempE ($68.71$) & $-0.23$ & $[-0.53,+0.03]$ ($0.192$) & \multicolumn{2}{c}{Ent $55.95$; CoCoA $68.60$; Trans$-$EntG $+11.67$ ($<.001$)} \\
-  & Zero-Shot CHRG-Transfer $-$ EntGate (Qwen 3B/7B/14B \texttt{Wr40}) & $+19.30$ to $+41.46$ & all $p_{\text{holm}}<0.001$ & \multicolumn{2}{c}{DeB-L \texttt{Wr40}: $+20.56$ GoE, $+27.92$ WOS ($p_{\text{holm}}<0.001$)} \\
+\multirow{7}{*}{\parbox{2.2cm}{LLM $\epsilon=30\%$ \& Transfer ($m=3$)}}
+  & Qwen7B-NF4 GoE ($\epsilon=30\%$): Hyb ($44.19$) $-$ TempE ($44.33$) & $-0.15$ & $[-0.74,+0.46]$ ($0.722$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{FlipAUC: Ent $.491$ vs.\ Hyb $.754$; CoCoA $44.02$} \\
+  & Qwen7B-NF4 WOS ($\epsilon=30\%$): Hyb ($68.05$) $-$ TempE ($68.52$) & $-0.47$ & $[-0.77,-0.16]$ ($\mathbf{0.002}$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{FlipAUC: Ent $.451$ vs.\ Hyb $.883$; CoCoA $68.59$} \\
+  & Qwen7B-BF16 GoE ($\epsilon=30\%$): Hyb ($43.77$) $-$ TempE ($44.19$) & $-0.42$ & $[-1.06,+0.19]$ ($0.372$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{Ent $28.71$; CoCoA $43.76$; Trans$-$EntG $+14.27$ ($<.001$)} \\
+  & Qwen7B-BF16 WOS ($\epsilon=30\%$): Hyb ($68.15$) $-$ TempE ($68.33$) & $-0.18$ & $[-0.46,+0.10]$ ($0.428$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{Ent $57.17$; CoCoA $68.63$; Trans$-$EntG $+9.84$ ($<.001$)} \\
+  & Qwen3B GoE ($\epsilon=30\%$): Hyb ($42.41$) $-$ TempE ($44.12$) & $-1.71$ & $[-2.56,-0.96]$ ($\mathbf{0.003}$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{Ent $23.30$; CoCoA $42.42$; Trans$-$EntG $+18.21$ ($<.001$)} \\
+  & Qwen3B WOS ($\epsilon=30\%$): Hyb ($68.48$) $-$ TempE ($68.71$) & $-0.23$ & $[-0.53,+0.03]$ ($0.192$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{Ent $55.95$; CoCoA $68.60$; Trans$-$EntG $+11.67$ ($<.001$)} \\
+  & Zero-Shot CHRG-Transfer $-$ EntGate (Qwen 3B/7B/14B \texttt{Wr40}) & $+19.3$ to $+41.5$ & all $p_{\text{holm}}<.001$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{4.3cm}}{DeB-L \texttt{Wr40}: $+20.56$ GoE, $+27.92$ WOS ($<.001$)} \\
 \bottomrule
-\end{tabular}%
-}
-\end{table*}
+\end{tabular}
+\end{table}
 
 \end{document}
