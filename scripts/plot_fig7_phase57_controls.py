@@ -107,12 +107,12 @@ def load_data():
 def render(llm, crf, speech, grayscale: bool = False):
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
-        "font.size": 8.0,
-        "axes.titlesize": 8.7,
-        "axes.labelsize": 7.9,
-        "xtick.labelsize": 7.3,
-        "ytick.labelsize": 7.3,
-        "legend.fontsize": 6.8,
+        "font.size": 8.2,
+        "axes.titlesize": 8.8,
+        "axes.labelsize": 8.0,
+        "xtick.labelsize": 7.5,
+        "ytick.labelsize": 7.5,
+        "legend.fontsize": 7.0,
         "axes.spines.top": False,
         "axes.spines.right": False,
     })
@@ -148,9 +148,9 @@ def render(llm, crf, speech, grayscale: bool = False):
             "gain_txt": "#111111",
         }
 
-    fig = plt.figure(figsize=(11.8, 3.95), dpi=300)
-    outer = gridspec.GridSpec(1, 3, width_ratios=[1.02, 1.34, 1.20], wspace=0.25,
-                              left=0.050, right=0.988, top=0.87, bottom=0.21)
+    fig = plt.figure(figsize=(8.9, 3.25), dpi=300)
+    outer = gridspec.GridSpec(1, 3, width_ratios=[1.02, 1.34, 1.22], wspace=0.28,
+                              left=0.062, right=0.988, top=0.86, bottom=0.22)
 
     # =========================================================================
     # PANEL (A): Matched-Precision LLM Scaling Paradox (2 stacked sub-axes)
@@ -182,7 +182,7 @@ def render(llm, crf, speech, grayscale: bool = False):
     ax_a1.text(0, llm["goe_hc80"][0] - 4.8, f"{llm['goe_hc80'][0]:.1f}", ha="center", va="top", fontsize=6.5, color=PAL["goe_hc"])
     ax_a1.text(1, llm["goe_hc80"][1] + 4.0, f"{llm['goe_hc80'][1]:.1f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold", color=PAL["goe_hc"])
     ax_a1.text(2, llm["goe_hc80"][2] - 5.2, f"{llm['goe_hc80'][2]:.1f}", ha="center", va="top", fontsize=6.5, color=PAL["goe_hc"])
-    ax_a1.text(1.48, 108.5, "Matched NF4 (+22.5/+10.5 pp)", ha="center", va="top", fontsize=6.0, style="italic", color=PAL["wos_hc"])
+    ax_a1.text(1.48, 108.5, "Matched NF4 (WOS +10.5 / GoE +22.5)", ha="center", va="top", fontsize=6.0, style="italic", color=PAL["wos_hc"])
     ax_a1.legend(loc="lower left", frameon=False, ncol=2, columnspacing=0.7, handlelength=1.4, bbox_to_anchor=(-0.03, -0.08))
 
     # Bottom sub-axis: WOS Wrong40 Macro-F1 (%)
@@ -261,8 +261,8 @@ def render(llm, crf, speech, grayscale: bool = False):
         zorder=6,
     )
 
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, -0.29), frameon=False,
-                ncol=2, columnspacing=1.0, handlelength=1.2, fontsize=6.7)
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, -0.33), frameon=False,
+                ncol=2, columnspacing=0.9, handlelength=1.1, fontsize=6.8)
 
     # =========================================================================
     # PANEL (C): Dual-WER Brittleness-Amplification Slope Chart (ru-RU & de-DE)
@@ -322,8 +322,8 @@ def render(llm, crf, speech, grayscale: bool = False):
     pos_c1 = ax_c1.get_position()
     pos_c2 = ax_c2.get_position()
     cx_mid = 0.5 * (pos_c1.x0 + pos_c2.x1)
-    fig.text(cx_mid, 0.945, "(C) Dual-WER Brittleness Amplification (Native-id)",
-             ha="center", va="center", fontsize=8.7, fontweight="bold")
+    fig.text(cx_mid, 0.945, "(C) Dual-WER Brittleness (Native-id)",
+             ha="center", va="center", fontsize=8.5, fontweight="bold")
     handles, labels = ax_c1.get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(cx_mid, 0.006),
                ncol=2, frameon=False, fontsize=6.6, columnspacing=0.9, handlelength=1.4)

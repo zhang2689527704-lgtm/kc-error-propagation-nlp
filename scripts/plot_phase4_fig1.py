@@ -28,10 +28,10 @@ DATASETS = [
 ]
 
 METHODS = [
-    ("LogBarrier_Fix", "Log-Barrier (Fixed)"),
-    ("EntGate", "EntGate (Entropy-Preserving)"),
-    ("CHRG_Compat", "CHRG-Compat / TokCompat (0-Param)"),
-    ("CHRG_Calib", "CHRG-Calib (4-View)"),
+    ("LogBarrier_Fix", "Log-Barrier\n(Fixed)"),
+    ("EntGate", "EntGate\n(Ent.-Pres.)"),
+    ("CHRG_Compat", "CHRG-Compat /\nTokCompat (0-Param)"),
+    ("CHRG_Calib", "CHRG-Calib\n(4-View)"),
 ]
 
 
@@ -48,28 +48,28 @@ def make_gray_diverging_cmap():
 def render_figure(df: pd.DataFrame, grayscale: bool = False):
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
-        "font.size": 9.5,
-        "axes.titlesize": 10.5,
-        "axes.labelsize": 9.5,
-        "xtick.labelsize": 8.5,
-        "ytick.labelsize": 8.5,
+        "font.size": 8.5,
+        "axes.titlesize": 8.8,
+        "axes.labelsize": 8.2,
+        "xtick.labelsize": 7.6,
+        "ytick.labelsize": 7.6,
     })
 
     eps_vals = sorted(df["eps_pct"].unique())
     err_vals = sorted(df["aux_err_pct"].unique())
     X, Y = np.meshgrid(err_vals, eps_vals)
 
-    fig = plt.figure(figsize=(13.6, 7.6), dpi=300)
+    fig = plt.figure(figsize=(8.8, 5.25), dpi=300)
     gs = fig.add_gridspec(
         nrows=4,
         ncols=5,
-        width_ratios=[1, 1, 1, 1, 0.055],
-        wspace=0.14,
+        width_ratios=[1, 1, 1, 1, 0.06],
+        wspace=0.16,
         hspace=0.22,
-        left=0.095,
-        right=0.925,
-        top=0.89,
-        bottom=0.085,
+        left=0.125,
+        right=0.905,
+        top=0.865,
+        bottom=0.095,
     )
 
     cmap = plt.get_cmap("RdBu") if not grayscale else make_gray_diverging_cmap()
@@ -127,9 +127,10 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
                 ax.text(
                     tx, ty, label,
                     ha=ha, va="center",
-                    fontsize=8.6, fontweight="bold",
+                    fontsize=7.6, fontweight="bold",
                     color=txt_color,
-                    path_effects=[patheffects.withStroke(linewidth=1.7, foreground=halo_color, alpha=0.8)],
+                    bbox=dict(boxstyle="round,pad=0.12", facecolor=halo_color, edgecolor="none", alpha=0.72),
+                    zorder=6,
                 )
 
             ax.set_xlim(0, 100)
@@ -142,7 +143,7 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
             if r < 3:
                 ax.set_xticklabels([])
             else:
-                ax.set_xlabel("Aux Error Rate (%) [Entropy-Preserving]")
+                ax.set_xlabel("Aux Error Rate (%)")
 
             if c == 0:
                 ax.set_ylabel(f"{ds_label}\nNoise ε (%)", fontweight="bold")
@@ -154,8 +155,8 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
 
         cax = fig.add_subplot(gs[r, 4])
         cb = fig.colorbar(last_cf, cax=cax, ticks=cticks)
-        cb.ax.tick_params(labelsize=8.0)
-        cb.set_label("ΔF1 (pp)", fontsize=8.5, labelpad=3)
+        cb.ax.tick_params(labelsize=7.4)
+        cb.set_label("ΔF1 (pp)", fontsize=7.8, labelpad=2)
         # Format colorbar tick labels cleanly with +/- sign
         fmt_labels = []
         for t in cticks:
@@ -170,9 +171,9 @@ def render_figure(df: pd.DataFrame, grayscale: bool = False):
     legend_hint = "Light = Help, Dark = Hurt, Dashed = ΔF1=0" if grayscale else "Blue = Help, Red = Hurt, Dashed = ΔF1=0"
     fig.suptitle(
         f"Entropy-Preserving 2D Phase Boundaries (ΔF1 vs. NoConst, 3-Seed Mean; {legend_hint})",
-        fontsize=11.3,
+        fontsize=9.6,
         fontweight="bold",
-        y=0.96,
+        y=0.968,
     )
 
     stem = "fig1_2d_phase_boundary_entpres_gray" if grayscale else "fig1_2d_phase_boundary_entpres"

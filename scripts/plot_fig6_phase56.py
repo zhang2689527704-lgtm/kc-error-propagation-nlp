@@ -39,14 +39,14 @@ def main():
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
         "font.size": 8.0,
-        "axes.titlesize": 8.7,
-        "axes.labelsize": 8.1,
+        "axes.titlesize": 8.6,
+        "axes.labelsize": 8.0,
         "xtick.labelsize": 7.0,
-        "ytick.labelsize": 7.5,
-        "legend.fontsize": 7.0,
+        "ytick.labelsize": 7.4,
+        "legend.fontsize": 6.8,
     })
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.8, 3.7), dpi=300, gridspec_kw={"width_ratios": [1.26, 0.90, 1.24]})
+    fig, axes = plt.subplots(1, 3, figsize=(9.2, 2.95), dpi=300, gridspec_kw={"width_ratios": [1.26, 0.90, 1.24]})
 
     # ------------------------------------------------------------------
     # Panel A: External Priors under K=10 Wrong40 (Uncapped T + CoCoA)
@@ -63,8 +63,8 @@ def main():
     a_methods = [
         ("NoConst", "NoConst", "#ffffff", ""),
         ("EntGate", "EntGate", "#dc2626", "//"),
-        ("Temp_Ent", "Temp-Ent (uncap.)", "#f59e0b", ".."),
-        ("CoCoA_Renyi", "CoCoA-Rényi", "#94a3b8", "xx"),
+        ("Temp_Ent", "Temp-Ent", "#f59e0b", ".."),
+        ("CoCoA_Renyi", "CoCoA-RényiEnt", "#94a3b8", "xx"),
         ("CHRG_Hybrid", "CHRG-Hybrid", "#1e3a8a", ""),
     ]
     x = np.arange(len(a_items))
@@ -79,9 +79,9 @@ def main():
     ax.set_xticklabels([k for k, _ in a_items])
     ax.set_ylabel("Macro-F1 (%) [K=10 Wrong40]")
     ax.set_ylim(0, 88)
-    ax.set_title("A. External Priors (Uncapped T, +CoCoA)", fontweight="bold")
+    ax.set_title("A. External Priors (Wrong40, K=10)", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False, columnspacing=0.8)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, columnspacing=0.6)
 
     # ------------------------------------------------------------------
     # Panel B: Matched Deep-Tree WOS-46985 End-to-End (3-Seed)
@@ -89,7 +89,7 @@ def main():
     ax = axes[1]
     wos_e2e = p5["wos_traintime_k10"]
     wos_al = p55["task55a_wos_aligned"]["summary"]
-    b_labels = ["Clean\n(ε=0%)", "Noisy\n(s2055)", "Drop50\n(K=10)", "Perm\n(K=10)"]
+    b_labels = ["Clean\n(ε=0%)", "Noisy\n(ε=30%)", "Drop50\n(K=10)", "Perm\n(K=10)"]
     b_data = {
         "NoConst": [wos_al["NoConst_Aligned_2055"]["clean"], wos_al["NoConst_Aligned_2055"]["eps30"], wos_al["NoConst_Aligned_2055"]["clean"], wos_al["NoConst_Aligned_2055"]["clean"]],
         "Train_BoundedAdd": [wos_e2e["Train_BoundedAdd"]["clean"], wos_e2e["Train_BoundedAdd"]["eps30"], wos_e2e["Train_BoundedAdd"]["drop50_k10"], wos_e2e["Train_BoundedAdd"]["perm_k10"]],
@@ -112,11 +112,11 @@ def main():
                label=ml, color=col, hatch=ht, edgecolor="#111111", linewidth=0.5)
     ax.set_xticks(x)
     ax.set_xticklabels(b_labels)
-    ax.set_ylabel("WOS Macro-F1 (%) [3-Seed E2E]")
+    ax.set_ylabel("WOS Macro-F1 (%)")
     ax.set_ylim(0, 88)
     ax.set_title("B. Matched Deep-Tree WOS-46985 E2E", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, columnspacing=0.6)
 
     # ------------------------------------------------------------------
     # Panel C: 5-Seed Bilingual Whisper-small ASR (ru-RU & de-DE)
@@ -158,11 +158,11 @@ def main():
     ax.text(4.0, 61.5, "de-DE (17.1% WER)", ha="center", va="top", fontsize=7.0, fontweight="bold", color="#334155")
     ax.set_xticks(x)
     ax.set_xticklabels([k for k, _, _, _ in c_items])
-    ax.set_ylabel("Spoken Entity-Value F1 (%)")
+    ax.set_ylabel("Spoken Slot-Val F1 (%)")
     ax.set_ylim(0, 64)
-    ax.set_title("C. 5-Seed Bilingual Whisper ASR (ru & de)", fontweight="bold")
+    ax.set_title("C. 5-Seed Whisper-small ASR (ru & de)", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False, columnspacing=0.7)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, columnspacing=0.6)
 
     fig.tight_layout(w_pad=1.5)
     png_path = OUT_DIR / "fig6_phase56_ieee.png"

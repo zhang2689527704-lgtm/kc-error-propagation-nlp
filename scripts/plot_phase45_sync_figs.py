@@ -16,6 +16,7 @@ P3_DIR = ROOT / "results" / "phase3"
 P4_DIR = ROOT / "results" / "phase4"
 OUT_DIR = P4_DIR / "figures"
 MS_DIR = ROOT / "manuscript" / "figures"
+IEEE_DIR = ROOT / "manuscript_ieee" / "figures"
 
 d45 = json.loads((P4_DIR / "phase45_final_sync.json").read_text(encoding="utf-8"))
 fb = pd.read_csv(P4_DIR / "phase4_fair_baselines_table.csv")
@@ -25,20 +26,22 @@ rp = pd.read_csv(P3_DIR / "phase3_reliability_paradox.csv")
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 9.0,
-    "axes.titlesize": 9.8,
-    "axes.labelsize": 9.0,
-    "xtick.labelsize": 8.0,
-    "ytick.labelsize": 8.0,
-    "legend.fontsize": 7.4,
+    "font.size": 8.4,
+    "axes.titlesize": 9.0,
+    "axes.labelsize": 8.4,
+    "xtick.labelsize": 7.6,
+    "ytick.labelsize": 7.6,
+    "legend.fontsize": 7.2,
 })
 
 
-def save_both(fig, stem: str, ms_name: str | None = None):
+def save_both(fig, stem: str, ms_name: str | None = None, ieee_name: str | None = None):
     fig.savefig(OUT_DIR / f"{stem}.png", dpi=300, bbox_inches="tight")
     fig.savefig(OUT_DIR / f"{stem}.pdf", bbox_inches="tight")
-    if ms_name is not None:
+    if ms_name is not None and MS_DIR.exists():
         shutil.copy2(OUT_DIR / f"{stem}.pdf", MS_DIR / ms_name)
+    if ieee_name is not None and IEEE_DIR.exists():
+        shutil.copy2(OUT_DIR / f"{stem}.pdf", IEEE_DIR / ieee_name)
     plt.close(fig)
 
 
@@ -46,20 +49,20 @@ def save_both(fig, stem: str, ms_name: str | None = None):
 # Figure 3 (manuscript): Fair Baselines, Qwen Transfer vs Refit, Alt Bases (+ SD error bars!)
 # ============================================================================
 def plot_fig3_fair_baselines():
-    fig, axes = plt.subplots(1, 3, figsize=(13.6, 3.8), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(9.0, 2.95), dpi=300)
 
     # Panel A: Fair Calibrated & LOSO Baselines with 3-seed SD error bars
     ax = axes[0]
     groups = [
-        ("WOS\nErr50(EP)", "wos_46985", "eps00_err50_ep"),
-        ("WOS\nWrong40", "wos_46985", "eps00_wrong40"),
-        ("GoE\nErr50(EP)", "goemotions", "eps00_err50_ep"),
-        ("GoE\nWrong40", "goemotions", "eps00_wrong40"),
+        ("WOS\nErr50", "wos_46985", "eps00_err50_ep"),
+        ("WOS\nWr40", "wos_46985", "eps00_wrong40"),
+        ("GoE\nErr50", "goemotions", "eps00_err50_ep"),
+        ("GoE\nWr40", "goemotions", "eps00_wrong40"),
     ]
     methods = [
         ("EntGate", "EntGate", "#dc2626"),
         ("TempScaled_EntGate", "Temp-Ent", "#f97316"),
-        ("Calib_EntGate", "Calib-Ent", "#eab308"),
+        ("Calib_EntGate", "CalEnt", "#eab308"),
         ("Matched_ConstGate", "ConstGate", "#94a3b8"),
         ("CHRG_Compat", "CHRG-Compat", "#0ea5e9"),
         ("CHRG_Calib_LOSO", "CHRG-LOSO", "#2563eb"),
@@ -78,20 +81,20 @@ def plot_fig3_fair_baselines():
                label=mlbl, color=col, edgecolor="#111111", linewidth=0.45)
     ax.set_xticks(x)
     ax.set_xticklabels([g[0] for g in groups])
-    ax.set_ylabel("Macro-F1 (%) [3-Seed Mean ± SD]")
+    ax.set_ylabel("Macro-F1 (%) [Mean ± SD]")
     ax.set_ylim(0, 86)
     ax.set_title("A. Fair Calibrated & LOSO Baselines", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.22), frameon=False, fontsize=6.8, columnspacing=0.6)
 
     # Panel B: Zero-Shot Qwen2.5-3B Transfer vs Refit (exact K=10 Wrong40 + SD!)
     ax = axes[1]
     ext = d45["external_table11_k10"]
     q_groups = [
-        ("GoE Qwen\nClean", "goemotions_qwen", "eps00_real"),
-        ("GoE Qwen\nWrong40", "goemotions_qwen", "eps00_wrong40"),
-        ("WOS Qwen\nClean", "wos_qwen", "eps00_real"),
-        ("WOS Qwen\nWrong40", "wos_qwen", "eps00_wrong40"),
+        ("GoE\nClean", "goemotions_qwen", "eps00_real"),
+        ("GoE\nWr40", "goemotions_qwen", "eps00_wrong40"),
+        ("WOS\nClean", "wos_qwen", "eps00_real"),
+        ("WOS\nWr40", "wos_qwen", "eps00_wrong40"),
     ]
     q_methods = [
         ("NoConst", "NoConst", "#cbd5e1"),
@@ -99,7 +102,7 @@ def plot_fig3_fair_baselines():
         ("TempScaled_EntGate", "Temp-Ent", "#f97316"),
         ("CHRG_Compat", "CHRG-Compat", "#0ea5e9"),
         ("CHRG_Calib_Transfer", "CHRG-Transfer", "#2563eb"),
-        ("CHRG_Calib_Refit", "CHRG-Refit", "#1e3a8a"),
+        ("CHRG_Calib_Refit", "CHRG-Calib (Refit)", "#1e3a8a"),
     ]
     x = np.arange(len(q_groups))
     w = 0.13
@@ -111,11 +114,11 @@ def plot_fig3_fair_baselines():
                label=mlbl, color=col, edgecolor="#111111", linewidth=0.45)
     ax.set_xticks(x)
     ax.set_xticklabels([g[0] for g in q_groups])
-    ax.set_ylabel("Macro-F1 (%) [Zero-Shot LLM]")
+    ax.set_ylabel("Macro-F1 (%) [0-Shot LLM]")
     ax.set_ylim(0, 86)
     ax.set_title("B. Zero-Shot Qwen2.5-3B: Transfer vs. Refit", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, fontsize=6.8, columnspacing=0.6)
 
     # Panel C: Alternative Constraint Bases on GoEmotions (+ SD error bars!)
     ax = axes[2]
@@ -147,10 +150,10 @@ def plot_fig3_fair_baselines():
     ax.set_ylim(0, 60)
     ax.set_title("C. Alternative Constraint Bases", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, fontsize=7.0, columnspacing=0.6)
 
-    fig.tight_layout()
-    save_both(fig, "fig7_rebuttal_fair_baselines", "fig7_rebuttal_fair_baselines.pdf")
+    fig.tight_layout(w_pad=1.6)
+    save_both(fig, "fig4_fair_baselines", "fig7_rebuttal_fair_baselines.pdf", "fig4_fair_baselines.pdf")
 
 
 # ============================================================================
@@ -174,65 +177,71 @@ def plot_fig4_paradox():
     ]
     hc80 = [float(sub.loc[k, "hc80"]) for k, _ in ds_order]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 3.6), gridspec_kw={"width_ratios": [1.85, 1.0]}, dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.8, 2.95), gridspec_kw={"width_ratios": [1.80, 1.0]}, dpi=300)
 
     x = np.arange(len(ds_order))
     w = 0.19
     bars_spec = [
         (aux_acc_auc, "EntGate → Aux Accuracy", "#93c5fd"),
-        (ent_flip, "EntGate → Helpful vs. Harmful Flip", "#dc2626"),
-        (cmp_flip, "CHRG-Compat → Helpful vs. Harmful Flip", "#16a34a"),
-        (cal_flip, "CHRG-Calib → Helpful vs. Harmful Flip", "#1d4ed8"),
+        (ent_flip, "EntGate → Override Flip", "#dc2626"),
+        (cmp_flip, "CHRG-Compat/TokCompat → Flip", "#16a34a"),
+        (cal_flip, "CHRG-Calib → Override Flip", "#1d4ed8"),
     ]
     for i, (vals, lbl, col) in enumerate(bars_spec):
         off = (i - 1.5) * w
         bars = ax1.bar(x + off, vals, w, label=lbl, color=col, edgecolor="#111111", linewidth=0.55)
         for b, v in zip(bars, vals):
-            y_pos = v + 0.015
-            # Avoid crowding dashed 0.50 line cleanly
-            if 0.47 <= v <= 0.50:
-                y_pos = 0.512
-            ax1.text(b.get_x() + b.get_width() / 2.0, y_pos, f"{v:.2f}",
-                     ha="center", va="bottom", fontsize=7.3, fontweight="bold")
+            y_pos = v + 0.018
+            x_nudge = 0.0
+            if i == 1:
+                x_nudge = -0.025
+                if 0.45 <= v <= 0.50:
+                    y_pos = 0.52
+            elif i == 2:
+                x_nudge = 0.025
+                if 0.45 <= v <= 0.50:
+                    y_pos = 0.52
+            ax1.text(b.get_x() + b.get_width() / 2.0 + x_nudge, y_pos, f"{v:.2f}",
+                     ha="center", va="bottom", fontsize=6.4, fontweight="bold")
 
     ax1.axhline(0.50, color="#334155", ls="--", lw=1.1, zorder=2)
-    ax1.text(1.50, 0.96, "Dashed line: Chance (0.50)", ha="center", va="top", fontsize=7.6, style="italic", color="#334155")
+    ax1.text(3.48, 1.05, "Dashed: Chance (0.50)", ha="right", va="top", fontsize=7.0, style="italic", color="#334155")
     ax1.set_xticks(x)
     ax1.set_xticklabels([lbl for _, lbl in ds_order])
     ax1.set_ylabel("AUROC")
-    ax1.set_ylim(0.30, 1.03)
+    ax1.set_ylim(0.0, 1.09)
     ax1.set_title("A. High-Confidence Flip-AUROC Paradox", fontweight="bold")
     ax1.grid(axis="y", ls=":", alpha=0.4)
-    ax1.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.20), frameon=False)
+    ax1.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False, fontsize=7.0)
 
     # Panel B
     x2 = np.arange(len(ds_order))
-    short_lbls = ["WOS-\n46985", "GoEmotions", "MASSIVE\nen-US", "MASSIVE\nru-RU"]
+    short_lbls = ["WOS-\n46985", "GoE", "MAS.\nen-US", "MAS.\nru-RU"]
     bars2 = ax2.bar(x2, hc80, width=0.52, color="#f97316", edgecolor="#111111", linewidth=0.6)
     for b, v in zip(bars2, hc80):
         ax2.text(b.get_x() + b.get_width() / 2.0, v + 1.2, f"{v:.1f}%",
-                 ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+                 ha="center", va="bottom", fontsize=7.6, fontweight="bold")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(short_lbls)
-    ax2.set_ylabel(r"Aux Errors with $\max\,p_{\mathrm{aux}} \geq 0.80$ (%)")
+    ax2.set_ylabel(r"Aux Errors $\max\,p_{\mathrm{aux}} \geq 0.80$ (%)")
     ax2.set_ylim(0, 56)
     ax2.set_title("B. Confident Aux Errors (ε = 0%)", fontweight="bold")
     ax2.grid(axis="y", ls=":", alpha=0.4)
 
-    fig.tight_layout()
-    save_both(fig, "fig3_flip_auroc_paradox", "fig3_flip_auroc_paradox.pdf")
+    fig.tight_layout(w_pad=1.6)
+    save_both(fig, "fig3_flip_auroc_paradox", "fig3_flip_auroc_paradox.pdf", "fig3_flip_auroc_paradox.pdf")
 
 
 # ============================================================================
 # Figure 5 (manuscript Appendix B): K=10 KB Degradation Asymmetry Curves
 # ============================================================================
 def plot_fig5_kb_asymmetry():
-    fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.15), dpi=300)
+    fig, axes = plt.subplots(1, 4, figsize=(8.8, 2.55), dpi=300)
     ds_list = [
-        ("wos_46985", "WOS-46985 (Near-Strict, 7→134)"),
-        ("goemotions", "GoEmotions (Noisy Tree, 7→28)"),
-        ("massive_en_bio", "MASSIVE en-US (BIO, 60↔55)"),
-        ("massive_ru_bio", "MASSIVE ru-RU (BIO, 60↔54)"),
+        ("wos_46985", "WOS-46985\n(Near-Strict, 7→134)"),
+        ("goemotions", "GoEmotions\n(Noisy Tree, 7→28)"),
+        ("massive_en_bio", "MASSIVE en-US\n(BIO, 60↔55)"),
+        ("massive_ru_bio", "MASSIVE ru-RU\n(BIO, 60↔54)"),
     ]
     rates = [0, 10, 20, 30, 40, 50, 60]
     curves_spec = [
@@ -246,19 +255,19 @@ def plot_fig5_kb_asymmetry():
         kc = d45[ds]["fig5_kb_curves_k10"]
         for mode, mkey, lbl, col, ls, mk in curves_spec:
             ys = [kc[mode][str(r)][mkey]["mean"] for r in rates]
-            ax.plot(rates, ys, color=col, linestyle=ls, marker=mk, markersize=4.0, lw=1.6, label=lbl)
+            ax.plot(rates, ys, color=col, linestyle=ls, marker=mk, markersize=3.8, lw=1.5, label=lbl)
         ax.axhline(0.0, color="#334155", ls=":", lw=0.8)
-        ax.set_title(title, fontweight="bold", fontsize=8.8, pad=6)
-        ax.set_xlabel("KB Degradation Rate (%)")
-        ax.set_xticks(rates)
+        ax.set_title(title, fontweight="bold", fontsize=8.0, pad=5)
+        ax.set_xlabel("KB Degradation (%)")
+        ax.set_xticks([0, 20, 40, 60])
         ax.grid(ls=":", alpha=0.4)
         if idx == 0:
-            ax.set_ylabel("ΔF1 vs. NoConst (pp) [K=10]")
+            ax.set_ylabel("ΔF1 vs. NoConst (pp)")
 
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.07), ncol=5, frameon=False, fontsize=8.2)
-    fig.tight_layout(rect=[0, 0, 1, 0.96])
-    save_both(fig, "fig2_kb_asymmetry_curves", "fig2_kb_asymmetry_curves.pdf")
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.09), ncol=5, frameon=False, fontsize=7.3, columnspacing=0.8)
+    fig.tight_layout(rect=[0, 0, 1, 0.94], w_pad=0.8)
+    save_both(fig, "fig2_kb_asymmetry_curves", "fig2_kb_asymmetry_curves.pdf", "fig2_kb_asymmetry_curves.pdf")
 
 
 # ============================================================================
@@ -296,7 +305,7 @@ def plot_fig6_external_and_bio():
                    label=mlbl, color=col, edgecolor="#111111", linewidth=0.45)
         ax.set_xticks(x)
         ax.set_xticklabels([g[0] for g in grps])
-        ax.set_ylabel("Macro-F1 (%) [3-Seed Mean ± SD]")
+        ax.set_ylabel("Macro-F1 (%) [Mean ± SD]")
         ax.set_ylim(0, ymax)
         ax.set_title(ds_lbl, fontweight="bold")
         ax.grid(axis="y", ls=":", alpha=0.45)
